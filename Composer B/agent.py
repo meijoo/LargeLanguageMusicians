@@ -21,13 +21,13 @@ from composition_results import reserve_result
 
 if __package__:
     from .composer_api import DEFAULT_MODEL, ResponsesModelClient, build_llm_config
-    from .composer_protocol import COMPOSER_RESPONSE_SCHEMA, chat_response_format
+    from .composer_protocol import COMPOSER_RESPONSE_SCHEMA, chat_response_format, repair_commitment, validate_repair_commitment
     from .audio_runtime import check_audio_ready
     from .render_audio import render_abc_to_wav, _prepare_voices
     from .score_validation import validate_measures
 else:
     from composer_api import DEFAULT_MODEL, ResponsesModelClient, build_llm_config
-    from composer_protocol import COMPOSER_RESPONSE_SCHEMA, chat_response_format
+    from composer_protocol import COMPOSER_RESPONSE_SCHEMA, chat_response_format, repair_commitment, validate_repair_commitment
     from audio_runtime import check_audio_ready
     from render_audio import render_abc_to_wav, _prepare_voices
     from score_validation import validate_measures
@@ -65,9 +65,9 @@ Composition requirements:
   contrasting sections, entrances, fills and changes in rhythmic density.
 - For unpitched percussion use ONE dedicated voice with %%MIDI channel 10 and
   %%MIDI program 0. ABC pitches encode absolute GM drum keys, independent of
-  the tune's key: use explicit accidentals (e.g. =C, for MIDI 36 kick,
-  =D, for 38 snare, ^F, for 42 closed hi-hat, ^A, for 46 open hi-hat,
-  ^C for 49 crash). Combine simultaneous hits in a chord. All other voices
+  the tune's key: use explicit accidentals (e.g. =C,, for MIDI 36 kick,
+  =D,, for 38 snare, ^F,, for 42 closed hi-hat, ^A,, for 46 open hi-hat,
+  ^C, for 49 crash). Combine simultaneous hits in a chord. All other voices
   use pitched instrument programs and must not use MIDI channel 10.
   Write actual notes/rests for beats, not chord labels or drum-map shorthand.
 - Use the same number of bars and synchronized bar durations across voices;
@@ -128,11 +128,15 @@ def _validate_abc(abc: str) -> None:
     if len(re.findall(r"^X:", abc, re.MULTILINE)) != 1:
         raise ValueError("Return exactly one ABC tune.")
 
+    # Validate the same regrouped voice bodies used by audio rendering, including
+    # inline [V:...] selectors. Otherwise valid music can be assigned to the
+    # preceding voice and waste the repair budget on false structural errors.
+    normalized, _ = _prepare_voices(abc)
     # Aggregate repeated declarations of a voice rather than counting them as
     # separate parts. This also permits declarations before K: and bodies after.
     voices = {}
     voice_id = None
-    for line in abc.splitlines():
+    for line in normalized.splitlines():
         declaration = re.match(r"^V:\s*(\S+)", line)
         if declaration:
             voice_id = declaration.group(1)
@@ -161,7 +165,6 @@ def _validate_abc(abc: str) -> None:
         if "|" not in notes or not re.search(r"[A-Ga-g]", notes):
             raise ValueError(f"Voice {voice_id} must contain sounding notes and bars.")
 
-    normalized, _ = _prepare_voices(abc)
     validate_measures(normalized)
 
 
@@ -312,6 +315,7 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
         entry = {"phase": phase, "turn": turn, "model_calls": 0,
                  "repair_attempts": 0, "invalid_responses": [], "status": "started"}
         self._generation_log.append(entry)
+        commitment = {}
         for attempt in range(self.repair_retries + 1):
             entry["model_calls"] += 1
             entry["repair_attempts"] += int(attempt > 0)
@@ -328,8 +332,14 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
             if isinstance(raw, dict):
                 raw = raw.get("content")
             diagnostic = raw if isinstance(raw, str) else json.dumps(raw, ensure_ascii=False)
+            if not commitment:
+                commitment = repair_commitment(raw)
+                if phase == "composition":
+                    # Consent to an absent peer is invalid and must be repaired.
+                    commitment.pop("accepts_peer_plan", None)
             try:
                 response = ComposerResponse.from_json(raw)
+                validate_repair_commitment(response, commitment)
                 if phase == "composition" and response.accepts_peer_plan:
                     raise ValueError("An independent composition cannot accept an absent peer plan.")
             except ValueError as error:
@@ -345,9 +355,14 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
                         "Return the full corrected JSON response and complete ABC score. "
                         "Fix ALL listed bars in this one repair, not only the first error. "
                         "Use the reported L: units and exact note-duration adjustments; "
+                        "when alternatives are offered, apply ONE correction per bad bar, "
+                        "not both a duration scaling and a final-note adjustment. "
                         "recount every bar in every voice before returning. "
                         "Correct these validation errors while preserving the shared prompt, "
                         "musical intent, instrumentation restrictions, and unaffected passages. "
+                        "Keep the FULL musical plan and explicit acceptance flag unchanged; "
+                        "do not replace the plan with a list of technical repairs. "
+                        + ("Original fields to preserve exactly: " + json.dumps(commitment) + ". " if commitment else "") +
                         "Preserve any explicit agreed plan. This is a technical repair, not a "
                         "new negotiation turn; do not invent peer consent or new preferences."},
                 ])
@@ -406,8 +421,10 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
         messages = self.history + [{
             "role": "user",
             "content": f"GLOBAL negotiation turn {turn}/{MAX_NEGOTIATION_TURNS}. "
-                       "Evaluate this peer message, explain concrete critiques/concessions, "
-                       "and return your complete revised score and implemented plan. "
+                       "Evaluate this peer message and explain substantive remaining musical "
+                       "issues or concessions. If no substantive conflict remains, explicitly "
+                       "accept and copy the exact peer plan verbatim. Do not invent an objection. "
+                       "Return your complete score implementing the plan. "
                        "Any acceptance is yours alone; do not assert mutual agreement.\n"
                        + json.dumps({"peer_message": peer_message}, ensure_ascii=False),
         }]

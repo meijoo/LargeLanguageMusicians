@@ -89,6 +89,29 @@ class MeasureValidationTests(unittest.TestCase):
         self.assertEqual(agent.history, before)
         self.assertEqual(agent.negotiation_turn, 0)
 
+    def test_inline_voice_switches_do_not_waste_repairs(self):
+        score = ('X:1\nT:Inline voices\nM:4/4\nL:1/8\nQ:1/4=176\n'
+                 'V:mel name="Melody"\n%%MIDI program 73\n'
+                 'V:acc name="Harmony"\n%%MIDI program 0\nK:C\n'
+                 '[V:mel] C2 E2 G2 c2 | G2 E2 C4 |]\n'
+                 '[V:acc] [CEG]8 | [CEG]8 |]')
+        agent = NegotiatingComposerAgent(llm_config=False)
+        with patch.object(agent, 'generate_reply', return_value=response_json(abc=score)) as generate:
+            result = agent.compose('A festive tune.')
+        self.assertEqual(result.abc, score)
+        self.assertEqual(generate.call_count, 1)
+        self.assertEqual(agent.generation_stats['repair_attempts'], 0)
+
+    def test_doubled_drum_bar_gets_literal_pitch_preserving_correction(self):
+        drums = '[=C,,^F,,]2 ^F,,2 [=D,,^F,,]2 ^F,,2 [=C,,^F,,]2 ^F,,2 [=D,,^F,,]2 ^F,,2'
+        score = abc('C8 |]', '[CEG]8 |]') + '\nV:drums\n%%MIDI channel 10\n%%MIDI program 0\n' + drums + ' |]'
+        with self.assertRaises(ValueError) as caught:
+            ComposerResponse.from_json(response_json(abc=score))
+        self.assertIn('multiply EVERY note/chord/rest duration in this bar by 1/2', str(caught.exception))
+        self.assertIn('Example corrected bar preserving pitches/event order: [=C,,^F,,] ^F,, [=D,,^F,,]', str(caught.exception))
+        fixed = score.replace(drums, drums.replace('2', ''))
+        ComposerResponse.from_json(response_json(abc=fixed))
+
 
 if __name__ == '__main__':
     unittest.main()

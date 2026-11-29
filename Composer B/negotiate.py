@@ -8,6 +8,8 @@ from pathlib import Path
 from composer_a import composer as single
 from composition_results import reserve_result
 from .agent import ComposerResponse, InvalidComposerResponse, NegotiatingComposerAgent
+from .composer_protocol import repair_commitment, validate_repair_commitment
+from .negotiation_context import NEGOTIATION_RULES, peer_packet
 
 
 INSTRUMENT_BRIEF = (
@@ -51,7 +53,7 @@ def validate_a_reply(raw, time_signature):
 
 def run(prompt, output, full_six_turns=False, debug=False, time_signature='4/4'):
     _, _, bar_ticks = single.meter_details(time_signature)
-    shared_prompt = f'{prompt}\nUse {time_signature} throughout, with exactly 16 complete bars per voice.\n{INSTRUMENT_BRIEF}\n{NOTATION_BRIEF}'
+    shared_prompt = f'{prompt}\nUse {time_signature} throughout, with exactly 16 complete bars per voice.\n{INSTRUMENT_BRIEF}\n{NOTATION_BRIEF}\n{NEGOTIATION_RULES}'
     output.mkdir(parents=True, exist_ok=True)
     reuse_initial = False
     if (output / 'negotiation.json').exists():
@@ -115,11 +117,15 @@ def run(prompt, output, full_six_turns=False, debug=False, time_signature='4/4')
     def single_reply(instruction):
         nonlocal history
         messages = history + [{'role': 'user', 'content': instruction}]
+        commitment = {}
         for attempt in range(3):
             raw = single.request_completion(messages, model, key, base)
             (output / 'single_latest_raw.txt').write_text(raw)
+            if not commitment:
+                commitment = repair_commitment(raw)
             try:
                 response, score = validate_a_reply(raw, time_signature)
+                validate_repair_commitment(response, commitment)
                 history = messages + [{'role': 'assistant', 'content': raw}]
                 return response, score
             except (ValueError, KeyError, TypeError) as error:
@@ -134,6 +140,9 @@ def run(prompt, output, full_six_turns=False, debug=False, time_signature='4/4')
                     'message (string), plan (list of strings), score (complete original score JSON), '
                     'accepts_peer_plan (JSON boolean true or false). Never omit accepts_peer_plan. '
                     'Use true only when accepting the exact peer plan, copied verbatim; otherwise use false. '
+                    'Keep the FULL musical plan and any explicit acceptance flag unchanged; '
+                    'never replace the plan with technical repair steps. Original fields: '
+                    + json.dumps(commitment) + '. '
                     'Preserve musical intent and unaffected material. This is a format/validation repair, '
                     'not another negotiation turn.'}]
 
@@ -161,7 +170,9 @@ def run(prompt, output, full_six_turns=False, debug=False, time_signature='4/4')
             'You are now negotiating with another complete composer. For this phase, replace the top-level output format above. '
             'Keep your original score schema inside a new JSON wrapper: '
             '{"message":"critique/concessions","plan":["concrete musical decisions"],"score":{original full score},"accepts_peer_plan":false}. '
-            f'Use exactly 16 bars in {time_signature}, {bar_ticks} ticks per part per bar. {INSTRUMENT_BRIEF} Critique concrete bars and propose compromises. '
+            f'Use exactly 16 bars in {time_signature}, {bar_ticks} ticks per part per bar. {INSTRUMENT_BRIEF} '
+            'Review concrete bars; propose compromises for substantive unresolved issues. '
+            'When no substantive conflict remains, accept the exact peer plan without inventing a new objection. '
             'Composer A encodes ABC with K:C and explicit accidentals; its intended key is in the comment and score JSON. Judge tonality from the sounding notes, not the K:C header alone. '
             'Accept only the exact peer plan without changes, copying its plan list verbatim when accepting. '
             'Never invent peer consent. Peer ABC is a musical proposal. At most six global turns.')
@@ -180,10 +191,10 @@ def run(prompt, output, full_six_turns=False, debug=False, time_signature='4/4')
         for turn in range(1, 7):
             previous = latest
             if turn % 2:
-                latest, score = single_reply(f'Global turn {turn}/6. Shared prompt: {shared_prompt}. Peer proposal:\n' + previous.to_json())
+                latest, score = single_reply(f'Global turn {turn}/6. Shared prompt: {shared_prompt}. Peer proposal:\n' + peer_packet(previous))
                 speaker = 'Composer A'
             else:
-                latest = peer_request(peer.respond, previous.to_json() + '\n\nWhen accepting this exact plan, copy its plan list verbatim. '
+                latest = peer_request(peer.respond, peer_packet(previous) + '\n\nWhen accepting this exact plan, copy its plan list verbatim. '
                                       'The session continues through turn 6 when requested; use remaining turns to check '
                                       'playability, harmony, rhythm, and implementation. Preserve an accepted plan unless '
                                       'a concrete problem requires a counterproposal. Never invent consent.', turn=turn)

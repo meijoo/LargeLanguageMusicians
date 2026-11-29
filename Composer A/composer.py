@@ -1,5 +1,6 @@
 """One composer creates complete, layered scores with sampled-instrument audio."""
 import argparse
+import http.client
 import json
 import io
 import os
@@ -10,6 +11,7 @@ import ssl
 import struct
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -217,8 +219,24 @@ def request_completion(messages, model, api_key, base_url):
     request = urllib.request.Request(base_url.rstrip('/') + route, data=payload,
                                     headers={'Authorization': 'Bearer ' + api_key, 'Content-Type': 'application/json'})
     try:
-        with open_request(request) as response:
-            result = json.load(response)
+        for attempt in range(3):
+            try:
+                with open_request(request) as response:
+                    result = json.load(response)
+                break
+            except urllib.error.HTTPError:
+                # Authentication and other HTTP errors are handled below.
+                raise
+            except (http.client.RemoteDisconnected, http.client.IncompleteRead,
+                    ConnectionResetError, BrokenPipeError, TimeoutError,
+                    urllib.error.URLError) as exc:
+                if isinstance(getattr(exc, 'reason', None), ssl.SSLCertVerificationError):
+                    raise
+                if attempt == 2:
+                    raise RuntimeError('Model connection failed after 3 attempts. The connection closed or timed out; partial negotiation logs are preserved.') from None
+                print(f'Temporary model connection failure; retrying the same request ({attempt + 2}/3).',
+                      file=sys.stderr, flush=True)
+                time.sleep(2 ** attempt)
     except urllib.error.HTTPError as exc:
         if exc.code == 401:
             # Never echo the provider's message: it may include part of the key.

@@ -54,6 +54,26 @@ def validate_measures(normalized_abc: str) -> None:
                 detail = (f'Voice {index}, bar {number}: duration {duration} quarter notes; '
                           f'expected {expected} in {meter.ratioString}. '
                           f'{"Add" if delta > 0 else "Remove"} {abs(delta)} quarter-note beats.')
+                if duration > 0:
+                    factor = expected / duration
+                    detail += (f' To keep all events and their relative rhythm, multiply EVERY '
+                               f'note/chord/rest duration in this bar by {factor}; '
+                               'do not change the global L: or already-correct voices.')
+                    # Offer a literal replacement only for plain notes/chords,
+                    # not tuplets or broken-rhythm groups with coupled lengths.
+                    replacements = []
+                    for note in bar_notes:
+                        match = re.fullmatch(r"(\[[^\]]+\]|[_=^]*[A-Ga-gzx][,']*)(\d+)?(?:/(\d*))?", note.src)
+                        if not match or note.activeTuplet or note.brokenRhythmMarker:
+                            replacements = []
+                            break
+                        old = Fraction(int(match.group(2) or 1), int(match.group(3) or 2) if '/' in note.src else 1)
+                        new = old * factor
+                        suffix = ('' if new == 1 else str(new.numerator) if new.denominator == 1
+                                  else f'{new.numerator}/{new.denominator}')
+                        replacements.append(match.group(1) + suffix)
+                    if replacements:
+                        detail += ' Example corrected bar preserving pitches/event order: ' + ' '.join(replacements) + ' |.'
                 units = {Fraction(note.activeDefaultQuarterLength).limit_denominator(1000000)
                          for note in bar_notes if note.activeDefaultQuarterLength is not None}
                 if len(units) == 1 and next(iter(units)) > 0:
@@ -66,7 +86,7 @@ def validate_measures(normalized_abc: str) -> None:
                         new = Fraction(old) + delta / unit
                         if new.denominator == 1 and new > 0:
                             replacement = match.group(1) + (str(int(new)) if new != 1 else '')
-                            detail += f' Changing the final {last.src} to {replacement} corrects the total without changing its pitch.'
+                            detail += f' Alternatively, changing the final {last.src} to {replacement} corrects the total without changing its pitch.'
                 detail += ' Note/rest durations in quarter notes: ' + ' + '.join(
                     str(Fraction(note.quarterLength).limit_denominator(1000000)
                         * (Fraction(note.activeTuplet.tupletMultiplier()).limit_denominator(1000000) if note.activeTuplet else 1))
