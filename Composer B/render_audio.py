@@ -20,9 +20,49 @@ SAMPLE_RATE = 44100
 RELEASE_SECONDS = 2
 
 
+def _english_tempo(value: str) -> int:
+    """Recognize explicit English BPM numbers without guessing tempo words."""
+    small = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+    tens = dict(zip('twenty thirty forty fifty sixty seventy eighty ninety'.split(), range(20, 100, 10)))
+    words = value.lower().replace('-', ' ').split()
+
+    def below_hundred(tokens):
+        if len(tokens) == 1 and tokens[0] in small:
+            return small.index(tokens[0])
+        if tokens and tokens[0] in tens:
+            if len(tokens) == 1:
+                return tens[tokens[0]]
+            if len(tokens) == 2 and tokens[1] in small[1:10]:
+                return tens[tokens[0]] + small.index(tokens[1])
+        raise ValueError('Write Q: as beat-unit=numeric-BPM using valid ABC tempo notation.')
+
+    if len(words) >= 2 and words[0] in small[1:10] and words[1] == 'hundred':
+        remainder = words[2:]
+        if remainder[:1] == ['and']:
+            remainder = remainder[1:]
+        number = small.index(words[0]) * 100 + (below_hundred(remainder) if remainder else 0)
+    else:
+        number = below_hundred(words)
+    if number <= 0:
+        raise ValueError('ABC tempo must be greater than zero.')
+    return number
+
+
+def _normalize_tempos(abc: str) -> str:
+    def normalize(match):
+        line = match.group(0)
+        value, separator, comment = line.partition('%')
+        prefix, equals, bpm = value.rpartition('=')
+        if equals and re.fullmatch(r'[A-Za-z\s-]+', bpm.strip()):
+            value = prefix + '=' + str(_english_tempo(bpm.strip()))
+        return value + (separator + comment if separator else '')
+    return re.sub(r'(?m)^[ \t]*Q:[^\n]*', normalize, abc)
+
+
 def _prepare_voices(abc: str) -> tuple[str, list[tuple[int, Optional[int]]]]:
     """Merge repeated V: declarations in memory; retain each voice's program."""
     # An inline voice switch and a separate V: line have the same meaning here.
+    abc = _normalize_tempos(abc)
     abc = re.sub(r"\[V:([^\]]+)\]", r"\nV:\1\n", abc)
     headers, voices = [], {}
     current = None
@@ -59,8 +99,11 @@ def _prepare_voices(abc: str) -> tuple[str, list[tuple[int, Optional[int]]]]:
         if not 0 <= int(program) <= 127 or (channel and not 1 <= int(channel) <= 16):
             raise ValueError("Invalid MIDI program or channel in ABC score.")
         programs.append((int(program), int(channel) - 1 if channel else None))
+    # music21 only splits numeric voice IDs. ABC permits names such as Mel and
+    # Acc, so assign numeric IDs in this conversion copy, preserving attributes.
     normalized = "\n".join(headers + [
-        line for voice in voices.values() for line in [voice["declaration"], *voice["lines"]]
+        line for index, voice in enumerate(voices.values(), 1)
+        for line in [re.sub(r"^V:\s*\S+", f"V:{index}", voice["declaration"]), *voice["lines"]]
     ])
     return normalized, programs
 
@@ -94,8 +137,12 @@ def render_abc_to_wav(
         raise ValueError("Cannot render a score with empty or silent voices.")
     if programs and len(parts) != len(programs):
         raise ValueError("ABC voices could not be mapped to MIDI parts reliably.")
-    if len({part.duration.quarterLength for part in parts}) != 1:
-        raise ValueError("ABC voices must have matching durations for WAV rendering.")
+    voice_durations = [float(part.duration.quarterLength) for part in parts]
+    timing_warnings = []
+    if len(set(voice_durations)) != 1:
+        # Render the written notes through the longest part. Do not silently
+        # shorten notes, invent a repair, or reject a playable uneven ending.
+        timing_warnings.append("Voices have different written durations; playback preserves all notes without rhythmic repair.")
     reserved_channels = {channel for _, channel in programs if channel is not None}
     available_channels = [channel for channel in range(16) if channel != 9 and channel not in reserved_channels]
     assigned_channels = []
@@ -178,6 +225,8 @@ def render_abc_to_wav(
             "voice_midi_programs": [program for program, _ in programs],
             "voice_midi_channels": [channel + 1 for channel in assigned_channels],
             "voice_note_counts": [len(part.recurse().notes) for part in parts],
+            "voice_duration_quarter_beats": voice_durations,
+            "warnings": timing_warnings,
             "chord_labels": "Annotations only; no added accompaniment.",
         }
         (staging / f"{stem}.render.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")

@@ -1,0 +1,23 @@
+X:1
+T:Cinematic Arc in D Minor
+M:4/4
+L:1/8
+Q:1/4=72
+K:Dm
+V:1 clef=treble name="Orchestral Strings"
+%%MIDI program 48
+V:2 clef=bass name="Low Strings"
+%%MIDI program 49
+V:1
+!p!D2 F2 A2 d2 | c2 A2 G2 F2 | D2 F2 A2 c2 | d4 c2 A2 |
+%%MIDI tempo 84
+!mf!F2 G2 A2 d2 | e2 d2 c2 A2 | G2 A2 c2 e2 | d4 c2 A2 |
+%%MIDI tempo 96
+!f!a2 f2 e2 d2 | c2 d2 f2 a2 | g2 e2 d2 c2 | A4 G2 F2 |
+%%MIDI tempo 72
+!ff!D2 F2 A2 d2 | e2 f2 g2 a2 | d4 c2 A2 | D8 |
+V:2
+!p!D2 A2 d2 a2 | B2 F2 B2 d2 | G2 D2 G2 b2 | A2 E2 A2 ^c2 |
+!mf!D2 A2 d2 a2 | B2 F2 B2 d2 | G2 D2 G2 b2 | A2 E2 A2 ^c2 |
+!f!F2 C2 F2 c2 | C2 G2 c2 g2 | B2 F2 B2 d2 | A2 E2 A2 ^c2 |
+!ff!D2 A2 d2 a2 | G2 D2 G2 b2 | A2 E2 A2 ^c2 | D8 |

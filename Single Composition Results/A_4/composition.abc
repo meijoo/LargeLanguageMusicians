@@ -1,0 +1,17 @@
+X:1
+T:Ashes of the Moon
+C:Composer A
+M:4/4
+L:1/16
+Q:1/4=82
+%%score (1 2)
+V:1 name="Melody" clef=treble
+V:2 name="Harmony" clef=bass
+K:C
+% Sounding pitches are explicit; intended key: D minor
+V:1
+%%MIDI program 40
+"Dm"=D2 =F2 =A4 =G4 =F4 | "A7/C#"=E2 =A2 ^C'4 =A4 =G4 | "Dm/F"=F4 =A2 =D'2 =C'4 =A4 | "Bbmaj7"^A4 =A4 =F4 =D4 | "Gm"=G2 ^A2 =D'4 =C'4 ^A4 | "A7"=A4 ^C'4 =E'4 =D'4 | "Dm"=D'4 =F'4 =A'4 =G'4 | "A7"=E'2 =D'2 ^C'4 =A4 =G4 | "Gm/Bb"=G4 ^A2 =C'2 =D'4 ^A4 | "C"=C'4 =E'4 =G'4 =E'4 | "F"=A4 =C'4 =F'4 =E'4 | "Bb"=D'4 =F'4 =A'4 =F'4 | "Gm"=G'2 =F'2 =D'4 ^A4 =G4 | "A7"=A2 ^C'2 =E'4 =G'4 =F'4 | "A7"=E'4 ^C'4 =A4 =G4 | "Dm"=D'4 =A4 =F4 =D4 |]
+V:2
+%%MIDI program 0
+[=D,=A,=D=F]16 | [^C,=E,=G,=A,]16 | [=F,=A,=D=F]16 | [^A,,=F,=A,=D]16 | [=G,,=D,=G,^A,]16 | [=A,,^C,=E,=G,]16 | [=D,=A,=D=F]16 | [=A,,^C,=E,=G,]8 [=G,,^C,=E,=G,]8 | [^A,,=D,=G,^A,]16 | [=C,=E,=G,=C]16 | [=F,,=C,=F,=A,]16 | [^A,,=F,^A,=D]16 | [=G,,=D,=G,^A,]16 | [=A,,^C,=E,=G,]16 | [=A,,^C,=E,=G,]16 | [=D,=A,=D=F=A]16 |]

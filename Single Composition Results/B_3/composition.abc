@@ -1,0 +1,14 @@
+X:1
+T:Lament in D Minor
+M:4/4
+L:1/8
+Q:1/4= seventy-two
+K:Dm
+V:melody name="Lamenting Melody" clef=treble
+%%MIDI program 40
+V:piano name="Arpeggiated Piano" clef=bass
+%%MIDI program 0
+V:melody
+D2 F G A2 c B|A2 G F E2 D E|D2 F G A2 c B|A2 G F E2 D E|F2 A c d2 c A|d2 c B A2 G F|A2 c d e2 d c|d4 c2 B2|F2 E D C2 D E|F2 G A B2 c B|A2 G F E2 D C|D2 E F G2 A G|A2 c d c2 A G|F2 E D C2 D F|A2 G F E2 ^C D|D4 A2 D2
+V:piano
+D A d A F A d A|A, E A e A c A e|G, D G d G B d B|A, E A e A ^c A e|D A d A F A d A|B, F B f B d B f|G D g D B D g D|A, E A e A ^c A e|F C f C A C f C|C G c G E G c G|B, F B f B d B f|A, E A e A ^c A e|G D g D B D g D|B, F B f B d B f|A, E A e A ^c A e|D A d A F A D2

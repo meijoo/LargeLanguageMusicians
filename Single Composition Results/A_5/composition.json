@@ -1,0 +1,741 @@
+{
+  "title": "Cinematic Rubato Arc",
+  "key": "D minor",
+  "time_signature": "4/4",
+  "tempo": 92,
+  "melody_program": 48,
+  "harmony_program": 49,
+  "bars": [
+    {
+      "chord": "Dm",
+      "melody": [
+        {
+          "pitches": [
+            62
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            65
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            65
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            50,
+            53,
+            57,
+            62
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "Bb",
+      "melody": [
+        {
+          "pitches": [
+            70
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            65
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            62
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            46,
+            53,
+            58,
+            62
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "F",
+      "melody": [
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            65
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            64
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            41,
+            48,
+            53,
+            57
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "melody": [
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            64
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            62
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            60
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            62
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            48,
+            52,
+            55,
+            60
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "Gm",
+      "melody": [
+        {
+          "pitches": [
+            62
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            70
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            43,
+            50,
+            55,
+            58
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "Dm",
+      "melody": [
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            65
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            64
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            62
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            65
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            50,
+            53,
+            57,
+            62
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "Eb",
+      "melody": [
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            70
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            65
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            51,
+            55,
+            58,
+            63
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "A",
+      "melody": [
+        {
+          "pitches": [
+            64
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            73
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            71
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            45,
+            52,
+            57,
+            61
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "Dm",
+      "melody": [
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            65
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            50,
+            53,
+            57,
+            62
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "Bb",
+      "melody": [
+        {
+          "pitches": [
+            70
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            70
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            46,
+            53,
+            58,
+            62
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "Gm",
+      "melody": [
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            70
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            77
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            43,
+            50,
+            55,
+            58
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "A",
+      "melody": [
+        {
+          "pitches": [
+            73
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            73
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            45,
+            52,
+            57,
+            61
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "F",
+      "melody": [
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            65
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            41,
+            48,
+            53,
+            57
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "Gm",
+      "melody": [
+        {
+          "pitches": [
+            62
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            70
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            43,
+            50,
+            55,
+            58
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "A",
+      "melody": [
+        {
+          "pitches": [
+            64
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            65
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            73
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            45,
+            52,
+            57,
+            61
+          ],
+          "ticks": 16
+        }
+      ]
+    },
+    {
+      "chord": "Dm",
+      "melody": [
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 8
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            38,
+            50,
+            53,
+            57,
+            62
+          ],
+          "ticks": 16
+        }
+      ]
+    }
+  ]
+}

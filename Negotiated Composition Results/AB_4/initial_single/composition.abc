@@ -1,0 +1,17 @@
+X:1
+T:Black Sails at Midnight
+C:Composer A
+M:4/4
+L:1/16
+Q:1/4=112
+%%score (1 2)
+V:1 name="Melody" clef=treble
+V:2 name="Harmony" clef=bass
+K:C
+% Sounding pitches are explicit; intended key: D minor
+V:1
+%%MIDI program 61
+"Dm"=D'4 =F'2 =E'2 =D'4 =C'2 =A2 | "Bb"^A2 =A2 =G2 =F2 =G2 =A2 ^A2 =D'2 | "C"=C'2 =D'2 =E'2 =G'2 =E'2 =D'2 =C'2 =G2 | "A7"=A4 ^C'2 =E'2 =F'2 =E'2 ^C'2 =A2 | "Dm"=D'2 =F'2 =A'4 =G'2 =F'2 =E'2 =D'2 | "Gm"=G'4 =F'2 =D'2 ^A2 =C'2 =D'2 =F'2 | "Bb/A7"^A2 =D'2 =F'2 =G'2 =A'2 ^G'2 =F'2 ^C'2 | "A7"=E'4 =F'4 =A'2 ^C''2 =C''2 =A'2 | "Dm"=D'2 =F'2 =A'2 =C''2 =A'2 =G'2 =F'2 =D'2 | "F"=A'4 =G'2 =F'2 =E'4 =F'2 =D'2 | "Gm"=G'2 ^A'2 =A'2 =G'2 =F'2 =D'2 =C'2 ^A2 | "A7"=A'4 ^C''2 =E''2 =D''2 ^C''2 =A'2 =F'2 | "Bb"^A'2 =A'2 =G'2 =F'2 =G'2 =A'2 ^A'2 =D''2 | "Gm/A7"=G'4 ^A'2 =C''2 =A'2 ^C''2 =E''2 ^C''2 | "Dm/C"=A'4 =G'2 =F'2 =E'4 =D'2 =C'2 | "Dm"=D'4 =C'2 =A2 =D8 |]
+V:2
+%%MIDI program 48
+[=D,=A,=D=F]16 | [^A,,=F,^A,=D]16 | [=C,=G,=C=E]16 | [=A,,=E,=A,^C=G]16 | [=D,=A,=D=F]16 | [=G,,=D,=G,^A,]16 | [^A,,=F,^A,=D]8 [=A,,=E,=A,^C=G]8 | [=A,,=E,=A,^C=G]16 | [=D,=A,=D=F]16 | [=F,,=C,=F,=A,]16 | [=G,,=D,=G,^A,]16 | [=A,,=E,=A,^C=G]16 | [^A,,=F,^A,=D]16 | [=G,,=D,=G,^A,]8 [=A,,=E,=A,^C=G]8 | [=D,=A,=D=F]8 [=C,=G,=C=E]8 | [=D,=A,=D=F]16 |]

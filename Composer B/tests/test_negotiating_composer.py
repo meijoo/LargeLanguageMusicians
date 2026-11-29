@@ -248,7 +248,7 @@ class NegotiatingComposerTests(unittest.TestCase):
 
     def test_local_acceptance_does_not_end_negotiation(self):
         self.agent.compose("A duet with contrasting sections.")
-        self.generate_reply.return_value = response_json(accepts_peer_plan=True)
+        self.generate_reply.return_value = response_json(accepts_peer_plan=True, abc=VALID_ABC.replace("%%MIDI program 0", "%%MIDI program 4"))
         result = self.agent.respond("I suggest a contrasting bridge.", turn=2)
         self.assertIs(result.accepts_peer_plan, True)
         self.agent.respond("Confirm the final cadence too.", turn=4)
@@ -268,6 +268,7 @@ class NegotiatingComposerTests(unittest.TestCase):
     def test_finalize_sends_agreed_plan_then_locks_session(self):
         self.agent.compose("A reflective piano song.")
         agreed = ("Keep a stepwise melody.", "Add syncopation only in the bridge.")
+        self.generate_reply.return_value = response_json(abc=VALID_ABC.replace("%%MIDI program 0", "%%MIDI program 4"))
         result = self.agent.finalize(agreed)
         content = all_content(self.generate_reply.call_args.kwargs["messages"])
         for requirement in agreed:
@@ -366,7 +367,7 @@ class AutoGenTransportIntegrationTests(unittest.TestCase):
                     "model": DEFAULT_MODEL,
                     "choices": [{
                         "index": 0,
-                        "message": {"role": "assistant", "content": response_json()},
+                        "message": {"role": "assistant", "content": response_json(abc=VALID_ABC.replace("%%MIDI program 0", "%%MIDI program 4"))},
                         "finish_reason": "stop",
                     }],
                     "usage": {"prompt_tokens": 100, "completion_tokens": 200, "total_tokens": 300},

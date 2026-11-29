@@ -2,7 +2,8 @@
 
 Composer A is the independent composer formerly named ComposerSingle. One model
 writes melody and playable harmony together as a validated JSON score. It uses
-4/4, integer sixteenth-note durations, and 1–64 bars (16 by default). Invalid
+configurable time signatures (4/4 by default), integer sixteenth-note durations,
+and 1–64 bars (16 by default). Invalid
 scores can be repaired by the same model up to the configured retry limit.
 
 Run from the repository root with the existing environment and root `.env`:
@@ -10,6 +11,8 @@ Run from the repository root with the existing environment and root `.env`:
 ```bash
 source .venv-composer/bin/activate
 python -m composer_a --prompt "Write a jazz and blues inspired piano song."
+python -m composer_a --prompt "Write a gentle waltz." --time-signature 3/4
+python -m composer_a --prompt "Write a lively jig." --time-signature 6/8
 ```
 
 Every run saves into a new `Single Composition Results/A_#` folder. A and B have
@@ -21,6 +24,15 @@ Each result contains `composition.json`, `.abc`, `.mid`, `.wav`, and `run.json`.
 The WAV is a sine-tone preview; the MIDI preserves the chosen instruments.
 `--bars`, `--model`, and `--retries` retain their existing meanings. `--demo`
 produces a fixed offline fixture rather than interpreting the prompt.
+
+`--time-signature N/D` supports numerators 1–32 and denominators 1, 2, 4, 8,
+or 16, including 2/4, 3/4, 6/8, 7/8, and 12/8. Every bar uses the chosen meter;
+mixed meters and tuplets are not supported. Durations remain sixteenth-note
+ticks (12 per bar in 3/4 or 6/8, 14 in 7/8). Tempo remains quarter notes per
+minute in every meter. The JSON score, ABC, MIDI meter event, and WAV length
+all use this time signature. Older JSON scores without `time_signature` retain
+their original 4/4 interpretation. Select the meter explicitly with the flag;
+the default remains 4/4 even if the prompt mentions a different meter.
 
 ```bash
 python -m composer_a --prompt "Offline test" --demo -o /tmp/composer-check

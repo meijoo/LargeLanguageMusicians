@@ -22,6 +22,19 @@ class ResultFolderTests(unittest.TestCase):
             self.assertEqual(reserve_result('A', root).name, 'A_10')
             self.assertEqual((first / 'composition.wav').read_bytes(), b'previous audio')
 
+    def test_no_agreement_cli_reports_clear_message_without_traceback(self):
+        import io
+        from contextlib import redirect_stderr
+        with TemporaryDirectory() as directory:
+            stderr = io.StringIO()
+            with patch.object(negotiate, 'run', side_effect=negotiate.NoAgreementError('No mutual agreement after six turns.')):
+                with patch.object(sys, 'argv', ['composer_b.negotiate', '-o', directory]):
+                    with redirect_stderr(stderr), self.assertRaises(SystemExit) as result:
+                        negotiate.main()
+            self.assertEqual(result.exception.code, 2)
+            self.assertIn('No mutual agreement', stderr.getvalue())
+            self.assertNotIn('Traceback', stderr.getvalue())
+
     def test_parallel_reservations_do_not_overwrite(self):
         with TemporaryDirectory() as directory:
             with ThreadPoolExecutor(max_workers=4) as executor:

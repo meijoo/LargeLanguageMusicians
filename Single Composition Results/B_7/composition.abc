@@ -1,0 +1,18 @@
+X:1
+T:Dread Tide
+M:6/8
+L:1/8
+Q:1/8=132
+K:Dm
+V:melody name="Dread Tide Melody"
+%%MIDI program 61
+V:harmony name="Storming Strings"
+%%MIDI program 48
+V:bass name="Keel Bass"
+%%MIDI program 33
+V:melody
+D2 F G A2 | A2 c B A2 | d2 c B A2 | G2 F E D2 | D2 F A d2 | c2 A G F2 | E2 ^C D F2 | A3 z3 | d2 c A G2 | F2 G A ^c2 | d2 c B A2 | G2 F E D2 | D F G A2 ^C | d2 c B A2 | G2 ^C D F2 | D6 |
+V:harmony
+[D,F,A]2 [D,F,A]2 [D,F,A]2 | [A,^C,E]2 [A,^C,E]2 [A,^C,E]2 | [B,D,F]2 [B,D,F]2 [B,D,F]2 | [A,^C,E]2 [A,^C,E]2 [A,^C,E]2 | [D,F,A]2 [D,F,A]2 [D,F,A]2 | [G,B,d]2 [G,B,d]2 [G,B,d]2 | [A,^C,E]2 [A,^C,E]2 [A,^C,E]2 | [A,^C,E]2 [A,^C,E]2 [A,^C,E]2 | [D,F,A]2 [D,F,A]2 [D,F,A]2 | [B,D,F]2 [B,D,F]2 [B,D,F]2 | [G,B,d]2 [G,B,d]2 [G,B,d]2 | [A,^C,E]2 [A,^C,E]2 [A,^C,E]2 | [D,F,A]2 [D,F,A]2 [D,F,A]2 | [B,D,F]2 [B,D,F]2 [B,D,F]2 | [A,^C,E]2 [A,^C,E]2 [A,^C,E]2 | [D,F,A]6 |
+V:bass
+D,3 A,3 | A,3 E,3 | B,,3 F,3 | A,,3 E,3 | D,3 A,3 | G,,3 D,3 | A,,3 E,3 | A,,3 E,3 | D,3 A,3 | B,,3 F,3 | G,,3 D,3 | A,,3 E,3 | D,3 A,3 | B,,3 F,3 | A,,3 E,3 | D,6 |

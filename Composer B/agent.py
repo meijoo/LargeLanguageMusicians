@@ -23,12 +23,14 @@ if __package__:
     from .composer_api import DEFAULT_MODEL, ResponsesModelClient, build_llm_config
     from .composer_protocol import COMPOSER_RESPONSE_SCHEMA, chat_response_format
     from .audio_runtime import check_audio_ready
-    from .render_audio import render_abc_to_wav
+    from .render_audio import render_abc_to_wav, _prepare_voices
+    from .score_validation import validate_measures
 else:
     from composer_api import DEFAULT_MODEL, ResponsesModelClient, build_llm_config
     from composer_protocol import COMPOSER_RESPONSE_SCHEMA, chat_response_format
     from audio_runtime import check_audio_ready
-    from render_audio import render_abc_to_wav
+    from render_audio import render_abc_to_wav, _prepare_voices
+    from score_validation import validate_measures
 
 MAX_NEGOTIATION_TURNS = 6
 
@@ -36,19 +38,31 @@ SYSTEM_MESSAGE = """You are a complete music composition agent extending Compose
 You personally compose the melody, harmony, bass/accompaniment, rhythm, form,
 and instrumentation. Do not delegate these tasks or invent specialist agents.
 Create a complete instrumental song in ABC notation, not lyrics or instructions
-for composing one. Use 16 bars unless the user's shared prompt specifies a length.
+for composing one.
 
 Composition requirements:
 - Honor the shared prompt's requirements before either composer's preferences.
+- Follow any explicitly requested tempo, meter, key, length, and musical form.
+  For each unspecified setting, choose it yourself from the requested genre,
+  mood, phrasing, and musical character. There is no default tempo, meter,
+  key, bar count, or form. Explain these choices in the message and plan.
+  Do not reuse the same settings merely because they are familiar. Choose
+  musical variety when appropriate, without contradicting the user's request.
 - Develop recognizable motifs, clear phrases, coherent harmonic movement,
   purposeful rhythmic variety, playable ranges, and a convincing ending.
 - Write ONE complete ABC tune with X:, T:, M:, L:, Q:, and K: headers.
+- Write Q: with an explicit beat unit and a numeric BPM appropriate to your
+  chosen meter and musical character. Never spell out BPM in words.
+- Choose instrumentation to suit the musical prompt. Follow explicit instrument
+  requests; otherwise select suitable General MIDI instruments yourself.
 - Include at least two playable voices: melody and sounding accompaniment.
   Chord labels alone do not provide sounding harmony. Use V: declarations on
   separate lines, with %%MIDI program directives for each voice (program 0-127).
 - Use the same number of bars and synchronized bar durations across voices;
   each bar must sum to the meter. Avoid pickups and repeat shorthand. Put K:
   before the voice bodies. Do not place blank lines between voices.
+- Calculate each bar's required duration from the chosen M: meter and L: unit
+  length. Sum all note and rest durations in each voice and bar before replying.
 - Always return the full score, including after revisions, never a partial patch.
 
 Communication requirements:
@@ -95,7 +109,7 @@ def _items(values: Sequence[str], label: str) -> tuple[str, ...]:
 
 
 def _validate_abc(abc: str) -> None:
-    """Check score structure only; a renderer must check musical ABC validity."""
+    """Check response structure and each written measure before accepting it."""
     for field in ("X", "T", "M", "L", "Q", "K"):
         if not re.search(rf"^{field}:[^\S\n]*\S+", abc, re.MULTILINE):
             raise ValueError(f"ABC score is missing its {field}: header.")
@@ -134,6 +148,9 @@ def _validate_abc(abc: str) -> None:
         notes = re.sub(r'"[^"\n]*"|![^!\n]*!', "", notes)
         if "|" not in notes or not re.search(r"[A-Ga-g]", notes):
             raise ValueError(f"Voice {voice_id} must contain sounding notes and bars.")
+
+    normalized, _ = _prepare_voices(abc)
+    validate_measures(normalized)
 
 
 class InvalidComposerResponse(ValueError):
@@ -203,7 +220,13 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
         peer_preferences: Sequence[str] = (),
         model: Optional[str] = None,
         llm_config: Optional[Union[dict, Literal[False]]] = None,
+        repair_retries: int = 2,
     ):
+        if type(repair_retries) is not int or not 0 <= repair_retries <= 5:
+            raise ValueError("repair_retries must be an integer from 0 to 5.")
+        self.repair_retries = repair_retries
+        self._generation_log = []
+        self._pending_messages = None
         preferences = _items(preferences, "preferences")
         peer_preferences = _items(peer_preferences, "peer_preferences")
         if llm_config is None:
@@ -259,23 +282,72 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
     def agreed_plan(self) -> Optional[tuple[str, ...]]:
         return self._agreed_plan
 
-    def _request(self, messages: list[dict]) -> ComposerResponse:
-        # The helpers enforce their own session/turn rules. Skip AutoGen's local
-        # auto-reply counter so composition/finalization do not consume turns.
-        raw = self.generate_reply(
-            messages=deepcopy(messages),
-            exclude=[autogen.ConversableAgent.check_termination_and_human_reply],
-        )
-        if isinstance(raw, dict):
-            raw = raw.get("content")
-        try:
-            return ComposerResponse.from_json(raw)
-        except ValueError as error:
+    @property
+    def generation_log(self) -> list[dict]:
+        return deepcopy(self._generation_log)
+
+    @property
+    def generation_stats(self) -> dict:
+        return {
+            "model_calls": sum(entry["model_calls"] for entry in self._generation_log),
+            "repair_attempts": sum(entry["repair_attempts"] for entry in self._generation_log),
+            "repair_limit_per_response": self.repair_retries,
+        }
+
+    def _request(self, messages: list[dict], *, phase="composition", turn=None) -> ComposerResponse:
+        working = deepcopy(messages)
+        self._pending_messages = None
+        entry = {"phase": phase, "turn": turn, "model_calls": 0,
+                 "repair_attempts": 0, "invalid_responses": [], "status": "started"}
+        self._generation_log.append(entry)
+        for attempt in range(self.repair_retries + 1):
+            entry["model_calls"] += 1
+            entry["repair_attempts"] += int(attempt > 0)
+            try:
+                raw = self.generate_reply(
+                    messages=deepcopy(working),
+                    exclude=[autogen.ConversableAgent.check_termination_and_human_reply],
+                )
+            except Exception as error:
+                # API, authentication, and local renderer failures are not
+                # composition errors. Never ask the model to repair them.
+                entry.update(status="request_error", error_type=type(error).__name__)
+                raise
+            if isinstance(raw, dict):
+                raw = raw.get("content")
             diagnostic = raw if isinstance(raw, str) else json.dumps(raw, ensure_ascii=False)
-            raise InvalidComposerResponse(str(error), diagnostic) from error
+            try:
+                response = ComposerResponse.from_json(raw)
+                if phase == "composition" and response.accepts_peer_plan:
+                    raise ValueError("An independent composition cannot accept an absent peer plan.")
+            except ValueError as error:
+                entry["invalid_responses"].append({"attempt": attempt + 1,
+                                                    "error": str(error), "raw_response": diagnostic})
+                if attempt == self.repair_retries:
+                    entry["status"] = "invalid_response"
+                    raise InvalidComposerResponse(str(error), diagnostic) from error
+                working.extend([
+                    {"role": "assistant", "content": diagnostic},
+                    {"role": "user", "content":
+                        f"Validation failed: {error}\n"
+                        "Return the full corrected JSON response and complete ABC score. "
+                        "Fix ALL listed bars in this one repair, not only the first error. "
+                        "Use the reported L: units and exact note-duration adjustments; "
+                        "recount every bar in every voice before returning. "
+                        "Correct these validation errors while preserving the shared prompt, "
+                        "musical intent, instrumentation restrictions, and unaffected passages. "
+                        "Preserve any explicit agreed plan. This is a technical repair, not a "
+                        "new negotiation turn; do not invent peer consent or new preferences."},
+                ])
+                continue
+            self._pending_messages = working
+            entry["status"] = "valid"
+            return response
 
     def _commit(self, messages: list[dict], response: ComposerResponse) -> ComposerResponse:
-        self._history = messages + [{"role": "assistant", "content": response.to_json()}]
+        accepted = self._pending_messages if self._pending_messages is not None else messages
+        self._history = accepted + [{"role": "assistant", "content": response.to_json()}]
+        self._pending_messages = None
         self._latest_response = response
         return response
 
@@ -327,7 +399,7 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
                        "Any acceptance is yours alone; do not assert mutual agreement.\n"
                        + json.dumps({"peer_message": peer_message}, ensure_ascii=False),
         }]
-        response = self._request(messages)
+        response = self._request(messages, phase="negotiation", turn=turn)
         self._commit(messages, response)
         self._negotiation_turn = turn
         return response
@@ -345,7 +417,7 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
                        "in your message. This is rendering, not another negotiation turn.\n"
                        + json.dumps({"agreed_plan": plan}, ensure_ascii=False),
         }]
-        response = self._request(messages)
+        response = self._request(messages, phase="finalization")
         self._commit(messages, response)
         # Keep the requested agreement separate from the model's implemented
         # plan so a later evaluator can compare them without hiding differences.
@@ -358,6 +430,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Compose a full ABC song and WAV with one negotiating agent.")
     parser.add_argument("--prompt", "-p", required=True)
     parser.add_argument("--output-dir", "-o", type=Path, help="Parent folder for automatically numbered B results")
+    parser.add_argument("--repair-retries", type=int, choices=range(6), default=2, help="Validation repair attempts per response (default: 2)")
     parser.add_argument("--name", default="Composer B")
     parser.add_argument("--model", help="Deployment/model override (otherwise read from .env).")
     parser.add_argument("--preference", action="append", default=[], help="Repeat for each own preference.")
@@ -368,7 +441,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         check_audio_ready()
         agent = NegotiatingComposerAgent(
             args.name, preferences=args.preference, peer_preferences=args.peer_preference,
-            model=args.model,
+            model=args.model, repair_retries=args.repair_retries,
         )
         result = agent.compose(args.prompt)
         args.output_dir = reserve_result('B', args.output_dir)
@@ -377,6 +450,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             "agent": args.name, "model": agent.model, "prompt": args.prompt,
             "preferences": args.preference, "peer_preferences": args.peer_preference,
             "response": asdict(result), "history": agent.history,
+            "generation_stats": agent.generation_stats, "generation_log": agent.generation_log,
         }
         with TemporaryDirectory(prefix=".composition-", dir=args.output_dir) as temporary:
             staging = Path(temporary)
@@ -392,6 +466,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             except Exception as error:
                 diagnostic = args.output_dir / "failed_render.abc"
                 diagnostic.write_text(result.abc + "\n", encoding="utf-8")
+                (args.output_dir / "failed_render.json").write_text(
+                    json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+                )
                 raise RuntimeError(f"WAV rendering failed: {error}. Draft saved to {diagnostic}") from error
             for artifact in staging.iterdir():
                 artifact.replace(args.output_dir / artifact.name)
@@ -400,6 +477,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         try:
             diagnostic.parent.mkdir(parents=True, exist_ok=True)
             diagnostic.write_text(error.raw_response, encoding="utf-8")
+            (diagnostic.parent / "failed_repairs.json").write_text(json.dumps({
+                "generation_stats": agent.generation_stats, "generation_log": agent.generation_log,
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
         except OSError:
             parser.exit(1, f"Composition failed: {error}\nCould not save the invalid model reply.\n")
         parser.exit(1, f"Composition failed: {error}\nInvalid model reply saved to {diagnostic}\n")

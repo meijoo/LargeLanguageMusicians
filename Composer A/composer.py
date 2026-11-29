@@ -5,6 +5,7 @@ import json
 import io
 import math
 import os
+import re
 from pathlib import Path
 import shlex
 import ssl
@@ -49,22 +50,40 @@ melody, harmony, phrasing, instrumentation, and self-review. Do not delegate.
 Compose melody and harmony together, with coherent motifs, varied rhythms, smooth
 voice leading, chord tones on strong beats, and a convincing final cadence.
 Follow the user's musical description. Return ONLY a JSON object with this schema:
-{"title":"...","key":"C major","tempo":100,"melody_program":0,
+{"title":"...","key":"C major","time_signature":"4/4","tempo":100,"melody_program":0,
 "harmony_program":0,"bars":[{"chord":"C","melody":[{"pitches":[60],"ticks":4}],
 "harmony":[{"pitches":[48,52,55],"ticks":16}]}]}
-All music is 4/4. One tick is a sixteenth note. Each part in EACH bar must total
-exactly 16 ticks. Melody events have one MIDI pitch or [] for rests. Harmony
+Use the requested time_signature throughout. One tick is a sixteenth note.
+Each part in EACH bar must total numerator * 16 / denominator ticks
+(for example: 4/4 = 16, 3/4 = 12, 6/8 = 12, 7/8 = 14).
+Melody events have one MIDI pitch or [] for rests. Harmony
 events have 2-6 distinct simultaneous MIDI pitches or [] for rests. Pitches are
-integers 21-108, ticks integers 1-16. Include audible melody AND harmony in every
+integers 21-108, ticks positive integers no larger than a bar. Include audible melody AND harmony in every
 bar. Choose actual sounding harmony notes, not just chord labels. Programs are
 General MIDI integers 0-127. Tempo is an integer 40-240. Key is descriptive;
 all MIDI pitches are absolute, including accidentals. Review all bars yourself
 before responding. Use exactly the requested number of bars. No markdown."""
 
 
-def validate_score(score, bars):
+def meter_details(time_signature):
+    """Return numerator, denominator, and sixteenth-note ticks in one bar."""
+    if not isinstance(time_signature, str) or not re.fullmatch(r'[1-9][0-9]?/(?:1|2|4|8|16)', time_signature):
+        raise ValueError('Time signature must be N/D with N from 1-32 and D one of 1, 2, 4, 8, 16')
+    numerator, denominator = map(int, time_signature.split('/'))
+    if numerator > 32:
+        raise ValueError('Time signature numerator must be from 1-32')
+    return numerator, denominator, numerator * 16 // denominator
+
+
+def validate_score(score, bars, time_signature=None):
     if not isinstance(score, dict):
         raise ValueError('Composition must be a JSON object')
+    actual_meter = score.get('time_signature', '4/4')  # Older scores use 4/4.
+    _, _, bar_ticks = meter_details(actual_meter)
+    if time_signature is not None:
+        meter_details(time_signature)
+        if actual_meter != time_signature:
+            raise ValueError(f'Expected time_signature {time_signature}, got {actual_meter}')
     for field in ('title', 'key'):
         value = score.get(field)
         if not isinstance(value, str) or not value.strip() or len(value) > 200 or any(ord(c) < 32 for c in value):
@@ -79,12 +98,12 @@ def validate_score(score, bars):
             raise ValueError(f'Bar {i}: invalid chord label')
         for part in ('melody', 'harmony'):
             events = bar.get(part)
-            if not isinstance(events, list) or not events or len(events) > 16:
-                raise ValueError(f'Bar {i}: {part} needs 1-16 events')
+            if not isinstance(events, list) or not events or len(events) > bar_ticks:
+                raise ValueError(f'Bar {i}: {part} needs 1-{bar_ticks} events')
             total = 0
             audible = False
             for event in events:
-                if not isinstance(event, dict) or type(event.get('ticks')) is not int or not 1 <= event['ticks'] <= 16:
+                if not isinstance(event, dict) or type(event.get('ticks')) is not int or not 1 <= event['ticks'] <= bar_ticks:
                     raise ValueError(f'Bar {i}: invalid {part} duration')
                 pitches = event.get('pitches')
                 if not isinstance(pitches, list) or any(type(p) is not int or not 21 <= p <= 108 for p in pitches) or len(set(pitches)) != len(pitches):
@@ -93,8 +112,8 @@ def validate_score(score, bars):
                     raise ValueError(f'Bar {i}: invalid {part} voicing')
                 audible |= bool(pitches)
                 total += event['ticks']
-            if total != 16 or not audible:
-                raise ValueError(f'Bar {i}: {part} must total 16 ticks and contain notes (got {total})')
+            if total != bar_ticks or not audible:
+                raise ValueError(f'Bar {i}: {part} must total {bar_ticks} ticks in {actual_meter} and contain notes (got {total})')
     return score
 
 
@@ -176,7 +195,9 @@ def request_completion(messages, model, api_key, base_url):
 
 
 def compose(prompt, bars=16, model='gpt-4o-mini', api_key=None,
-            base_url='https://api.openai.com/v1', retries=2, completion=None):
+            base_url='https://api.openai.com/v1', retries=2, completion=None,
+            time_signature='4/4'):
+    _, _, bar_ticks = meter_details(time_signature)
     if not prompt.strip() or not 1 <= bars <= 64 or not 0 <= retries <= 5:
         raise ValueError('Use a nonempty prompt, 1-64 bars, and 0-5 repair retries')
     if completion is None:
@@ -184,11 +205,11 @@ def compose(prompt, bars=16, model='gpt-4o-mini', api_key=None,
             raise ValueError('Set OPENAI_API_KEY for model generation, or use --demo for an offline smoke test')
         completion = lambda messages: request_completion(messages, model, api_key, base_url)
     messages = [{'role': 'system', 'content': SYSTEM_PROMPT},
-                {'role': 'user', 'content': f'Compose exactly {bars} bars. Request: {prompt}'}]
+                {'role': 'user', 'content': f'Compose exactly {bars} bars in {time_signature}; each part per bar totals {bar_ticks} ticks. Request: {prompt}'}]
     for attempt in range(retries + 1):
         content = completion(messages)
         try:
-            return validate_score(json.loads(content), bars), messages + [{'role': 'assistant', 'content': content}]
+            return validate_score(json.loads(content), bars, time_signature), messages + [{'role': 'assistant', 'content': content}]
         except (ValueError, TypeError) as exc:
             if attempt == retries:
                 raise ValueError(f'Composer returned invalid music after {attempt + 1} attempts: {exc}') from None
@@ -196,22 +217,26 @@ def compose(prompt, bars=16, model='gpt-4o-mini', api_key=None,
                              {'role': 'user', 'content': f'Validation failed: {exc}. Return the complete corrected JSON composition.'}])
 
 
-def demo_score(bars=16):
+def demo_score(bars=16, time_signature='4/4'):
     """Fixed musical fixture, NOT an AI or prompt-conditioned composition."""
+    _, _, bar_ticks = meter_details(time_signature)
     chords = [('C', [48, 52, 55], [72, 74, 76, 79]),
               ('Am', [45, 52, 57], [76, 72, 69, 72]),
               ('F', [41, 48, 53], [69, 72, 77, 76]),
               ('G', [43, 50, 55], [74, 71, 67, 71])]
-    score = dict(title='Together in C', key='C major', tempo=108,
+    score = dict(title='Together in C', key='C major', time_signature=time_signature, tempo=108,
                  melody_program=0, harmony_program=0, bars=[])
     for i in range(bars):
         label, harmony, melody = chords[i % 4]
         if i == bars - 1:
             label, harmony, melody = 'C', [48, 52, 55], [72]
-        durations = [16] if len(melody) == 1 else [4, 2, 2, 8]
+        durations = [bar_ticks] if len(melody) == 1 else [4, 2, 2, 8]
+        if len(melody) > 1 and bar_ticks != 16:
+            durations = [4] * (bar_ticks // 4) + ([bar_ticks % 4] if bar_ticks % 4 else [])
+            melody = [melody[j % len(melody)] for j in range(len(durations))]
         score['bars'].append(dict(chord=label,
             melody=[dict(pitches=[p], ticks=d) for p, d in zip(melody, durations)],
-            harmony=[dict(pitches=harmony, ticks=16)]))
+            harmony=[dict(pitches=harmony, ticks=bar_ticks)]))
     return validate_score(score, bars)
 
 
@@ -224,7 +249,7 @@ def abc_pitch(pitch):
 
 
 def to_abc(score):
-    lines = ['X:1', 'T:' + score['title'], 'C:Composer A', 'M:4/4', 'L:1/16',
+    lines = ['X:1', 'T:' + score['title'], 'C:Composer A', 'M:' + score.get('time_signature', '4/4'), 'L:1/16',
              f'Q:1/4={score["tempo"]}', '%%score (1 2)',
              'V:1 name="Melody" clef=treble', 'V:2 name="Harmony" clef=bass',
              'K:C', '% Sounding pitches are explicit; intended key: ' + score['key']]
@@ -251,12 +276,16 @@ def vlq(value):
 
 
 def to_midi(score):
+    numerator, denominator, _ = meter_details(score.get('time_signature', '4/4'))
+    click_clocks = 96 // denominator
+    if denominator == 8 and numerator > 3 and numerator % 3 == 0:
+        click_clocks *= 3
     tracks = []
     for channel, part in enumerate(('melody', 'harmony')):
         events = []
         if channel == 0:
             events.append((0, b'\xff\x51\x03' + int(60000000 / score['tempo']).to_bytes(3, 'big')))
-            events.append((0, b'\xff\x58\x04\x04\x02\x18\x08'))
+            events.append((0, b'\xff\x58\x04' + bytes([numerator, denominator.bit_length() - 1, click_clocks, 8])))
         events.append((0, bytes([0xC0 | channel, score[part + '_program']])))
         tick = 0
         for bar in score['bars']:
@@ -278,14 +307,15 @@ def to_midi(score):
 def write_wav(score, path, sample_rate=16000):
     # Stream one bar at a time; quiet additive synth is a portable preview.
     samples_per_tick = sample_rate * 60 / score['tempo'] / 4
+    _, _, bar_ticks = meter_details(score.get('time_signature', '4/4'))
     with wave.open(str(path), 'wb') as output:
         output.setparams((1, 2, sample_rate, 0, 'NONE', 'not compressed'))
         for bar_index, bar in enumerate(score['bars']):
-            bar_start = round(bar_index * 16 * samples_per_tick)
-            size = round((bar_index + 1) * 16 * samples_per_tick) - bar_start
+            bar_start = round(bar_index * bar_ticks * samples_per_tick)
+            size = round((bar_index + 1) * bar_ticks * samples_per_tick) - bar_start
             samples = [0.0] * size
             for part in ('melody', 'harmony'):
-                tick = bar_index * 16
+                tick = bar_index * bar_ticks
                 for event in bar[part]:
                     start = round(tick * samples_per_tick) - bar_start
                     end = round((tick + event['ticks']) * samples_per_tick) - bar_start
@@ -316,7 +346,7 @@ def export(score, output_dir, metadata):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='One agent composes both melody and harmony in 4/4.')
+    parser = argparse.ArgumentParser(description='One agent composes both melody and harmony in a chosen meter.')
     try:
         load_dotenv()
     except (ValueError, OSError) as exc:
@@ -324,6 +354,7 @@ def main(argv=None):
     parser.add_argument('-p', '--prompt', required=True)
     parser.add_argument('-o', '--output-dir', '--output_dir', help='Parent folder for automatically numbered A results')
     parser.add_argument('--bars', type=int, default=16, choices=range(1, 65), metavar='1-64')
+    parser.add_argument('--time-signature', default='4/4', help='Meter N/D, e.g. 3/4, 6/8, 7/8 (default: 4/4)')
     endpoint = os.environ.get('AZURE_OPENAI_ENDPOINT', os.environ.get('OPENAI_ENDPOINT', '')).strip()
     default_base = endpoint.rstrip('/') + '/openai/v1' if endpoint else os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
     parser.add_argument('--model', default=os.environ.get('AZURE_OPENAI_DEPLOYMENT', os.environ.get('OPENAI_MODEL', '' if endpoint else 'gpt-4o-mini')))
@@ -335,12 +366,13 @@ def main(argv=None):
         if not args.prompt.strip():
             raise ValueError('Prompt cannot be empty')
         if args.demo:
-            score, messages = demo_score(args.bars), []
+            score, messages = demo_score(args.bars, args.time_signature), []
         else:
             if not args.model.strip():
                 raise ValueError('Set OPENAI_MODEL or AZURE_OPENAI_DEPLOYMENT to your enabled course deployment')
             api_key = os.environ.get('AZURE_OPENAI_API_KEY', os.environ.get('OPENAI_API_KEY'))
-            score, messages = compose(args.prompt, args.bars, args.model, api_key, args.base_url, args.retries)
+            score, messages = compose(args.prompt, args.bars, args.model, api_key, args.base_url, args.retries,
+                                      time_signature=args.time_signature)
         folder = export(score, reserve_result('A', args.output_dir), dict(prompt=args.prompt, mode='offline-demo' if args.demo else 'single-agent',
                         model=None if args.demo else args.model, messages=messages))
     except (ValueError, RuntimeError, OSError) as exc:

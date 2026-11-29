@@ -78,6 +78,40 @@ class AudioRenderingTests(unittest.TestCase):
             self.assertEqual(sorted(note_counts), [8, 8])
             self.assertEqual(programs, {0, 24})
 
+    def test_named_voices_and_uneven_endings_preserve_the_written_score(self):
+        from music21 import midi
+        abc = SHORT_ABC.replace('V:1', 'V:Mel').replace('V:2', 'V:Acc')
+        abc = abc.replace('d2 c2 B2 G2 |]', 'd4 c2 B2 G2 |]')
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / 'named.abc'
+            source.write_text(abc)
+            render_audio.render_abc_to_wav(source)
+            self.assertEqual(source.read_text(), abc)
+            metadata = json.loads(source.with_suffix('.render.json').read_text())
+            self.assertEqual(metadata['voice_note_counts'], [8, 8])
+            self.assertEqual(metadata['voice_midi_programs'], [0, 24])
+            self.assertEqual(metadata['voice_duration_quarter_beats'], [9, 8])
+            self.assertTrue(metadata['warnings'])
+            with wave.open(str(source.with_suffix('.wav')), 'rb') as audio:
+                self.assertAlmostEqual(audio.getnframes() / audio.getframerate(), 6.5, delta=.05)
+
+    def test_written_out_tempo_renders_at_the_requested_speed(self):
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / 'tempo.abc'
+            original = SHORT_ABC.replace('Q:1/4=120', 'Q:1/4= seventy-two')
+            source.write_text(original)
+            render_audio.render_abc_to_wav(source)
+            self.assertEqual(source.read_text(), original)
+            with wave.open(str(source.with_suffix('.wav')), 'rb') as audio:
+                self.assertAlmostEqual(audio.getnframes() / audio.getframerate(), 8 * 60 / 72 + 2, delta=.05)
+
+    def test_tempo_number_normalization_and_clear_rejection(self):
+        for words, number in [('seventy-two', 72), ('one hundred and twenty', 120), ('ninety', 90)]:
+            self.assertEqual(render_audio._normalize_tempos('Q:1/4= ' + words), 'Q:1/4=' + str(number))
+        self.assertEqual(render_audio._normalize_tempos('Q:1/4=72'), 'Q:1/4=72')
+        with self.assertRaisesRegex(ValueError, 'numeric-BPM'):
+            render_audio._normalize_tempos('Q:1/4=very slow')
+
     def test_same_instrument_voices_keep_independent_midi_channels(self):
         from music21 import midi
 

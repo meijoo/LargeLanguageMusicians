@@ -16,6 +16,73 @@ import composer
 
 
 class ComposerTests(unittest.TestCase):
+    def test_meter_validation_and_legacy_scores(self):
+        legacy = composer.demo_score(1)
+        del legacy['time_signature']
+        composer.validate_score(legacy, 1)
+        for signature in ['0/4', '33/4', '3/3', '3/32', '3/0', '3/4\nK:G', None]:
+            with self.subTest(signature=signature), self.assertRaises(ValueError):
+                composer.demo_score(1, signature)
+        with self.assertRaisesRegex(ValueError, 'Expected time_signature 3/4'):
+            composer.validate_score(legacy, 1, '3/4')
+        wrong = composer.demo_score(1, '3/4')
+        wrong['bars'][0]['melody'][0]['ticks'] = 16
+        with self.assertRaisesRegex(ValueError, 'duration'):
+            composer.validate_score(wrong, 1)
+
+    def test_meter_request_and_repair_preserve_requested_meter(self):
+        replies = iter([composer.demo_score(1), composer.demo_score(1, '7/8')])
+        calls = []
+        def completion(messages):
+            calls.append(copy.deepcopy(messages))
+            return json.dumps(next(replies))
+        score, _ = composer.compose('An irregular dance.', bars=1,
+                                    time_signature='7/8', completion=completion)
+        self.assertEqual(score['time_signature'], '7/8')
+        self.assertIn('14 ticks', calls[0][-1]['content'])
+        self.assertIn('Expected time_signature 7/8', calls[1][-1]['content'])
+
+    def test_meter_exports_preserve_bar_lengths_and_midi_time_signature(self):
+        for signature in ['2/4', '3/4', '6/8', '7/8', '5/4', '12/8', '1/16']:
+            with self.subTest(signature=signature), tempfile.TemporaryDirectory() as tmp:
+                score = composer.demo_score(2, signature)
+                numerator, denominator, bar_ticks = composer.meter_details(signature)
+                composer.validate_score(score, 2, signature)
+                for bar in score['bars']:
+                    for part in ('melody', 'harmony'):
+                        self.assertEqual(sum(event['ticks'] for event in bar[part]), bar_ticks)
+                folder = composer.export(score, tmp, {})
+                self.assertIn(f'M:{signature}\n', (folder / 'composition.abc').read_text())
+                midi = (folder / 'composition.mid').read_bytes()
+                self.assertIn(b'\xff\x58\x04' + bytes([numerator, denominator.bit_length() - 1]), midi)
+                # Decode both tracks and verify their absolute end times.
+                pos = 14
+                for _ in range(2):
+                    length = int.from_bytes(midi[pos+4:pos+8], 'big')
+                    cursor, end, tick = pos + 8, pos + 8 + length, 0
+                    while cursor < end:
+                        delta = 0
+                        while True:
+                            byte = midi[cursor]
+                            cursor += 1
+                            delta = (delta << 7) | (byte & 127)
+                            if byte < 128:
+                                break
+                        tick += delta
+                        status = midi[cursor]
+                        cursor += 1
+                        if status == 255:
+                            kind, size = midi[cursor:cursor+2]
+                            cursor += 2 + size
+                            if kind == 47:
+                                self.assertEqual(tick, 2 * bar_ticks * 120)
+                        else:
+                            cursor += 1 if status & 240 == 192 else 2
+                    pos = end
+                with wave.open(str(folder / 'composition.wav')) as audio:
+                    self.assertAlmostEqual(audio.getnframes() / audio.getframerate(),
+                        2 * numerator * 4 / denominator * 60 / score['tempo'], places=4)
+
     def test_unc_cli_environment_aliases(self):
         settings = {'OPENAI_API_KEY': 'legacy-key', 'AZURE_OPENAI_API_KEY': 'azure-key',
                     'OPENAI_MODEL': 'legacy-model', 'AZURE_OPENAI_DEPLOYMENT': 'azure-model',

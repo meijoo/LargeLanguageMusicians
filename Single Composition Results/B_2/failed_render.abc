@@ -1,0 +1,14 @@
+X:1
+T:Nocturne of the Fallen Star
+M:4/4
+L:1/8
+Q:1/4=72
+V:Mel clef=treble name="Melody"
+%%MIDI program 40
+V:Acc clef=bass name="Piano"
+%%MIDI program 0
+K:Dm
+V:Mel
+"Dm"D2 F2 A2 d2|"Bb"c2 B2 A2 F2|"Gm"G2 A B c d2 e|"A"f2 e2 d2 c2|"Dm"d2 c2 A2 F2|"F"A2 c2 d2 e2|"C"g2 e2 d2 c2|"A"^g2 a2 c2 e2|"Bb"d2 f2 g2 a2|"Gm"g2 f2 d2 B2|"Dm"A2 d2 f2 a2|"A"^g2 a2 c2 e2|"Bb"f2 d2 c2 B2|"Gm"G2 B2 d2 g2|"A"A2 ^G2 A2 c2|"Dm"!fermata!d4 a2 f2 d2
+V:Acc
+D2 A2 d2 f2|B2 F2 b2 d2|G2 D2 g2 b2|A2 E2 ^c2 e2|D2 A2 d2 f2|F2 C2 a2 c2|C2 G2 c2 e2|A2 E2 ^c2 e2|B2 F2 b2 d2|G2 D2 g2 b2|D2 A2 d2 f2|A2 E2 ^c2 e2|B2 F2 b2 d2|G2 D2 g2 b2|A2 E2 ^c2 e2|D2 A2 d2 D2

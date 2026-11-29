@@ -1,0 +1,17 @@
+X:1
+T:Black Sails at Midnight
+C:Composer A
+M:4/4
+L:1/16
+Q:1/4=112
+%%score (1 2)
+V:1 name="Melody" clef=treble
+V:2 name="Harmony" clef=bass
+K:C
+% Sounding pitches are explicit; intended key: D minor
+V:1
+%%MIDI program 40
+"Dm"=D4 =F4 =A4 =C'4 | "Bb"=A4 ^A4 =D'4 =C'4 | "Gm"=G4 =A4 ^A4 =D'4 | "A7"=E'4 =D'4 ^C'4 =A4 | "Dm"=D2 =F2 =E4 =F4 =A4 | "F"=A4 =C'4 =A4 =G4 | "Gm"^A4 =A4 =G4 =F4 | "A7"^C'4 =E'4 =F'4 =D'4 | "Bb"^A4 =D'4 =F'4 =D'4 | "C"=C'4 =E'4 =G'4 =E'4 | "Dm"=A4 =C'4 =D'4 =F'4 | "E7"^G4 =B4 =D'4 ^C'4 | "Gm"=D'4 ^A4 =G4 =A4 | "A7b9"^A4 =A4 =G4 =E4 | "Dm/A"=F4 =E4 =D4 ^C4 | "Dm"=D4 =A4 =F4 =D4 |]
+V:2
+%%MIDI program 48
+[=D,,=A,,=D,=F,]16 | [^A,,,=F,,^A,,=D,]16 | [=G,,,=D,,=G,,^A,,]16 | [=A,,,=E,,=A,,^C,=E,]8 [=E,,=A,,^C,=E,=A,]8 | [=D,,=A,,=D,=F,]16 | [=F,,,=C,,=F,,=A,,]16 | [=G,,,=D,,=G,,^A,,]8 [=D,,=G,,^A,,=D,]8 | [=A,,,=E,,=A,,^C,=E,]16 | [^A,,,=F,,^A,,=D,]16 | [=C,,=G,,=C,=E,]8 [=G,,=C,=E,=G,]8 | [=D,,=A,,=D,=F,]16 | [=E,,,=B,,,=E,,^G,,=B,,]16 | [=G,,,=D,,=G,,^A,,]16 | [=A,,,=E,,=A,,^C,=E,^A,]8 [=E,,=A,,^C,=E,^A,^C]8 | [=A,,=D,=F,=A,]16 | [=D,,=A,,=D,=F,=A,]16 |]
