@@ -132,3 +132,14 @@ Its pitches are absolute GM drum keys (36 kick, 38 snare, 42 closed hi-hat,
 does not change drum selection. Combine simultaneous hits in ABC chords. The
 renderer selects the SoundFont percussion bank, so these are drum sounds.
 Both standalone and negotiated outputs support these arrangements.
+
+Negotiation compares musical plans independently of JSON/ABC encoding. Each
+proposal includes computed playback facts: quarter-note BPM, instrument programs,
+pitch ranges and actual drum keys. For example, `Q:1/8=176` is 88 quarter-note
+BPM, and MIDI kick 36 is ABC `=C,,` (38 snare `=D,,`, 42 hi-hat `^F,,`,
+46 open hi-hat `^A,,`, 49 crash `^C,`). Equivalent notation is not a reason
+to reject a plan. Agents retain settled compromises and can accept without
+inventing another critique. Technical repairs preserve the original full musical
+plan and explicit acceptance decision; a repair cannot substitute a repair
+checklist or change consent. Missing or invalid fields still require correction.
+The six-turn limit and explicit mutual-acceptance requirement remain in effect.

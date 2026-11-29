@@ -5,6 +5,10 @@ writes melody and playable harmony together as a validated JSON score. It uses
 configurable time signatures (4/4 by default), integer sixteenth-note durations,
 and 1–64 bars (16 by default). Invalid
 scores can be repaired by the same model up to the configured retry limit.
+Temporary disconnects, interrupted reads and connection timeouts retry the same
+model request up to three total attempts, waiting one then two seconds. These
+transport retries do not consume validation repairs or negotiation turns.
+Authentication and certificate failures are reported without retrying.
 
 Run from the repository root with the existing environment and root `.env`:
 

@@ -138,6 +138,55 @@ class ComposerTests(unittest.TestCase):
                 composer.request_completion([], 'test-model', 'fake-secret', 'https://example.com/v1')
         self.assertNotIn('fake-secret', str(raised.exception))
 
+    def test_transient_disconnect_retries_identical_request(self):
+        import http.client
+        import io
+        reply = io.StringIO(json.dumps({'choices': [{'message': {'content': '{"ok":true}'}}]}))
+        messages = [{'role': 'user', 'content': 'Keep the existing negotiated plan.'}]
+        original = copy.deepcopy(messages)
+        with patch('composer.open_request', side_effect=[http.client.RemoteDisconnected('closed'), reply]) as send, \
+             patch('composer.time.sleep') as sleep:
+            self.assertEqual(composer.request_completion(messages, 'model', 'secret', 'https://example.com/v1'), '{"ok":true}')
+        self.assertEqual(send.call_count, 2)
+        self.assertIs(send.call_args_list[0].args[0], send.call_args_list[1].args[0])
+        self.assertEqual(messages, original)
+        sleep.assert_called_once_with(1)
+
+    def test_connection_retries_are_bounded_and_do_not_echo_secrets(self):
+        import http.client
+        with patch('composer.open_request', side_effect=http.client.RemoteDisconnected('fake-secret')) as send, \
+             patch('composer.time.sleep') as sleep:
+            with self.assertRaisesRegex(RuntimeError, 'connection failed after 3 attempts') as caught:
+                composer.request_completion([], 'model', 'fake-secret', 'https://example.com/v1')
+        self.assertEqual(send.call_count, 3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [1, 2])
+        self.assertNotIn('fake-secret', str(caught.exception))
+
+    def test_partial_response_retries_without_committing_text(self):
+        import http.client
+        import io
+        class Interrupted(io.StringIO):
+            def read(self, *args):
+                raise http.client.IncompleteRead(b'{"partial":', 20)
+        reply = io.StringIO(json.dumps({'output': [{'type': 'message', 'content': [
+            {'type': 'output_text', 'text': '{"ok":true}'}]}]}))
+        with patch('composer.open_request', side_effect=[Interrupted(), reply]) as send, patch('composer.time.sleep'):
+            result = composer.request_completion([], 'model', 'secret', 'https://example.com/openai/v1')
+        self.assertEqual(result, '{"ok":true}')
+        self.assertEqual(send.call_count, 2)
+
+    def test_authentication_and_certificate_errors_are_not_retried(self):
+        import urllib.error
+        failures = [urllib.error.HTTPError('https://example.com', 401, 'Unauthorized', {}, None),
+                    urllib.error.URLError(ssl.SSLCertVerificationError('untrusted'))]
+        for failure in failures:
+            with self.subTest(failure=failure), patch('composer.open_request', side_effect=failure) as send, \
+                 patch('composer.time.sleep') as sleep:
+                with self.assertRaises(RuntimeError):
+                    composer.request_completion([], 'model', 'secret', 'https://example.com/v1')
+                self.assertEqual(send.call_count, 1)
+                sleep.assert_not_called()
+
     def test_macos_missing_certificates_uses_system_bundle(self):
         with patch.dict(os.environ, {}, clear=True), \
              patch('composer.sys.platform', 'darwin'), \

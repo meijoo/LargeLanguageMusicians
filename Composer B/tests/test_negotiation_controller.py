@@ -11,7 +11,7 @@ from composer_b.negotiate import run, validate_a_reply
 
 
 class ControllerTests(unittest.TestCase):
-    def exercise(self, accepts, different_plan=False, full_six_turns=False, withdraw_at_end=False, debug=True, time_signature='4/4', missing_acceptance=False, always_missing=False):
+    def exercise(self, accepts, different_plan=False, full_six_turns=False, withdraw_at_end=False, debug=True, time_signature='4/4', missing_acceptance=False, always_missing=False, repair_plan_drift=False):
         score = composer.demo_score(16, time_signature)
         score.update(melody_program=4, harmony_program=4)
         plan = ('Use a 16-bar piano blues with a final tonic cadence.',)
@@ -29,6 +29,12 @@ class ControllerTests(unittest.TestCase):
         invalid = json.dumps(invalid)
         replies = ([invalid] * 3 if always_missing else
                    [invalid, wrapper, wrapper, wrapper] if missing_acceptance else None)
+        if repair_plan_drift:
+            broken = json.loads(wrapper)
+            broken['score']['bars'][0]['melody'][0]['ticks'] = 1
+            drifted = json.loads(wrapper)
+            drifted['plan'] = ['Technical repair: fixed the first bar.']
+            replies = [json.dumps(broken), json.dumps(drifted), wrapper, wrapper]
         def fake_export(score, output, metadata):
             output.mkdir(parents=True, exist_ok=True)
             for name in ('composition.wav', 'composition.mid', 'composition.json', 'composition.abc', 'composition.render.json', 'run.json'):
@@ -114,6 +120,13 @@ class ControllerTests(unittest.TestCase):
                               score=composer.demo_score(16)))
         with self.assertRaisesRegex(ValueError, 'missing:.*accepts_peer_plan'):
             validate_a_reply(raw, '4/4')
+
+    def test_a_repairs_cannot_replace_the_musical_plan(self):
+        result = self.exercise(True, repair_plan_drift=True)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(len(result['a_validation_errors']), 2)
+        self.assertIn('preserve the original plan', result['a_validation_errors'][1]['error'])
+        self.assertEqual(len(result['exchanges']), 5)
 
     def test_success_keeps_only_final_outputs_without_debug(self):
         self.exercise(True, debug=False)
