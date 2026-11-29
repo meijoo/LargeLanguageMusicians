@@ -80,6 +80,23 @@ Layers can rest for entire bars to create entrances and breakdowns, but each
 layer must sound somewhere. Keep the arrangement coherent and playable.
 Do not add layers that contradict the user's instrumentation requests."""
 
+SYSTEM_PROMPT += """\nFor expressive playback, any event may also include optional
+\"dynamic\":\"p\" (ppp, pp, p, mp, mf, f, ff, fff) and \"accent\":true.
+A dynamic persists within that instrument until the next marking; an accent
+applies only to that event. Write section dynamics and phrase accents when requested."""
+
+EXPRESSION_VELOCITIES = dict(ppp=24, pp=36, p=48, mp=60, mf=76, f=92, ff=108, fff=120)
+
+
+def validate_expression(event):
+    if not isinstance(event, dict):
+        return  # The surrounding event validator supplies the diagnostic.
+    if 'dynamic' in event and (not isinstance(event['dynamic'], str)
+                               or event['dynamic'] not in EXPRESSION_VELOCITIES):
+        raise ValueError('Event dynamic must be ppp, pp, p, mp, mf, f, ff, or fff')
+    if 'accent' in event and type(event['accent']) is not bool:
+        raise ValueError('Event accent must be boolean')
+
 
 def meter_details(time_signature):
     """Return numerator, denominator, and sixteenth-note ticks in one bar."""
@@ -119,6 +136,7 @@ def validate_score(score, bars, time_signature=None):
             total = 0
             audible = False
             for event in events:
+                validate_expression(event)
                 if not isinstance(event, dict) or type(event.get('ticks')) is not int or not 1 <= event['ticks'] <= bar_ticks:
                     raise ValueError(f'Bar {i}: invalid {part} duration')
                 pitches = event.get('pitches')
@@ -151,6 +169,7 @@ def validate_score(score, bars, time_signature=None):
                 raise ValueError(f'Layer {layer["name"]}, bar {index}: needs 1-{bar_ticks} events')
             total = 0
             for event in events:
+                validate_expression(event)
                 if not isinstance(event, dict) or type(event.get('ticks')) is not int or not 1 <= event['ticks'] <= bar_ticks:
                     raise ValueError(f'Layer {layer["name"]}, bar {index}: invalid duration')
                 pitches = event.get('pitches')
@@ -337,7 +356,9 @@ def to_abc(score):
             for event in events:
                 pitches = event['pitches']
                 token = 'z' if not pitches else abc_pitch(pitches[0]) if len(pitches) == 1 else '[' + ''.join(map(abc_pitch, pitches)) + ']'
-                notes.append(token + str(event['ticks']))
+                expression = ('!' + event['dynamic'] + '!' if 'dynamic' in event else '')
+                expression += '!>!' if event.get('accent') else ''
+                notes.append(expression + token + str(event['ticks']))
             measures.append(('"' + score['bars'][index]['chord'] + '"' if voice == 1 else '') + ' '.join(notes))
         lines.append(' | '.join(measures) + ' |]')
     return '\n'.join(lines) + '\n'
@@ -368,10 +389,13 @@ def to_midi(score):
             events.append((0, b'\xff\x58\x04' + bytes([numerator, denominator.bit_length() - 1, click_clocks, 8])))
         events.append((0, bytes([0xC0 | channel, part['program']])))
         tick = 0
+        velocity = 90 if channel == 0 else 60
         for events_in_bar in part['bars']:
             for event in events_in_bar:
+                velocity = EXPRESSION_VELOCITIES.get(event.get('dynamic'), velocity)
+                sounding_velocity = min(127, velocity + (12 if event.get('accent') else 0))
                 for pitch in event['pitches']:
-                    events.append((tick, bytes([0x90 | channel, pitch, 90 if channel == 0 else 60])))
+                    events.append((tick, bytes([0x90 | channel, pitch, sounding_velocity])))
                     events.append((tick + event['ticks'] * 120, bytes([0x80 | channel, pitch, 0])))
                 tick += event['ticks'] * 120
         events.sort(key=lambda item: item[0])  # stable: old note-offs precede next note-ons

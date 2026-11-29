@@ -1,0 +1,1902 @@
+{
+  "title": "Candles and Bells",
+  "key": "C major",
+  "time_signature": "4/4",
+  "tempo": 112,
+  "melody_program": 56,
+  "harmony_program": 0,
+  "bars": [
+    {
+      "chord": "C",
+      "melody": [
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 2,
+          "dynamic": "mp",
+          "accent": true
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            48,
+            52,
+            55
+          ],
+          "ticks": 8,
+          "dynamic": "mp"
+        },
+        {
+          "pitches": [],
+          "ticks": 8
+        }
+      ]
+    },
+    {
+      "chord": "G/B",
+      "melody": [
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 6
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            47,
+            50,
+            55
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 12
+        }
+      ]
+    },
+    {
+      "chord": "Am",
+      "melody": [
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            71
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 6
+        },
+        {
+          "pitches": [],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            45,
+            48,
+            52
+          ],
+          "ticks": 6
+        },
+        {
+          "pitches": [],
+          "ticks": 10
+        }
+      ]
+    },
+    {
+      "chord": "F",
+      "melody": [
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            71
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4,
+          "dynamic": "p"
+        },
+        {
+          "pitches": [],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            41,
+            45,
+            48
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 12
+        }
+      ]
+    },
+    {
+      "chord": "C/E",
+      "melody": [
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 2,
+          "dynamic": "mp",
+          "accent": true
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            79
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            40,
+            48,
+            52
+          ],
+          "ticks": 8,
+          "dynamic": "mp"
+        },
+        {
+          "pitches": [],
+          "ticks": 8
+        }
+      ]
+    },
+    {
+      "chord": "F",
+      "melody": [
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 6
+        },
+        {
+          "pitches": [],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            79
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            77
+          ],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            41,
+            45,
+            48
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 12
+        }
+      ]
+    },
+    {
+      "chord": "G",
+      "melody": [
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            77
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            79
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            43,
+            47,
+            50
+          ],
+          "ticks": 6
+        },
+        {
+          "pitches": [],
+          "ticks": 10
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "melody": [
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 8
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            48,
+            52,
+            55
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 12
+        }
+      ]
+    },
+    {
+      "chord": "Am",
+      "melody": [
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 12,
+          "dynamic": "p"
+        },
+        {
+          "pitches": [],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            45,
+            48,
+            52
+          ],
+          "ticks": 8,
+          "dynamic": "p"
+        },
+        {
+          "pitches": [],
+          "ticks": 8
+        }
+      ]
+    },
+    {
+      "chord": "Em",
+      "melody": [
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 4,
+          "dynamic": "p"
+        },
+        {
+          "pitches": [],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            69
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            67
+          ],
+          "ticks": 6
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            40,
+            43,
+            47
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 12
+        }
+      ]
+    },
+    {
+      "chord": "F",
+      "melody": [
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 8
+        },
+        {
+          "pitches": [],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            41,
+            45,
+            48
+          ],
+          "ticks": 8
+        },
+        {
+          "pitches": [],
+          "ticks": 8
+        }
+      ]
+    },
+    {
+      "chord": "G",
+      "melody": [
+        {
+          "pitches": [],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 6
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            43,
+            47,
+            50
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 12
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "melody": [
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 2,
+          "dynamic": "mf",
+          "accent": true
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            79
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            48,
+            52,
+            55
+          ],
+          "ticks": 8,
+          "dynamic": "mf"
+        },
+        {
+          "pitches": [],
+          "ticks": 8
+        }
+      ]
+    },
+    {
+      "chord": "F",
+      "melody": [
+        {
+          "pitches": [
+            77
+          ],
+          "ticks": 6
+        },
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 4,
+          "dynamic": "p"
+        },
+        {
+          "pitches": [],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            41,
+            45,
+            48
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 12
+        }
+      ]
+    },
+    {
+      "chord": "G",
+      "melody": [
+        {
+          "pitches": [
+            74
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            76
+          ],
+          "ticks": 2
+        },
+        {
+          "pitches": [
+            77
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [
+            79
+          ],
+          "ticks": 4
+        },
+        {
+          "pitches": [],
+          "ticks": 4
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            43,
+            47,
+            50
+          ],
+          "ticks": 8
+        },
+        {
+          "pitches": [],
+          "ticks": 8
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "melody": [
+        {
+          "pitches": [
+            72
+          ],
+          "ticks": 8,
+          "dynamic": "p"
+        },
+        {
+          "pitches": [],
+          "ticks": 8
+        }
+      ],
+      "harmony": [
+        {
+          "pitches": [
+            48,
+            52,
+            55
+          ],
+          "ticks": 4,
+          "dynamic": "p"
+        },
+        {
+          "pitches": [],
+          "ticks": 12
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Glockenspiel",
+      "program": 9,
+      "percussion": false,
+      "bars": [
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "mp"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "mp"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 12,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              84
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "mp"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "mp"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 12,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              79
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 12,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              79
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 12,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              84
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "p"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "p"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 12,
+            "dynamic": "p"
+          },
+          {
+            "pitches": [
+              79
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 12,
+            "dynamic": "p"
+          },
+          {
+            "pitches": [
+              79
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "mf"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 12,
+            "dynamic": "mf"
+          },
+          {
+            "pitches": [
+              81
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 12,
+            "dynamic": "mf"
+          },
+          {
+            "pitches": [
+              84
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "p"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Electric Bass",
+      "program": 33,
+      "percussion": false,
+      "bars": [
+        [
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 8,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 8,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              38
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              45
+            ],
+            "ticks": 8,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              40
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              45
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              41
+            ],
+            "ticks": 8,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              41
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              40
+            ],
+            "ticks": 8,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              47
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              40
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              41
+            ],
+            "ticks": 8,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              41
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 8,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              38
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 8,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "p"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "p"
+          }
+        ],
+        [
+          {
+            "pitches": [
+              41
+            ],
+            "ticks": 8,
+            "dynamic": "p"
+          },
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              41
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 8,
+            "dynamic": "p"
+          },
+          {
+            "pitches": [
+              38
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 8,
+            "dynamic": "mf"
+          },
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              41
+            ],
+            "ticks": 8,
+            "dynamic": "mf"
+          },
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              41
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 8,
+            "dynamic": "mf"
+          },
+          {
+            "pitches": [
+              38
+            ],
+            "ticks": 4
+          },
+          {
+            "pitches": [
+              43
+            ],
+            "ticks": 4
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36
+            ],
+            "ticks": 16,
+            "dynamic": "p"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Drum Kit",
+      "program": 0,
+      "percussion": true,
+      "bars": [
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              46
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42,
+              46
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42,
+              46
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mp"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "p"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "p"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "p"
+          }
+        ],
+        [
+          {
+            "pitches": [],
+            "ticks": 16,
+            "dynamic": "p"
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mf"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42,
+              46
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mf"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "mf"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42,
+              46
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ],
+        [
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2,
+            "dynamic": "p"
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              36,
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              42
+            ],
+            "ticks": 2
+          },
+          {
+            "pitches": [
+              38,
+              42
+            ],
+            "ticks": 2
+          }
+        ]
+      ]
+    }
+  ],
+  "playback_mix": {
+    "controller": 7,
+    "voice_volumes": [
+      104,
+      64,
+      76,
+      86,
+      58
+    ],
+    "source": "composition.abc"
+  }
+}

@@ -53,6 +53,10 @@ assets as Composer B. The original ComposerX directory is unchanged.
 
 ## Layered arrangements
 
+Events may include `dynamic` (`ppp`, `pp`, `p`, `mp`, `mf`, `f`, `ff`, or `fff`)
+and boolean `accent`. Dynamics persist within a part; accents affect one event.
+ABC, MIDI and sampled WAV exports preserve these expressive markings.
+
 The main melody and harmony can be joined by up to four additional `layers`: bass,
 percussion, countermelody, pads or other instrumental colors. Each layer specifies
 `name`, `program` (0–127), `percussion` (boolean), and `bars` (one event list per

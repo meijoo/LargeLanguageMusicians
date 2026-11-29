@@ -133,6 +133,16 @@ does not change drum selection. Combine simultaneous hits in ABC chords. The
 renderer selects the SoundFont percussion bank, so these are drum sounds.
 Both standalone and negotiated outputs support these arrangements.
 
+For different instrument levels, place `%%MIDI control 7 N` in each ABC voice,
+with `N` from 0 to 127. The renderer preserves this channel volume in both MIDI
+and WAV and records the values in `voice_midi_volumes` in the rendering metadata.
+Use one fixed channel volume per voice.
+
+Written ABC dynamics (`!ppp!` through `!fff!`, including `!mp!` and `!mf!`)
+and accents (`!>!` or `!accent!`) also affect note velocities in MIDI and WAV.
+Dynamics persist within a voice, while accents apply to one event. The rendering
+metadata lists the resulting explicit note velocities for each voice.
+
 Negotiation compares musical plans independently of JSON/ABC encoding. Each
 proposal includes computed playback facts: quarter-note BPM, instrument programs,
 pitch ranges and actual drum keys. For example, `Q:1/8=176` is 88 quarter-note

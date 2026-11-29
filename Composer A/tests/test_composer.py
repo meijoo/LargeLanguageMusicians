@@ -16,6 +16,32 @@ import composer
 
 
 class ComposerTests(unittest.TestCase):
+    def test_expression_is_validated_and_preserved_by_exports(self):
+        from music21 import midi
+
+        score = composer.demo_score(1)
+        score['bars'][0]['melody'] = [dict(pitches=[pitch], ticks=4) for pitch in (72, 74, 76, 72)]
+        melody = score['bars'][0]['melody']
+        melody[0]['dynamic'] = 'p'
+        melody[1]['accent'] = True
+        melody[2]['dynamic'] = 'mf'
+        composer.validate_score(score, 1)
+        self.assertIn('!p!', composer.to_abc(score))
+        self.assertIn('!>!', composer.to_abc(score))
+        direct = midi.MidiFile()
+        direct.readstr(composer.to_midi(score))
+        self.assertEqual([event.velocity for event in direct.tracks[0].events if event.isNoteOn()],
+                         [48, 60, 76, 76])
+        with tempfile.TemporaryDirectory() as directory:
+            composer.export(score, directory, {})
+            metadata = json.loads((Path(directory) / 'composition.render.json').read_text())
+            self.assertEqual(metadata['voice_note_velocities'][0], [48, 60, 76])
+        for field, value in [('dynamic', 'loud'), ('dynamic', []), ('accent', 1)]:
+            invalid = copy.deepcopy(score)
+            invalid['bars'][0]['melody'][0][field] = value
+            with self.assertRaises(ValueError):
+                composer.validate_score(invalid, 1)
+
     def test_meter_validation_and_legacy_scores(self):
         legacy = composer.demo_score(1)
         del legacy['time_signature']

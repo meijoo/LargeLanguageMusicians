@@ -18,6 +18,42 @@ else:
 
 SAMPLE_RATE = 44100
 RELEASE_SECONDS = 2
+EXPRESSION_VELOCITIES = dict(ppp=24, pp=36, p=48, mp=60, mf=76, f=92, ff=108, fff=120)
+
+
+def _apply_expression(score, normalized):
+    """Preserve written ABC dynamics/accents that music21's importer drops."""
+    from music21 import abcFormat
+
+    bodies = re.split(r'(?m)^V:[^\n]*\n', normalized)[1:]
+    if not bodies:
+        bodies = [normalized]
+    for part, body in zip(score.parts, bodies):
+        if not re.search(r'!(?:ppp|pp|p|mp|mf|f|ff|fff|>|accent)!', body):
+            continue
+        # Tokenizing each chunk keeps chords/rests as single written events.
+        # Dynamics persist; accents affect only the following note or chord.
+        velocities, velocity, accent = [], 76, False
+        for chunk in re.split(r'(!(?:ppp|pp|p|mp|mf|f|ff|fff|>|accent)!)', body):
+            marking = chunk.strip('!') if chunk.startswith('!') and chunk.endswith('!') else None
+            if marking in EXPRESSION_VELOCITIES:
+                velocity = EXPRESSION_VELOCITIES[marking]
+            elif marking in ('>', 'accent'):
+                accent = True
+            else:
+                handler = abcFormat.ABCHandler()
+                handler.tokenize(chunk)
+                for token in handler.tokens:
+                    if isinstance(token, (abcFormat.ABCNote, abcFormat.ABCChord)):
+                        velocities.append(min(127, velocity + (12 if accent else 0)))
+                        accent = False
+        events = list(part.recurse().notesAndRests)
+        if len(events) != len(velocities):
+            raise ValueError('Written dynamics could not be mapped to ABC events reliably.')
+        for event, velocity in zip(events, velocities):
+            if not event.isRest:
+                event.volume.velocity = velocity
+                event.volume.velocityIsRelative = False
 
 
 def _english_tempo(value: str) -> int:
@@ -129,6 +165,17 @@ def render_abc_to_wav(
     source = Path(abc_path)
     source_bytes = source.read_bytes()
     normalized, programs = _prepare_voices(source_bytes.decode("utf-8"))
+    # music21 does not forward ABC channel-volume directives to MIDI.
+    # Read the regrouped voices so declarations and later switches stay aligned.
+    voice_volumes = []
+    for body in re.split(r'(?m)^V:[^\n]*\n', normalized)[1:]:
+        values = re.findall(r'(?m)^%%MIDI control[ \t]+7[ \t]+(\d+)[ \t]*$', body)
+        if len(set(values)) > 1:
+            raise ValueError('Use one channel volume per voice.')
+        volume = int(values[0]) if values else None
+        if volume is not None and not 0 <= volume <= 127:
+            raise ValueError('MIDI channel volume must be from 0 to 127.')
+        voice_volumes.append(volume)
     if not normalized.strip():
         raise ValueError("Cannot render an empty ABC score.")
     score = converter.parseData(normalized, format="abc")
@@ -136,7 +183,10 @@ def render_abc_to_wav(
     # accompaniment that the composer never actually wrote.
     for label in list(score.recurse().getElementsByClass(harmony.Harmony)):
         label.activeSite.remove(label)
+    _apply_expression(score, normalized)
     parts = list(score.parts)
+    if not voice_volumes:
+        voice_volumes = [None] * len(parts)
     if not parts or any(not list(part.recurse().notes) for part in parts):
         raise ValueError("Cannot render a score with empty or silent voices.")
     if programs and len(parts) != len(programs):
@@ -181,8 +231,13 @@ def render_abc_to_wav(
                        if any(event.isNoteOn() for event in track.events)]
         if len(note_tracks) != len(assigned_channels):
             raise ValueError("MIDI tracks could not be mapped to the written voices.")
-        for track, channel in zip(note_tracks, assigned_channels):
+        for track, channel, volume in zip(note_tracks, assigned_channels, voice_volumes):
             track.setChannel(channel + 1)  # music21 numbers channels from 1.
+            if volume is not None:
+                control = midi.MidiEvent(track, type=midi.ChannelVoiceMessages.CONTROLLER_CHANGE,
+                                         channel=channel + 1)
+                control.parameter1, control.parameter2 = 7, volume
+                track.events[0:0] = [midi.DeltaTime(track, time=0), control]
         midi_path.write_bytes(midi_file.writestr())
         synth = tinysoundfont.Synth(gain=-6, samplerate=SAMPLE_RATE)
         sfid = synth.sfload(str(font_path))
@@ -229,7 +284,10 @@ def render_abc_to_wav(
             "gain_db": -6, "clipping_scale": scale,
             "voice_midi_programs": [program for program, _ in programs],
             "voice_midi_channels": [channel + 1 for channel in assigned_channels],
+            "voice_midi_volumes": voice_volumes,
             "voice_note_counts": [len(part.recurse().notes) for part in parts],
+            "voice_note_velocities": [sorted({note.volume.velocity for note in part.recurse().notes
+                                              if note.volume.velocity is not None}) for part in parts],
             "voice_duration_quarter_beats": voice_durations,
             "warnings": timing_warnings,
             "chord_labels": "Annotations only; no added accompaniment.",

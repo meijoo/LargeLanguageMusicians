@@ -34,6 +34,45 @@ V:2
 
 
 class AudioRenderingTests(unittest.TestCase):
+    def test_written_dynamics_and_accents_reach_midi(self):
+        from music21 import midi
+
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / 'expression.abc'
+            source.write_text(SHORT_ABC.replace('"C7"C2 E2 G2 c2',
+                                               '"C7"!p!C2 E2 !>!G2 c2')
+                              .replace('"G7"d2 c2 B2 G2', '"G7"!mf!d2 c2 B2 G2'))
+            render_audio.render_abc_to_wav(source)
+            result = midi.MidiFile()
+            result.readstr(source.with_suffix('.mid').read_bytes())
+            tracks = [track for track in result.tracks if any(e.isNoteOn() for e in track.events)]
+            self.assertEqual([e.velocity for e in tracks[0].events if e.isNoteOn()],
+                             [48, 48, 60, 48, 76, 76, 76, 76])
+
+    def test_voice_channel_volumes_reach_midi_and_wav(self):
+        from music21 import midi
+
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / 'mix.abc'
+            source.write_text(SHORT_ABC.replace('%%MIDI program 0', '%%MIDI program 0\n%%MIDI control 7 104')
+                              .replace('%%MIDI program 24', '%%MIDI program 24\n%%MIDI control 7 60'))
+            render_audio.render_abc_to_wav(source)
+            metadata = json.loads(source.with_suffix('.render.json').read_text())
+            self.assertEqual(metadata['voice_midi_volumes'], [104, 60])
+            result = midi.MidiFile()
+            result.readstr(source.with_suffix('.mid').read_bytes())
+            controls = [(event.channel, event.parameter2) for track in result.tracks
+                        for event in track.events
+                        if event.type == midi.ChannelVoiceMessages.CONTROLLER_CHANGE
+                        and event.parameter1 == 7]
+            self.assertEqual(controls, [(1, 104), (2, 60)])
+            with wave.open(str(source.with_suffix('.wav'))) as output:
+                balanced = output.readframes(output.getnframes())
+            source.write_text(SHORT_ABC)
+            render_audio.render_abc_to_wav(source)
+            with wave.open(str(source.with_suffix('.wav'))) as output:
+                self.assertNotEqual(balanced, output.readframes(output.getnframes()))
+
     def test_real_export_preserves_voices_notes_programs_and_source(self):
         from music21 import midi
 
