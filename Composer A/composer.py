@@ -85,6 +85,12 @@ SYSTEM_PROMPT += """\nFor expressive playback, any event may also include option
 A dynamic persists within that instrument until the next marking; an accent
 applies only to that event. Write section dynamics and phrase accents when requested."""
 
+SYSTEM_PROMPT += """\nWhen lyrics are requested, include a top-level \"lyrics\" list
+with one single-line string per bar. Provide exactly one lyric syllable per
+sounding melody event, skipping rests. Separate syllables with spaces or hyphens
+(for example Christ-mas); * may extend a word over another note. Write original,
+coherent lyrics that fit the melodic phrases. Do not add lyrics unless requested."""
+
 EXPRESSION_VELOCITIES = dict(ppp=24, pp=36, p=48, mp=60, mf=76, f=92, ff=108, fff=120)
 
 
@@ -183,6 +189,11 @@ def validate_score(score, bars, time_signature=None):
             raise ValueError(f'Layer {layer["name"]} must contain sounding notes')
     if drums > 1:
         raise ValueError('Use one percussion layer with simultaneous hits for the shared drum kit')
+    if 'lyrics' in score:
+        from composer_b.lyrics import validate_lyric_bars
+        validate_lyric_bars(score['lyrics'],
+                            [sum(bool(event['pitches']) for event in bar['melody'])
+                             for bar in score['bars']])
     return score
 
 
@@ -361,6 +372,8 @@ def to_abc(score):
                 notes.append(expression + token + str(event['ticks']))
             measures.append(('"' + score['bars'][index]['chord'] + '"' if voice == 1 else '') + ' '.join(notes))
         lines.append(' | '.join(measures) + ' |]')
+        if voice == 1 and 'lyrics' in score:
+            lines.append('w: ' + ' | '.join(score['lyrics']))
     return '\n'.join(lines) + '\n'
 
 

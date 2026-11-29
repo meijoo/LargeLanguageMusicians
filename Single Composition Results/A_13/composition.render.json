@@ -1,0 +1,505 @@
+{
+  "renderer": "TinySoundFont 0.3.7 + WORLD synthetic singing",
+  "abc_converter": "music21 9.3.0",
+  "soundfont": "TimGM6mb.sf2",
+  "soundfont_sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+  "source_abc_sha256": "c976d5a4947ef6e2ed8b52800f6a13e7e3132da326f886e9dbd3a4daf38c81fd",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "duration_seconds": 36.285714285714285,
+  "gain_db": -6,
+  "clipping_scale": 1.0,
+  "voice_midi_programs": [
+    56,
+    0,
+    9,
+    33,
+    0
+  ],
+  "voice_midi_channels": [
+    1,
+    2,
+    3,
+    4,
+    10
+  ],
+  "voice_midi_volumes": [
+    104,
+    64,
+    76,
+    86,
+    58
+  ],
+  "voice_note_counts": [
+    59,
+    18,
+    7,
+    27,
+    49
+  ],
+  "voice_note_velocities": [
+    [
+      48,
+      60,
+      72,
+      76,
+      88
+    ],
+    [
+      48,
+      60,
+      76
+    ],
+    [
+      48,
+      60,
+      76
+    ],
+    [
+      48,
+      60,
+      76
+    ],
+    [
+      48,
+      60,
+      76
+    ]
+  ],
+  "voice_duration_quarter_beats": [
+    64.0,
+    64.0,
+    64.0,
+    64.0,
+    64.0
+  ],
+  "warnings": [],
+  "chord_labels": "Annotations only; no added accompaniment.",
+  "vocal_rendering": {
+    "method": "macOS syllable timbre + WORLD pitch/duration resynthesis",
+    "character": "Electronic synthetic singing; not natural recorded vocals.",
+    "voice": "Samantha",
+    "source_result": "/Users/annabeltu/comp590h/LargeLanguageMusicians/Single Composition Results/A_12",
+    "sung_syllables": 59,
+    "instrumental_gain": 0.65,
+    "mix_scale": 1.0,
+    "note_schedule": [
+      {
+        "syllable": "Lights",
+        "pitch": 60,
+        "start": 0.0,
+        "duration": 0.5357142857142857,
+        "velocity": 72
+      },
+      {
+        "syllable": "shine",
+        "pitch": 62,
+        "start": 0.5357142857142857,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "warm",
+        "pitch": 64,
+        "start": 0.8035714285714286,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "in",
+        "pitch": 62,
+        "start": 1.3392857142857142,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "snow",
+        "pitch": 60,
+        "start": 1.875,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "We",
+        "pitch": 60,
+        "start": 2.142857142857143,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "find",
+        "pitch": 62,
+        "start": 2.4107142857142856,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "our",
+        "pitch": 64,
+        "start": 2.946428571428571,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "way",
+        "pitch": 65,
+        "start": 3.482142857142857,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "Love",
+        "pitch": 67,
+        "start": 4.285714285714286,
+        "duration": 0.8035714285714286,
+        "velocity": 60
+      },
+      {
+        "syllable": "calls",
+        "pitch": 65,
+        "start": 5.089285714285714,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "us",
+        "pitch": 64,
+        "start": 5.357142857142857,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "home",
+        "pitch": 62,
+        "start": 6.160714285714286,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "Come",
+        "pitch": 60,
+        "start": 6.428571428571429,
+        "duration": 1.0714285714285714,
+        "velocity": 60
+      },
+      {
+        "syllable": "back",
+        "pitch": 62,
+        "start": 7.767857142857142,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "home",
+        "pitch": 64,
+        "start": 8.035714285714285,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "Bells",
+        "pitch": 65,
+        "start": 8.571428571428571,
+        "duration": 0.26785714285714285,
+        "velocity": 72
+      },
+      {
+        "syllable": "ring",
+        "pitch": 67,
+        "start": 8.839285714285714,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "bright",
+        "pitch": 69,
+        "start": 9.107142857142858,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "hearts",
+        "pitch": 67,
+        "start": 9.910714285714285,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "glow",
+        "pitch": 65,
+        "start": 10.178571428571429,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "We",
+        "pitch": 64,
+        "start": 10.714285714285714,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "share",
+        "pitch": 65,
+        "start": 10.982142857142858,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "one",
+        "pitch": 67,
+        "start": 11.25,
+        "duration": 0.8035714285714286,
+        "velocity": 60
+      },
+      {
+        "syllable": "light",
+        "pitch": 65,
+        "start": 12.321428571428571,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "Old",
+        "pitch": 62,
+        "start": 12.857142857142858,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "friends",
+        "pitch": 64,
+        "start": 13.392857142857142,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "sing",
+        "pitch": 65,
+        "start": 13.660714285714285,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "by",
+        "pitch": 67,
+        "start": 14.196428571428571,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "fire",
+        "pitch": 65,
+        "start": 14.732142857142856,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "Hope",
+        "pitch": 64,
+        "start": 15.0,
+        "duration": 1.0714285714285714,
+        "velocity": 60
+      },
+      {
+        "syllable": "shines",
+        "pitch": 62,
+        "start": 16.07142857142857,
+        "duration": 0.26785714285714285,
+        "velocity": 60
+      },
+      {
+        "syllable": "on",
+        "pitch": 60,
+        "start": 16.607142857142858,
+        "duration": 0.5357142857142857,
+        "velocity": 60
+      },
+      {
+        "syllable": "Snow",
+        "pitch": 60,
+        "start": 17.142857142857142,
+        "duration": 0.8035714285714286,
+        "velocity": 48
+      },
+      {
+        "syllable": "falls",
+        "pitch": 62,
+        "start": 18.482142857142858,
+        "duration": 0.26785714285714285,
+        "velocity": 48
+      },
+      {
+        "syllable": "soft",
+        "pitch": 60,
+        "start": 19.017857142857142,
+        "duration": 0.26785714285714285,
+        "velocity": 48
+      },
+      {
+        "syllable": "Windows",
+        "pitch": 64,
+        "start": 19.285714285714285,
+        "duration": 1.0714285714285714,
+        "velocity": 48
+      },
+      {
+        "syllable": "glow",
+        "pitch": 62,
+        "start": 20.892857142857142,
+        "duration": 0.26785714285714285,
+        "velocity": 48
+      },
+      {
+        "syllable": "gold",
+        "pitch": 60,
+        "start": 21.160714285714285,
+        "duration": 0.26785714285714285,
+        "velocity": 48
+      },
+      {
+        "syllable": "Love",
+        "pitch": 65,
+        "start": 21.428571428571427,
+        "duration": 0.8035714285714286,
+        "velocity": 48
+      },
+      {
+        "syllable": "waits",
+        "pitch": 64,
+        "start": 22.232142857142858,
+        "duration": 0.26785714285714285,
+        "velocity": 48
+      },
+      {
+        "syllable": "here",
+        "pitch": 62,
+        "start": 23.035714285714285,
+        "duration": 0.5357142857142857,
+        "velocity": 48
+      },
+      {
+        "syllable": "Find",
+        "pitch": 60,
+        "start": 23.57142857142857,
+        "duration": 1.6071428571428572,
+        "velocity": 48
+      },
+      {
+        "syllable": "home",
+        "pitch": 62,
+        "start": 25.44642857142857,
+        "duration": 0.26785714285714285,
+        "velocity": 48
+      },
+      {
+        "syllable": "Lights",
+        "pitch": 60,
+        "start": 25.714285714285715,
+        "duration": 0.5357142857142857,
+        "velocity": 88
+      },
+      {
+        "syllable": "shine",
+        "pitch": 62,
+        "start": 26.25,
+        "duration": 0.26785714285714285,
+        "velocity": 76
+      },
+      {
+        "syllable": "warm",
+        "pitch": 64,
+        "start": 26.517857142857142,
+        "duration": 0.26785714285714285,
+        "velocity": 76
+      },
+      {
+        "syllable": "in",
+        "pitch": 62,
+        "start": 27.053571428571427,
+        "duration": 0.5357142857142857,
+        "velocity": 76
+      },
+      {
+        "syllable": "snow",
+        "pitch": 60,
+        "start": 27.58928571428571,
+        "duration": 0.26785714285714285,
+        "velocity": 76
+      },
+      {
+        "syllable": "We",
+        "pitch": 62,
+        "start": 27.857142857142858,
+        "duration": 0.26785714285714285,
+        "velocity": 76
+      },
+      {
+        "syllable": "sing",
+        "pitch": 64,
+        "start": 28.125,
+        "duration": 0.26785714285714285,
+        "velocity": 76
+      },
+      {
+        "syllable": "hope",
+        "pitch": 65,
+        "start": 28.392857142857142,
+        "duration": 0.5357142857142857,
+        "velocity": 76
+      },
+      {
+        "syllable": "all",
+        "pitch": 67,
+        "start": 28.928571428571427,
+        "duration": 0.26785714285714285,
+        "velocity": 76
+      },
+      {
+        "syllable": "night",
+        "pitch": 65,
+        "start": 29.46428571428571,
+        "duration": 0.5357142857142857,
+        "velocity": 76
+      },
+      {
+        "syllable": "Loved",
+        "pitch": 64,
+        "start": 30.0,
+        "duration": 0.8035714285714286,
+        "velocity": 76
+      },
+      {
+        "syllable": "ones",
+        "pitch": 62,
+        "start": 30.803571428571427,
+        "duration": 0.26785714285714285,
+        "velocity": 76
+      },
+      {
+        "syllable": "draw",
+        "pitch": 60,
+        "start": 31.07142857142857,
+        "duration": 0.5357142857142857,
+        "velocity": 76
+      },
+      {
+        "syllable": "near",
+        "pitch": 60,
+        "start": 31.875,
+        "duration": 0.26785714285714285,
+        "velocity": 76
+      },
+      {
+        "syllable": "Home",
+        "pitch": 60,
+        "start": 32.14285714285714,
+        "duration": 1.6071428571428572,
+        "velocity": 48
+      }
+    ],
+    "vocal_file": "composition.vocals.wav",
+    "instrumental_file": "composition.instrumental.wav"
+  }
+}

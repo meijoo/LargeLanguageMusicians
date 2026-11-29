@@ -143,6 +143,35 @@ and accents (`!>!` or `!accent!`) also affect note velocities in MIDI and WAV.
 Dynamics persist within a voice, while accents apply to one event. The rendering
 metadata lists the resulting explicit note velocities for each voice.
 
+Lyric-bearing scores can place a single `w:` verse beneath the melody, with
+`|` separating lyric bars and spaces/hyphens separating syllables. Validation
+checks one syllable per sounding melody event, skipping rests. `*` can extend
+a word onto another note. The SoundFont WAV remains instrumental backing.
+
+## Synthetic sung vocal editions
+
+On macOS, install the optional vocal dependencies in the Python 3.11 composer
+environment and render existing lyric-bearing results:
+
+```bash
+python -m pip install -r "Composer B/requirements-vocals.txt"
+python -m composer_b.render_vocals "Single Composition Results/A_12" "Single Composition Results/B_10" "Negotiated Composition Results/AB_17"
+```
+
+Each input gets a new numbered result folder. Its `composition.wav` includes
+electronic synthetic singing, using the score's lyric syllables, pitches,
+durations and velocities. `composition.vocals.wav` isolates the vocal track;
+`composition.instrumental.wav` retains the original backing. Existing results
+are preserved. The macOS Samantha voice supplies syllable timbre, while WORLD
+resynthesis sets the melody and stretches vowels. This sounds synthetic rather
+than like a recorded singer. Vocal editions retain the original six-turn
+discussion; this rendering step does not generate another negotiation.
+
+Add `--joyful` for buoyant note shaping, restrained pitch lifts and vibrato,
+and a slightly brighter timbre. The melody register and written section
+dynamics are retained, including the softer middle. These remain electronic
+synthetic vocals.
+
 Negotiation compares musical plans independently of JSON/ABC encoding. Each
 proposal includes computed playback facts: quarter-note BPM, instrument programs,
 pitch ranges and actual drum keys. For example, `Q:1/8=176` is 88 quarter-note

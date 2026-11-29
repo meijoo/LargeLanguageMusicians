@@ -166,6 +166,9 @@ def _validate_abc(abc: str) -> None:
             raise ValueError(f"Voice {voice_id} must contain sounding notes and bars.")
 
     validate_measures(normalized)
+    if re.search(r'(?m)^w:', normalized):
+        from composer_b.lyrics import abc_lyric_bars
+        abc_lyric_bars(normalized)
 
 
 class InvalidComposerResponse(ValueError):
