@@ -1,0 +1,43 @@
+{
+  "renderer": "TinySoundFont 0.3.7",
+  "abc_converter": "music21 9.3.0",
+  "soundfont": "TimGM6mb.sf2",
+  "soundfont_sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+  "source_abc_sha256": "b7e4c8324506177624c7bd0fa7d576abbe0b0a98d6f634415652ab88f72c119d",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "duration_seconds": 31.09090702947846,
+  "gain_db": -6,
+  "clipping_scale": 1.0,
+  "voice_midi_programs": [
+    61,
+    48,
+    33,
+    0,
+    40
+  ],
+  "voice_midi_channels": [
+    1,
+    2,
+    3,
+    10,
+    4
+  ],
+  "voice_note_counts": [
+    81,
+    23,
+    67,
+    128,
+    67
+  ],
+  "voice_duration_quarter_beats": [
+    64.0,
+    64.0,
+    64.0,
+    64.0,
+    64.0
+  ],
+  "warnings": [],
+  "chord_labels": "Annotations only; no added accompaniment."
+}

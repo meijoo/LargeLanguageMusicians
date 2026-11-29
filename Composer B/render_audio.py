@@ -99,6 +99,10 @@ def _prepare_voices(abc: str) -> tuple[str, list[tuple[int, Optional[int]]]]:
         if not 0 <= int(program) <= 127 or (channel and not 1 <= int(channel) <= 16):
             raise ValueError("Invalid MIDI program or channel in ABC score.")
         programs.append((int(program), int(channel) - 1 if channel else None))
+    if sum(channel == 9 for _, channel in programs) > 1:
+        raise ValueError('Use one percussion voice on MIDI channel 10; combine simultaneous drum hits in chords.')
+    if any(channel == 9 and program != 0 for program, channel in programs):
+        raise ValueError('Percussion on MIDI channel 10 requires program 0 (standard GM drum kit).')
     # music21 only splits numeric voice IDs. ABC permits names such as Mel and
     # Acc, so assign numeric IDs in this conversion copy, preserving attributes.
     normalized = "\n".join(headers + [
@@ -150,7 +154,8 @@ def render_abc_to_wav(
         program, channel = programs[index] if programs else (0, None)
         for existing in list(part.recurse().getElementsByClass(instrument.Instrument)):
             existing.activeSite.remove(existing)
-        selected = instrument.instrumentFromMidiProgram(program)
+        selected = instrument.Instrument() if channel == 9 else instrument.instrumentFromMidiProgram(program)
+        selected.midiProgram = program
         if channel is None or channel in assigned_channels:
             if not available_channels:
                 raise ValueError("Too many voices for distinct MIDI channels.")
@@ -182,7 +187,7 @@ def render_abc_to_wav(
         synth = tinysoundfont.Synth(gain=-6, samplerate=SAMPLE_RATE)
         sfid = synth.sfload(str(font_path))
         for channel in range(16):
-            synth.program_select(channel, sfid, 0, 0)
+            synth.program_select(channel, sfid, 0, 0, is_drums=(channel == 9))
         sequencer = tinysoundfont.Sequencer(synth)
         sequencer.midi_load(str(midi_path))
         if not sequencer.events:
