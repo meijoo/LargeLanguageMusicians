@@ -20,8 +20,11 @@ independent counters. Existing folders are never reused, and deleted numbers
 below the current maximum are not filled. `-o PATH` selects a different parent
 folder; the numbered A folder is still created inside it.
 
-Each result contains `composition.json`, `.abc`, `.mid`, `.wav`, and `run.json`.
-The WAV is a sine-tone preview; the MIDI preserves the chosen instruments.
+Each result contains `composition.json`, `.abc`, `.mid`, `.wav`,
+`composition.render.json`, and `run.json`. The stereo 44.1 kHz WAV uses the same
+local General MIDI SoundFont renderer as B, including a two-second release tail.
+There is no sine-tone fallback. If audio dependencies are missing, run
+`python -m composer_b.setup_audio` in the active environment.
 `--bars`, `--model`, and `--retries` retain their existing meanings. `--demo`
 produces a fixed offline fixture rather than interpreting the prompt.
 
@@ -41,5 +44,22 @@ python -m unittest discover -s "Composer A/tests" -v
 
 UNC settings are read from `.env`: `OPENAI_API_KEY`, `OPENAI_MODEL`, and
 `OPENAI_ENDPOINT=https://azureaiapi.cloud.unc.edu`. Azure-named aliases take
-precedence. Shell variables override file values. Composer A has no third-party
-Python dependencies. The original ComposerX directory is unchanged.
+precedence. Shell variables override file values. Audio export requires the same local music21, NumPy, TinySoundFont and SF2
+assets as Composer B. The original ComposerX directory is unchanged.
+
+## Layered arrangements
+
+The main melody and harmony can be joined by up to four additional `layers`: bass,
+percussion, countermelody, pads or other instrumental colors. Each layer specifies
+`name`, `program` (0–127), `percussion` (boolean), and `bars` (one event list per
+bar). Events use the same `pitches` and sixteenth-note `ticks` fields. Every layer
+bar fills the meter, with rests allowed for entrances and breakdowns. Old scores
+without layers still work. Unpitched percussion uses GM drum keys 35–81 on MIDI
+channel 10, with program 0; simultaneous hits belong in a single event.
+
+Full-band and cinematic prompts now request bass, grooves, fills and additional
+instrumental texture. Explicit solo or sparse requests take precedence.
+
+```bash
+python -m composer_a --prompt "Write a dramatic pirate score with brass, strings, bass, driving drums, cymbal crashes and contrasting sections."
+```

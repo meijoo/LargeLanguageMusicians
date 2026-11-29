@@ -58,6 +58,18 @@ Composition requirements:
 - Include at least two playable voices: melody and sounding accompaniment.
   Chord labels alone do not provide sounding harmony. Use V: declarations on
   separate lines, with %%MIDI program directives for each voice (program 0-127).
+- For full-band, cinematic or beat-driven prompts, build a layered arrangement
+  with a distinct bass, a genre-appropriate percussion groove, and additional
+  instrumental color or countermelody, usually 4-6 voices. Honor solo, sparse,
+  percussion-free and explicit instrumentation requests. Develop syncopation,
+  contrasting sections, entrances, fills and changes in rhythmic density.
+- For unpitched percussion use ONE dedicated voice with %%MIDI channel 10 and
+  %%MIDI program 0. ABC pitches encode absolute GM drum keys, independent of
+  the tune's key: use explicit accidentals (e.g. =C, for MIDI 36 kick,
+  =D, for 38 snare, ^F, for 42 closed hi-hat, ^A, for 46 open hi-hat,
+  ^C for 49 crash). Combine simultaneous hits in a chord. All other voices
+  use pitched instrument programs and must not use MIDI channel 10.
+  Write actual notes/rests for beats, not chord labels or drum-map shorthand.
 - Use the same number of bars and synchronized bar durations across voices;
   each bar must sum to the meter. Avoid pickups and repeat shorthand. Put K:
   before the voice bodies. Do not place blank lines between voices.

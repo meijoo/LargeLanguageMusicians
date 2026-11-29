@@ -81,7 +81,7 @@ class ComposerTests(unittest.TestCase):
                     pos = end
                 with wave.open(str(folder / 'composition.wav')) as audio:
                     self.assertAlmostEqual(audio.getnframes() / audio.getframerate(),
-                        2 * numerator * 4 / denominator * 60 / score['tempo'], places=4)
+                        2 * numerator * 4 / denominator * 60 / score['tempo'] + 2, delta=0.15)
 
     def test_unc_cli_environment_aliases(self):
         settings = {'OPENAI_API_KEY': 'legacy-key', 'AZURE_OPENAI_API_KEY': 'azure-key',
@@ -247,9 +247,9 @@ class ComposerTests(unittest.TestCase):
             self.assertIn('^C4 z4 ^C8', abc)
             self.assertIn('[=C,=E,=G,]16', abc)
             with wave.open(str(folder / 'composition.wav')) as audio:
-                self.assertEqual(audio.getnchannels(), 1)
+                self.assertEqual(audio.getnchannels(), 2)
                 self.assertEqual(audio.getsampwidth(), 2)
-                self.assertAlmostEqual(audio.getnframes() / audio.getframerate(), 4 * 4 * 60 / score['tempo'], places=4)
+                self.assertAlmostEqual(audio.getnframes() / audio.getframerate(), 4 * 4 * 60 / score['tempo'] + 2, delta=0.15)
                 self.assertTrue(any(audio.readframes(audio.getnframes())))
             data = (folder / 'composition.mid').read_bytes()
             self.assertEqual(struct.unpack('>4sIHHH', data[:14]), (b'MThd', 6, 1, 2, 480))
@@ -298,7 +298,7 @@ class ComposerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run([sys.executable, str(script), '-p', 'piano', '-o', 'output', '--bars', '2', '--demo'], cwd=tmp, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(len(list((Path(tmp) / 'output' / 'A_1').iterdir())), 5)
+            self.assertEqual(len(list((Path(tmp) / 'output' / 'A_1').iterdir())), 6)
 
     def test_missing_key_fails_clearly(self):
         with self.assertRaisesRegex(ValueError, 'OPENAI_API_KEY'):

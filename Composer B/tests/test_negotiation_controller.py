@@ -31,7 +31,7 @@ class ControllerTests(unittest.TestCase):
                    [invalid, wrapper, wrapper, wrapper] if missing_acceptance else None)
         def fake_export(score, output, metadata):
             output.mkdir(parents=True, exist_ok=True)
-            for name in ('composition.wav', 'composition.mid', 'composition.json', 'composition.abc', 'run.json'):
+            for name in ('composition.wav', 'composition.mid', 'composition.json', 'composition.abc', 'composition.render.json', 'run.json'):
                 (output / name).write_text('exported')
 
         with TemporaryDirectory() as directory, patch.dict(os.environ, {
@@ -59,7 +59,7 @@ class ControllerTests(unittest.TestCase):
                 if not debug:
                     self.assertEqual({path.name for path in destination.iterdir()}, {
                         'composition.wav', 'composition.mid', 'composition.json',
-                        'composition.abc', 'negotiation.md',
+                        'composition.abc', 'composition.render.json', 'negotiation.md',
                     })
                     self.assertIn('Status: complete', (destination / 'negotiation.md').read_text())
                     return

@@ -35,7 +35,7 @@ python -m composer_b.negotiate --prompt "Write a gentle waltz." --time-signature
 
 Each session creates `Negotiated Composition Results/AB_#`. Successful sessions
 keep only `composition.wav`, `composition.mid`, `composition.json`,
-`composition.abc`, and the readable discussion in `negotiation.md`. Add `--debug`
+`composition.abc`, `composition.render.json`, and the readable discussion in `negotiation.md`. Add `--debug`
 to retain initial drafts, `A_conversation.json` (A’s conversation and run metadata),
 `B_conversation.json` (B’s conversation), raw replies,
 and JSON negotiation logs after success. The redundant `single_history.json` is
@@ -44,8 +44,8 @@ generation is running and if it fails; cleanup happens only after success.
 Existing result folders are not changed. A speaks on odd
 turns, B on even turns, up to six global negotiation turns. Mutual agreement
 requires consecutive acceptance flags and identical plans. Composer A produces
-the final song after agreement; this controller currently uses A's sine-tone
-WAV exporter. `--full-six-turns` keeps all six turns even after early agreement.
+the final song after agreement; A and B now use the same local SoundFont
+WAV renderer, including drum-kit playback. `--full-six-turns` keeps all six turns even after early agreement.
 Failed sessions retain their logs and allocated number, preserving every attempt.
 
 `-o PATH` overrides the result parent for either command; a new `B_#` or `AB_#`
@@ -118,3 +118,17 @@ or forced to differ on every run. Existing scores are unchanged.
 
 The negotiation controller still supplies a shared meter and 16-bar constraint
 to both composers; those session constraints take priority during negotiation.
+
+## Richer arrangements and percussion
+
+Full-band, cinematic and beat-driven requests encourage 4–6 voices: melody,
+harmony, a distinct bass, percussion and additional instrumental color. Solo,
+sparse and explicit instrumentation requests take precedence. The composer is
+asked to vary grooves, add fills and develop contrasting sections.
+
+Use one drum-kit voice with `%%MIDI channel 10` and `%%MIDI program 0`.
+Its pitches are absolute GM drum keys (36 kick, 38 snare, 42 closed hi-hat,
+46 open hi-hat, 49 crash); use explicit accidentals so the tune's key signature
+does not change drum selection. Combine simultaneous hits in ABC chords. The
+renderer selects the SoundFont percussion bank, so these are drum sounds.
+Both standalone and negotiated outputs support these arrangements.

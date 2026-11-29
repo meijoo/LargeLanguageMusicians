@@ -1,9 +1,7 @@
-"""One composer agent generates synchronized melody and harmony; no dependencies."""
+"""One composer creates complete, layered scores with sampled-instrument audio."""
 import argparse
-import array
 import json
 import io
-import math
 import os
 import re
 from pathlib import Path
@@ -14,7 +12,6 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
-import wave
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from composition_results import reserve_result
@@ -62,7 +59,24 @@ integers 21-108, ticks positive integers no larger than a bar. Include audible m
 bar. Choose actual sounding harmony notes, not just chord labels. Programs are
 General MIDI integers 0-127. Tempo is an integer 40-240. Key is descriptive;
 all MIDI pitches are absolute, including accidentals. Review all bars yourself
-before responding. Use exactly the requested number of bars. No markdown."""
+before responding. Use exactly the requested number of bars. No markdown.
+For a full arrangement, add a top-level "layers" list with up to four extra
+instrument parts in addition to melody and harmony. Each layer has this schema:
+{"name":"Bass","program":33,"percussion":false,"bars":[[{"pitches":[36],"ticks":16}]]}.
+Each layer has exactly the same number of bars as the main score; every bar is
+a list of events totaling the required bar ticks. Each event has 0-6 pitches;
+[] is a rest. Pitched layers use MIDI notes 21-108 and programs 0-127.
+Use at most one percussion layer: percussion=true, program=0, pitches are GM
+drum keys 35-81 (36 kick, 38 snare, 42 closed hi-hat, 46 open hi-hat,
+49 crash, 45/47 toms). Simultaneous drum hits are a pitches list, not new voices.
+Include a distinct bass line, a genre-appropriate percussion groove and an
+additional instrumental color or countermelody for full-band, cinematic or beat
+driven prompts, unless the user requests a solo, sparse or percussion-free piece.
+Develop syncopation, rhythmic variation, contrasting sections, drum fills and
+changes in texture rather than repeating identical blocks for the whole song.
+Layers can rest for entire bars to create entrances and breakdowns, but each
+layer must sound somewhere. Keep the arrangement coherent and playable.
+Do not add layers that contradict the user's instrumentation requests."""
 
 
 def meter_details(time_signature):
@@ -114,6 +128,40 @@ def validate_score(score, bars, time_signature=None):
                 total += event['ticks']
             if total != bar_ticks or not audible:
                 raise ValueError(f'Bar {i}: {part} must total {bar_ticks} ticks in {actual_meter} and contain notes (got {total})')
+    layers = score.get('layers', [])
+    if not isinstance(layers, list) or len(layers) > 4:
+        raise ValueError('layers must be a list of at most four additional parts')
+    drums = 0
+    for layer in layers:
+        if not isinstance(layer, dict) or not isinstance(layer.get('name'), str) or not re.fullmatch(r'[A-Za-z0-9 _-]{1,40}', layer['name']):
+            raise ValueError('Each layer needs a simple name (1-40 letters, digits, spaces, _ or -)')
+        if type(layer.get('percussion')) is not bool or type(layer.get('program')) is not int or not 0 <= layer['program'] <= 127:
+            raise ValueError('Each layer needs a boolean percussion and program 0-127')
+        drums += layer['percussion']
+        if layer['percussion'] and layer['program'] != 0:
+            raise ValueError('Percussion layers use program 0 (standard GM drum kit)')
+        if not isinstance(layer.get('bars'), list) or len(layer['bars']) != bars:
+            raise ValueError(f'Layer {layer["name"]}: expected exactly {bars} bars')
+        audible = False
+        low, high = (35, 81) if layer['percussion'] else (21, 108)
+        for index, events in enumerate(layer['bars'], 1):
+            if not isinstance(events, list) or not 1 <= len(events) <= bar_ticks:
+                raise ValueError(f'Layer {layer["name"]}, bar {index}: needs 1-{bar_ticks} events')
+            total = 0
+            for event in events:
+                if not isinstance(event, dict) or type(event.get('ticks')) is not int or not 1 <= event['ticks'] <= bar_ticks:
+                    raise ValueError(f'Layer {layer["name"]}, bar {index}: invalid duration')
+                pitches = event.get('pitches')
+                if not isinstance(pitches, list) or len(pitches) > 6 or any(type(p) is not int or not low <= p <= high for p in pitches) or len(set(pitches)) != len(pitches):
+                    raise ValueError(f'Layer {layer["name"]}, bar {index}: pitches must be distinct MIDI keys {low}-{high}, at most six')
+                total += event['ticks']
+                audible |= bool(pitches)
+            if total != bar_ticks:
+                raise ValueError(f'Layer {layer["name"]}, bar {index}: expected {bar_ticks} ticks, got {total}')
+        if not audible:
+            raise ValueError(f'Layer {layer["name"]} must contain sounding notes')
+    if drums > 1:
+        raise ValueError('Use one percussion layer with simultaneous hits for the shared drum kit')
     return score
 
 
@@ -248,21 +296,31 @@ def abc_pitch(pitch):
     return name + ("," * (4 - octave) if octave < 4 else "'" * (octave - 4))
 
 
+def score_parts(score):
+    """Ordered instrument parts shared by notation and MIDI encoders."""
+    return [dict(name=part.title(), program=score[part + '_program'], percussion=False,
+                 bars=[bar[part] for bar in score['bars']]) for part in ('melody', 'harmony')] + score.get('layers', [])
+
+
 def to_abc(score):
+    parts = score_parts(score)
     lines = ['X:1', 'T:' + score['title'], 'C:Composer A', 'M:' + score.get('time_signature', '4/4'), 'L:1/16',
-             f'Q:1/4={score["tempo"]}', '%%score (1 2)',
-             'V:1 name="Melody" clef=treble', 'V:2 name="Harmony" clef=bass',
-             'K:C', '% Sounding pitches are explicit; intended key: ' + score['key']]
-    for voice, part in enumerate(('melody', 'harmony'), 1):
-        lines.extend([f'V:{voice}', f'%%MIDI program {score[part + "_program"]}'])
+             f'Q:1/4={score["tempo"]}', '%%score (' + ' '.join(str(i) for i in range(1, len(parts)+1)) + ')']
+    for voice, part in enumerate(parts, 1):
+        lines.append(f'V:{voice} name="{part["name"]}"')
+    lines.extend(['K:C', '% Sounding pitches are explicit; intended key: ' + score['key']])
+    for voice, part in enumerate(parts, 1):
+        lines.extend([f'V:{voice}', f'%%MIDI program {part["program"]}'])
+        if part['percussion']:
+            lines.append('%%MIDI channel 10')
         measures = []
-        for bar in score['bars']:
+        for index, events in enumerate(part['bars']):
             notes = []
-            for event in bar[part]:
+            for event in events:
                 pitches = event['pitches']
                 token = 'z' if not pitches else abc_pitch(pitches[0]) if len(pitches) == 1 else '[' + ''.join(map(abc_pitch, pitches)) + ']'
                 notes.append(token + str(event['ticks']))
-            measures.append(('"' + bar['chord'] + '"' if part == 'melody' else '') + ' '.join(notes))
+            measures.append(('"' + score['bars'][index]['chord'] + '"' if voice == 1 else '') + ' '.join(notes))
         lines.append(' | '.join(measures) + ' |]')
     return '\n'.join(lines) + '\n'
 
@@ -281,15 +339,19 @@ def to_midi(score):
     if denominator == 8 and numerator > 3 and numerator % 3 == 0:
         click_clocks *= 3
     tracks = []
-    for channel, part in enumerate(('melody', 'harmony')):
+    pitched_channel = 0
+    for index, part in enumerate(score_parts(score)):
+        channel = 9 if part['percussion'] else pitched_channel
+        if not part['percussion']:
+            pitched_channel += 1
         events = []
         if channel == 0:
             events.append((0, b'\xff\x51\x03' + int(60000000 / score['tempo']).to_bytes(3, 'big')))
             events.append((0, b'\xff\x58\x04' + bytes([numerator, denominator.bit_length() - 1, click_clocks, 8])))
-        events.append((0, bytes([0xC0 | channel, score[part + '_program']])))
+        events.append((0, bytes([0xC0 | channel, part['program']])))
         tick = 0
-        for bar in score['bars']:
-            for event in bar[part]:
+        for events_in_bar in part['bars']:
+            for event in events_in_bar:
                 for pitch in event['pitches']:
                     events.append((tick, bytes([0x90 | channel, pitch, 90 if channel == 0 else 60])))
                     events.append((tick + event['ticks'] * 120, bytes([0x80 | channel, pitch, 0])))
@@ -301,36 +363,22 @@ def to_midi(score):
             previous = when
         data.extend(vlq(tick - previous) + b'\xff\x2f\x00')
         tracks.append(b'MTrk' + struct.pack('>I', len(data)) + data)
-    return b'MThd' + struct.pack('>IHHH', 6, 1, 2, 480) + b''.join(tracks)
+    return b'MThd' + struct.pack('>IHHH', 6, 1, len(tracks), 480) + b''.join(tracks)
 
 
-def write_wav(score, path, sample_rate=16000):
-    # Stream one bar at a time; quiet additive synth is a portable preview.
-    samples_per_tick = sample_rate * 60 / score['tempo'] / 4
-    _, _, bar_ticks = meter_details(score.get('time_signature', '4/4'))
-    with wave.open(str(path), 'wb') as output:
-        output.setparams((1, 2, sample_rate, 0, 'NONE', 'not compressed'))
-        for bar_index, bar in enumerate(score['bars']):
-            bar_start = round(bar_index * bar_ticks * samples_per_tick)
-            size = round((bar_index + 1) * bar_ticks * samples_per_tick) - bar_start
-            samples = [0.0] * size
-            for part in ('melody', 'harmony'):
-                tick = bar_index * bar_ticks
-                for event in bar[part]:
-                    start = round(tick * samples_per_tick) - bar_start
-                    end = round((tick + event['ticks']) * samples_per_tick) - bar_start
-                    length = end - start
-                    gain = .22 if part == 'melody' else .16 / max(1, len(event['pitches']))
-                    for pitch in event['pitches']:
-                        omega = math.tau * 440 * 2 ** ((pitch - 69) / 12) / sample_rate
-                        for n in range(length):
-                            envelope = min(1, n / (sample_rate * .01), (length - 1 - n) / (sample_rate * .03))
-                            samples[start + n] += gain * envelope * math.sin(omega * n)
-                    tick += event['ticks']
-            pcm = array.array('h', (round(max(-1, min(1, sample)) * 32767) for sample in samples))
-            if sys.byteorder != 'little':
-                pcm.byteswap()
-            output.writeframes(pcm.tobytes())
+def write_wav(score, path):
+    """Use the shared sampled-instrument renderer; never substitute sine tones."""
+    from tempfile import TemporaryDirectory
+    from shutil import copyfile
+    from composer_b.render_audio import render_abc_to_wav
+
+    path = Path(path)
+    with TemporaryDirectory(prefix='composer-a-audio-') as directory:
+        source = Path(directory) / (path.stem + '.abc')
+        source.write_text(to_abc(score), encoding='utf-8')
+        rendered = render_abc_to_wav(source)
+        copyfile(rendered, path)
+        copyfile(source.with_suffix('.render.json'), path.with_suffix('.render.json'))
 
 
 def export(score, output_dir, metadata):
