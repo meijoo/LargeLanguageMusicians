@@ -1,0 +1,13 @@
+{
+  "agent": "Composer C",
+  "provider": "ElevenLabs Music",
+  "model": "music_v2_5",
+  "prompt": "Write a pop song about tft games and ahri losing traits and items.",
+  "requested_seconds": 30,
+  "status": "complete",
+  "started_at": "2026-11-30T15:50:40.345502+00:00",
+  "audio": "song.mp3",
+  "lyrics": "lyrics.txt",
+  "lyrics_status": "available",
+  "finished_at": "2026-11-30T15:50:46.826301+00:00"
+}

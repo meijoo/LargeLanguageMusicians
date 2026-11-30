@@ -1,0 +1,26 @@
+X:1
+T:Christmas Jingle
+C:Composer A
+M:4/4
+L:1/16
+Q:1/4=116
+%%score (1 2 3 4)
+V:1 name="Melody"
+V:2 name="Harmony"
+V:3 name="Acoustic Bass"
+V:4 name="Soft Percussion Jingle"
+K:C
+% Sounding pitches are explicit; intended key: G major
+V:1
+%%MIDI program 73
+"G"=B4 =D'4 =B4 =A2 =G2 | "D"=A4 =D'4 ^F'4 =D'4 | "Em"=G4 =A4 =B4 =E'4 | "C"=C'4 =B4 =A4 =G4 | "G"=B4 =D'4 =B4 =G4 | "D"=A4 =D'4 ^F'4 =E'4 | "C"=C'4 =E'4 =D'4 =C'4 | "D"=B4 =A4 ^F4 =D4 | "Em"=B4 =E'4 =D'4 =B4 | "C"=C'4 =D'4 =C'4 =G4 | "Am"=A4 =C'4 =E'4 =C'4 | "D"=D'4 ^F'4 =E'4 =A4 | "G"=B4 =D'4 =G'4 =E'4 | "C"=C'4 =E'4 =D'4 =C'4 | "D"=D'4 ^F'4 =D'4 =A4 | "G"=G16 |]
+V:2
+%%MIDI program 0
+[=G,=B,=D=G]4 [=G,=B,=D=G]4 [=G,=B,=D=G]4 [=G,=B,=D=G]4 | [=D,^F,=A,=D]4 [=D,^F,=A,=D]4 [=D,^F,=A,=D]4 [=D,^F,=A,=D]4 | [=E,=G,=B,=E]4 [=E,=G,=B,=E]4 [=E,=G,=B,=E]4 [=E,=G,=B,=E]4 | [=C,=E,=G,=C]4 [=C,=E,=G,=C]4 [=C,=E,=G,=C]4 [=C,=E,=G,=C]4 | [=G,=B,=D=G]4 z2 [=G,=B,=D=G]2 [=G,=B,=D=G]4 z2 [=G,=B,=D=G]2 | [=D,^F,=A,=D]4 z2 [=D,^F,=A,=D]2 [=D,^F,=A,=D]4 z2 [=D,^F,=A,=D]2 | [=C,=E,=G,=C]4 z2 [=C,=E,=G,=C]2 [=C,=E,=G,=C]4 z2 [=C,=E,=G,=C]2 | [=D,^F,=A,=D]4 z2 [=D,^F,=A,=D]2 [=D,^F,=A,=D]4 z2 [=D,^F,=A,=D]2 | [=E,=G,=B,=E]4 z2 [=E,=G,=B,=E]2 [=E,=G,=B,=E]4 z2 [=E,=G,=B,=E]2 | [=C,=E,=G,=C]4 z2 [=C,=E,=G,=C]2 [=C,=E,=G,=C]4 z2 [=C,=E,=G,=C]2 | [=A,,=E,=A,=C]4 z2 [=A,,=E,=A,=C]2 [=A,,=E,=A,=C]4 z2 [=A,,=E,=A,=C]2 | [=D,^F,=A,=D]4 z2 [=D,^F,=A,=D]2 [=D,^F,=A,=D]4 z2 [=D,^F,=A,=D]2 | [=G,=B,=D=G]4 [=G,=B,=D=G]4 [=G,=B,=D=G]4 [=G,=B,=D=G]4 | [=C,=E,=G,=C]4 [=C,=E,=G,=C]4 [=C,=E,=G,=C]4 [=C,=E,=G,=C]4 | [=D,^F,=A,=D]4 [=D,^F,=A,=D]4 [=D,^F,=A,=D]4 [=D,^F,=A,=D]4 | [=G,=B,=D=G]16 |]
+V:3
+%%MIDI program 32
+=G,,8 =D,8 | =D,,8 =A,,8 | =E,,8 =B,,8 | =C,,8 =G,,8 | =G,,8 =D,8 | =D,,8 =A,,8 | =C,,8 =G,,8 | =D,,8 =A,,8 | =E,,8 =B,,8 | =C,,8 =G,,8 | =A,,,8 =E,,8 | =D,,8 =A,,8 | =G,,8 =D,8 | =C,,8 =G,,8 | =D,,8 =A,,8 | =G,,16 |]
+V:4
+%%MIDI program 0
+%%MIDI channel 10
+^F,,4 z4 ^F,,4 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,2 ^F,,2 z4 ^F,,2 ^F,,2 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,2 ^F,,2 z4 ^F,,2 ^F,,2 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,2 ^F,,2 z4 ^F,,2 ^F,,2 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,4 z4 ^F,,4 z4 | ^F,,8 z8 |]

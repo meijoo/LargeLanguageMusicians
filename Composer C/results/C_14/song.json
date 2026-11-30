@@ -1,0 +1,13 @@
+{
+  "agent": "Composer C",
+  "provider": "ElevenLabs Music",
+  "model": "music_v2_5",
+  "prompt": "Write a space themed battle anthem.",
+  "requested_seconds": 30,
+  "status": "complete",
+  "started_at": "2026-11-30T15:39:11.238542+00:00",
+  "audio": "song.mp3",
+  "lyrics": "lyrics.txt",
+  "lyrics_status": "available",
+  "finished_at": "2026-11-30T15:39:18.014655+00:00"
+}

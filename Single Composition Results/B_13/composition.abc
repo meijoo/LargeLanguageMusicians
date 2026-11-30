@@ -1,0 +1,35 @@
+X:1
+T:Jingle Through the Snow
+M:4/4
+L:1/8
+Q:1/4=112
+K:G
+V:mel name="Flute"
+%%MIDI program 73
+V:pno name="Grand Piano"
+%%MIDI program 0
+V:bass name="Acoustic Bass"
+%%MIDI program 32
+V:bell name="Sleigh Bells"
+%%MIDI channel 10
+%%MIDI program 0
+V:mel
+G A B d B A G A | B B c d e2 d2 | c B A G A B c A | G2 A2 G2 D2 |
+G A B d B A G B | c c d e d2 B2 | c B A G A B d c | B2 A2 G4 |
+e e d c B A G B | c2 d2 e2 d2 | c B A G A B c d | e4 d2 B2 |
+G A B d B A G A | B B c d e2 d2 | c B A G A B c A | G2 D2 G4 |
+V:pno
+[GBd]2 [GBd]2 [GBd]2 [GBd]2 | [DFA]2 [DFA]2 [DFA]2 [DFA]2 | [CEG]2 [CEG]2 [CEG]2 [CEG]2 | [DFAc]2 [DFAc]2 [DFAc]2 [DFAc]2 |
+[GBd]2 [GBd]2 [GBd]2 [GBd]2 | [CEG]2 [CEG]2 [CEG]2 [CEG]2 | [DFA]2 [DFA]2 [DFA]2 [DFA]2 | [GBd]2 [GBd]2 [GBd]2 [GBd]2 |
+[EGB]2 [EGB]2 [EGB]2 [EGB]2 | [CEG]2 [CEG]2 [CEG]2 [CEG]2 | [ACE]2 [ACE]2 [ACE]2 [ACE]2 | [DFA]2 [DFA]2 [DFA]2 [DFA]2 |
+[GBd]2 [GBd]2 [GBd]2 [GBd]2 | [DFA]2 [DFA]2 [DFA]2 [DFA]2 | [CEG]2 [CEG]2 [DFA]2 [DFA]2 | [GBd]8 |
+V:bass
+G,2 D,2 G,2 D,2 | D,2 A,2 D,2 A,2 | C,2 G,2 C,2 G,2 | D,2 A,2 D,2 A,2 |
+G,2 D,2 G,2 D,2 | C,2 G,2 C,2 G,2 | D,2 A,2 D,2 A,2 | G,2 D,2 G,2 D,2 |
+E,2 B,2 E,2 B,2 | C,2 G,2 C,2 G,2 | A,2 E,2 A,2 E,2 | D,2 A,2 D,2 A,2 |
+G,2 D,2 G,2 D,2 | D,2 A,2 D,2 A,2 | C,2 G,2 D,2 A,2 | G,8 |
+V:bell
+z2 =b2 z2 =b2 | z2 =b2 z2 =b2 | z2 =b2 z2 =b2 | z2 =b2 z2 =b2 |
+z2 =b2 z2 =b2 | z2 =b2 z2 =b2 | z2 =b2 z2 =b2 | z2 =b2 z2 =b2 |
+z =b z =b z4 | z =b z =b z4 | z =b z =b z4 | z =b z =b z4 |
+z2 =b2 z2 =b2 | z2 =b2 z2 =b2 | z2 =b2 z2 =b2 | =b2 z6 |]
