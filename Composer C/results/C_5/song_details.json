@@ -1,0 +1,38 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Hook]\nI wrote the code with tired eyes\nBut the screen learned faster than I\nNow the bot can build my pride\nLine by line, it takes my side\nOh, I fight to stay in the light\nIf the code can dream, so can I\nI won't fade, I won't break\nI'll sing my name back into place",
+        "duration_ms": 20000,
+        "positive_styles": [
+          "150 BPM",
+          "bright k-pop beat",
+          "tight syncopated drums",
+          "glassy synth lead",
+          "punchy electric bass with sidechain",
+          "anthemic pre-chorus to chorus lift",
+          "clean layered vocals",
+          "wide polished stereo mix",
+          "modern idol pop production"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": "Compile My Heart",
+    "description": "A high-energy k-pop track about facing replacement by AI at work and turning that fear into defiant self-belief. Bright synths, driving drums, and a catchy vocal hook keep the mood fierce and uplifted.",
+    "genres": [
+      "pop",
+      "electronic"
+    ],
+    "languages": [
+      "en"
+    ],
+    "is_explicit": false
+  },
+  "lyrics_available": true
+}

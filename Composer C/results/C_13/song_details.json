@@ -1,0 +1,61 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Verse 1]\nPacked my bag before the sunrise\nBadge on, laptop in my hand\nNew network, new map, new problems\nI love when a hard day turns to plan\nRolling out where the work gets real\nClose to the edge, I like that thrill\nI bring the fix, I bring the calm\nAnd I feel alive when the systems hum",
+        "duration_ms": 12000,
+        "positive_styles": [
+          "134 BPM",
+          "fast pop groove",
+          "tight four-on-the-floor kick",
+          "punchy synth bass with sidechain",
+          "bright staccato synth plucks",
+          "driving handclaps",
+          "clean electric guitar chops",
+          "forward, confident female vocal",
+          "close-mic'd lead vocal",
+          "uplifting opening section",
+          "glossy modern pop production"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Chorus]\nI love being a forward deployed engineer\nRight where the signal and the people are near\nHands on the screen, heart in the game\nEvery fix I make puts my name in the flame\nI love being a forward deployed engineer\nClose to the action, I don't need to fear\nIf the system breaks, I stay and I steer\nThat front-line life is exactly my gear\n(hey, hey)\n(oh, I was built for this)",
+        "duration_ms": 18000,
+        "positive_styles": [
+          "134 BPM",
+          "anthemic pop chorus",
+          "punchy four-on-the-floor kick",
+          "stacked synth chords",
+          "wide hook melody",
+          "big tom fills",
+          "sub-bass lift",
+          "layered gang vocals",
+          "bright top-line lead",
+          "singalong refrain",
+          "satisfying peak section",
+          "polished radio-ready mix"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": "Built For The Front Line",
+    "description": "An upbeat fast pop anthem celebrating the rush, purpose, and pride of being a forward deployed engineer. Bright synths, driving drums, and a memorable chorus keep the energy high from start to finish.",
+    "genres": [
+      "pop"
+    ],
+    "languages": [
+      "en"
+    ],
+    "is_explicit": false
+  },
+  "lyrics_available": true
+}

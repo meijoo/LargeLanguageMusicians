@@ -1,0 +1,16 @@
+I Don't Know Big O
+
+[Verse 1]
+I read the chart, then I stare at the screen
+Big O math feels bigger than me
+Loops and arrays keep circling my brain
+I try to follow, then I lose the train
+
+[Chorus]
+I don't know Big O, I just know I try
+Count my steps, count my tears, count them by
+Algorithms, analysis, I wave goodbye
+But I keep on learning, one more try
+Dynamic programming, what a wild ride
+LeetCode on my mind, but I still survive
+I don't know Big O, but I'll be alright

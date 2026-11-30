@@ -1,0 +1,58 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Verse 1]\nI read the chart, then I stare at the screen\nBig O math feels bigger than me\nLoops and arrays keep circling my brain\nI try to follow, then I lose the train",
+        "duration_ms": 12000,
+        "positive_styles": [
+          "120 BPM",
+          "upbeat pop groove",
+          "tight four-on-the-floor kick",
+          "bright electric piano chords",
+          "punchy sidechained bass",
+          "light handclaps",
+          "clean rhythm guitar strums",
+          "bright lead vocal",
+          "modern polished mix",
+          "opening section"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Chorus]\nI don't know Big O, I just know I try\nCount my steps, count my tears, count them by\nAlgorithms, analysis, I wave goodbye\nBut I keep on learning, one more try\nDynamic programming, what a wild ride\nLeetCode on my mind, but I still survive\nI don't know Big O, but I'll be alright",
+        "duration_ms": 18000,
+        "positive_styles": [
+          "120 BPM",
+          "anthemic pop chorus",
+          "driving four-on-the-floor beat",
+          "hooky synth lead",
+          "bouncy bass groove",
+          "wide stacked vocals",
+          "clapping percussion",
+          "bright rising chord lift",
+          "memorable singalong hook",
+          "satisfying peak section"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": "I Don't Know Big O",
+    "description": "An upbeat pop song about getting overwhelmed by algorithms, Big O notation, and dynamic programming, with a catchy hook and a hopeful, playful finish.",
+    "genres": [
+      "pop"
+    ],
+    "languages": [
+      "en"
+    ],
+    "is_explicit": false
+  },
+  "lyrics_available": true
+}

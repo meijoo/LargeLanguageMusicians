@@ -1,0 +1,11 @@
+{
+  "agent": "Composer C",
+  "provider": "ElevenLabs Music",
+  "model": "music_v2_5",
+  "prompt": "Write a cinematic song for a pirate movie with lots of cymbal crashes and tenson.",
+  "requested_seconds": 30,
+  "status": "complete",
+  "started_at": "2026-11-30T05:26:13.615933+00:00",
+  "audio": "song.mp3",
+  "finished_at": "2026-11-30T05:26:19.628234+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "agent": "Composer C",
+  "provider": "ElevenLabs Music",
+  "model": "music_v2_5",
+  "prompt": "Write an upbeat fast pop song about robert pattinson taking everyone's jobs because he is batman, in the odyssey, in primetime, in twilight, in dune part 3, and now hes james bond",
+  "requested_seconds": 30,
+  "status": "failed",
+  "started_at": "2026-11-30T05:38:51.625542+00:00",
+  "error_type": "RuntimeError"
+}

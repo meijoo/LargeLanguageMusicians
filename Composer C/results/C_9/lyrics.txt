@@ -1,0 +1,17 @@
+I Don't Know Big O
+
+[Verse 1]
+I open the screen and I stare at the code
+Big O slips past me, I lose the road
+Algorithms talk and I nod like I know
+But my brain hits pause when the symbols grow
+Dynamic programming, what a wild little maze
+I trace every step, then I lose the page
+
+[Chorus]
+I don't know Big O, but I know how to try
+One more test case and I'm reaching for the sky
+LeetCode calling and I'm back at the start
+Still I keep on coding with a hopeful heart
+Ooh, I sort it out, then I break it again
+Ooh, I don't get the proof, but I'll learn in the end

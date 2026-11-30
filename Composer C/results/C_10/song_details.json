@@ -1,0 +1,58 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Verse 1]\nSky on fire, I’m rolling in the heat\nNew world calling, gotta move my feet\nEvery turn feels like a brand new chance\nHands on the wheel, let the city dance",
+        "duration_ms": 12000,
+        "positive_styles": [
+          "128 BPM",
+          "upbeat pop groove",
+          "tight four-on-the-floor kick",
+          "snappy clap on two and four",
+          "bright synth plucks",
+          "driving palm-muted guitar",
+          "punchy sub bass with sidechain",
+          "clean lead vocal",
+          "sleek modern pop production",
+          "opening verse with forward motion"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Chorus]\nRun it back, we’re going all night\nFast lane feeling, burning bright\nNew ride, new dreams, we’re alive\nTurn it up, let the whole world shine\nFrom the rooftops down to the street\nEvery heartbeat moving to the beat\nNo slowing down, we take the sky\nThis is the moment, open wide",
+        "duration_ms": 18000,
+        "positive_styles": [
+          "128 BPM",
+          "high-energy pop chorus",
+          "anthemic stacked vocals",
+          "big singalong hook",
+          "wide synth chords",
+          "pumping kick and snare",
+          "bold bass line with sidechain",
+          "bright lead synth hook",
+          "full-band pop lift",
+          "satisfying peak with soaring melody"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": "Run It Back",
+    "description": "An upbeat fast pop anthem with bright synths, punchy drums, and a catchy singalong hook inspired by the excitement of a new open-world adventure.",
+    "genres": [
+      "pop"
+    ],
+    "languages": [
+      "en"
+    ],
+    "is_explicit": false
+  },
+  "lyrics_available": true
+}

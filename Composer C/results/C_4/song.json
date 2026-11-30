@@ -1,0 +1,11 @@
+{
+  "agent": "Composer C",
+  "provider": "ElevenLabs Music",
+  "model": "music_v2_5",
+  "prompt": "Write a pop song about working on a final project for a class called 590H.",
+  "requested_seconds": 20,
+  "status": "complete",
+  "started_at": "2026-11-30T05:29:03.721535+00:00",
+  "audio": "song.mp3",
+  "finished_at": "2026-11-30T05:29:07.539381+00:00"
+}

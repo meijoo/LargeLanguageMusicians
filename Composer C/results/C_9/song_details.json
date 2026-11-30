@@ -1,0 +1,58 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Verse 1]\nI open the screen and I stare at the code\nBig O slips past me, I lose the road\nAlgorithms talk and I nod like I know\nBut my brain hits pause when the symbols grow\nDynamic programming, what a wild little maze\nI trace every step, then I lose the page",
+        "duration_ms": 14000,
+        "positive_styles": [
+          "132 BPM",
+          "fast pop groove",
+          "tight four-on-the-floor kick",
+          "bouncy synth bass",
+          "bright plucked synth hook",
+          "syncopated clap pattern",
+          "driven verse arrangement",
+          "clean bright mix",
+          "light vocal doubling",
+          "confident lead vocal"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Chorus]\nI don't know Big O, but I know how to try\nOne more test case and I'm reaching for the sky\nLeetCode calling and I'm back at the start\nStill I keep on coding with a hopeful heart\nOoh, I sort it out, then I break it again\nOoh, I don't get the proof, but I'll learn in the end",
+        "duration_ms": 16000,
+        "positive_styles": [
+          "132 BPM",
+          "anthemic pop chorus",
+          "bigger kick and snare lift",
+          "stacked synth chords",
+          "punchy bass line",
+          "wide vocal harmonies",
+          "memorable hook",
+          "full arrangement peak",
+          "bright glossy production",
+          "smiling high lead vocal"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": "I Don't Know Big O",
+    "description": "An upbeat fast pop track about getting lost in algorithms, Big O notation, and dynamic programming, while keeping the energy bright and determined.",
+    "genres": [
+      "pop"
+    ],
+    "languages": [
+      "en"
+    ],
+    "is_explicit": false
+  },
+  "lyrics_available": true
+}
