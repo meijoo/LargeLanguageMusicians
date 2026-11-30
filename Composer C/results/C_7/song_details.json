@@ -1,0 +1,56 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Verse 1]\nI stare at the screen, and it stares back at me\nBig O, algorithms, I just want clarity\nOne loop, two loops, why is it growing so fast?\nI nod like I get it, but the details don't last",
+        "duration_ms": 15000,
+        "positive_styles": [
+          "102 BPM",
+          "gentle pop groove",
+          "light handclaps",
+          "plucky electric piano riff",
+          "rounded synth bass",
+          "tight drum kit",
+          "intimate lead vocal",
+          "clean modern pop production",
+          "intro verse arrangement"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Chorus]\nI don't know big O, but I know I try\nStacking up the doubt while the hours fly by\nDynamic programming, I wave hello\nLeetCode in my head, and I still don't know\n(oh-oh, I still don't know)\n(oh-oh, I still don't know)",
+        "duration_ms": 15000,
+        "positive_styles": [
+          "102 BPM",
+          "anthemic pop chorus",
+          "driving four-on-the-floor kick",
+          "layered synth chords",
+          "punchy low bass",
+          "wide stereo backing vocals",
+          "hook-focused lead vocal",
+          "bright top-line melody",
+          "satisfying lift arrangement"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": "I Still Don't Know",
+    "description": "A bright pop song about the confusion and charm of learning algorithms, with a catchy hook, crisp verses, and a singalong chorus.",
+    "genres": [
+      "pop"
+    ],
+    "languages": [
+      "en"
+    ],
+    "is_explicit": false
+  },
+  "lyrics_available": true
+}

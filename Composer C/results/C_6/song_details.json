@@ -1,0 +1,56 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Verse 1]\nI study algorithms late at night\nbut these agents still don't feel right\nThey plan, they act, then change their mind\nI trace the code, but lose the line",
+        "duration_ms": 10000,
+        "positive_styles": [
+          "100 BPM",
+          "clean pop groove",
+          "light fingerpicked electric guitar",
+          "warm synth bass",
+          "tight kick and snap",
+          "intimate male vocal",
+          "slight chorus on the vocal",
+          "student-room confessional tone",
+          "soft verse arrangement"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Chorus]\nHow do ai agents know what to do?\nI keep on asking, I don't have a clue\nThey say it's learning, I say it's a mess\nI'm a CS student and I'm still impressed\n(still impressed)\nHow do ai agents know what to do?\nI debug my brain when they run on through\nI can explain the stack, the loop, the flow\nBut this one small answer, I do not know",
+        "duration_ms": 10000,
+        "positive_styles": [
+          "100 BPM",
+          "anthemic pop chorus",
+          "punchy four-on-the-floor kick",
+          "bright synth chords",
+          "driving bassline",
+          "layered vocal harmonies",
+          "wide stereo sheen",
+          "hook-focused refrain",
+          "uplifting but frustrated energy"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": "Don't Ask Me How",
+    "description": "A catchy pop track about a computer science student wrestling with the logic of AI agents, pairing confessional verses with a big, memorable chorus.",
+    "genres": [
+      "pop"
+    ],
+    "languages": [
+      "en"
+    ],
+    "is_explicit": false
+  },
+  "lyrics_available": true
+}

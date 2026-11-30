@@ -1,0 +1,18 @@
+Don't Ask Me How
+
+[Verse 1]
+I study algorithms late at night
+but these agents still don't feel right
+They plan, they act, then change their mind
+I trace the code, but lose the line
+
+[Chorus]
+How do ai agents know what to do?
+I keep on asking, I don't have a clue
+They say it's learning, I say it's a mess
+I'm a CS student and I'm still impressed
+(still impressed)
+How do ai agents know what to do?
+I debug my brain when they run on through
+I can explain the stack, the loop, the flow
+But this one small answer, I do not know

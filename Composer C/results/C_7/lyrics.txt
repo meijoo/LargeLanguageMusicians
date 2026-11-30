@@ -1,0 +1,15 @@
+I Still Don't Know
+
+[Verse 1]
+I stare at the screen, and it stares back at me
+Big O, algorithms, I just want clarity
+One loop, two loops, why is it growing so fast?
+I nod like I get it, but the details don't last
+
+[Chorus]
+I don't know big O, but I know I try
+Stacking up the doubt while the hours fly by
+Dynamic programming, I wave hello
+LeetCode in my head, and I still don't know
+(oh-oh, I still don't know)
+(oh-oh, I still don't know)

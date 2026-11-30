@@ -1,0 +1,13 @@
+{
+  "agent": "Composer C",
+  "provider": "ElevenLabs Music",
+  "model": "music_v2_5",
+  "prompt": "Write an upbeat fast pop song about how much I love being a forward deployed engineer",
+  "requested_seconds": 30,
+  "status": "complete",
+  "started_at": "2026-11-30T05:41:15.213801+00:00",
+  "audio": "song.mp3",
+  "lyrics": "lyrics.txt",
+  "lyrics_status": "available",
+  "finished_at": "2026-11-30T05:41:21.514228+00:00"
+}
