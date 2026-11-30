@@ -1,0 +1,56 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Verse 1]\nQueue up again, I built my dream\nAhri on board but the board won't gleam\nTraits keep slipping through my hands\nItems gone missing, no plan, no stands",
+        "duration_ms": 14000,
+        "positive_styles": [
+          "116 BPM",
+          "pop groove with tight kick and clap",
+          "sparkling synth plucks",
+          "pulsing bassline with light sidechain",
+          "close-mic male lead vocal",
+          "playful and tense arrangement",
+          "clean polished mix",
+          "game-night tension",
+          "rhythmic vocal phrasing"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Chorus]\nAhri, don't fade on me tonight\nNeed one more trait to make it right\nI roll, I pray, I chase that glow\nLose the items, still I don't let go\nAhri, hold the line, don't break\nOne more shop, for old times' sake",
+        "duration_ms": 16000,
+        "positive_styles": [
+          "116 BPM",
+          "anthemic pop chorus",
+          "wide synth pads and bright lead hook",
+          "driving kick and snare pattern",
+          "catchy doubled female vocal hook",
+          "bigger bass with punchy low end",
+          "lifted arrangement with layered harmonies",
+          "memorable singalong refrain",
+          "polished radio-ready finish"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": "Roll For Ahri",
+    "description": "A bright, playful pop song about the grind of TFT matches, chasing the perfect board, and watching Ahri fall short on traits and items before the hook turns it into a singalong.",
+    "genres": [
+      "pop"
+    ],
+    "languages": [
+      "en"
+    ],
+    "is_explicit": false
+  },
+  "lyrics_available": true
+}

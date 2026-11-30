@@ -1,0 +1,59 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Verse 1]\nAcross the dark, our engines roar\nWe cut the silence, star by star\nArmor bright in burning arcs\nWe take the fight beyond the scar\nSteel hearts rise, we hold the line\nNo fear left in this frame of mine",
+        "duration_ms": 12000,
+        "positive_styles": [
+          "110 BPM",
+          "driving marching kick pattern",
+          "distorted electric guitar riffs",
+          "staccato synth brass accents",
+          "pounding toms",
+          "tight sub-bass under the groove",
+          "anthemic battle opener",
+          "wide stereo mix",
+          "strong male lead vocal",
+          "confident mid-range delivery"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Chorus]\nFly with me through fire and space\nWe are the storm, we own this place\nRaise the flag in the cosmic flame\nSide by side, we call our name\nOh, we strike, we rise, we shine\nThrough the night, our fire is alive\nFly with me, no turning back\nWe win the void, attack by attack\nOh, we strike, we rise, we shine\nThrough the night, our fire is alive",
+        "duration_ms": 18000,
+        "positive_styles": [
+          "110 BPM",
+          "big sing-along hook",
+          "four-on-the-floor kick lift",
+          "huge stacked gang vocals",
+          "open electric guitar chords",
+          "synth lead soaring above the mix",
+          "punchy sub-bass with sidechain",
+          "victorious battle anthem peak",
+          "bright cymbal crashes",
+          "bold tenor lead with doubled harmony"
+        ],
+        "negative_styles": [],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": "Fire In Space",
+    "description": "A high-energy space battle anthem with driving guitars, heroic synths, and a memorable chorus built for a soaring vocal performance.",
+    "genres": [
+      "rock",
+      "electronic"
+    ],
+    "languages": [
+      "en"
+    ],
+    "is_explicit": false
+  },
+  "lyrics_available": true
+}
