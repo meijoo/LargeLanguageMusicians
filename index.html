@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A research project testing whether debate between two complete AI composers improves music. Methods, development results, audio, and execution traces.">
   <meta name="theme-color" content="#101526">
-  <title>Music, in dialogue — LargeLanguageMusicians</title>
+  <title>Music, in dialogue — LargeLanguageMusician</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <a class="wordmark" href="#">LLM<span class="accent">/</span>usic <span class="edition">A final-project study</span></a>
+  <a class="wordmark" href="#">LargeLanguageMusician <span class="edition">A final-project study</span></a>
   <nav aria-label="Main navigation"><a href="#question">Question</a><a href="#method">Method</a><a href="#results">Results</a><a href="#trace">Trace</a><a href="#conclusion">Discussion</a></nav>
   <a class="code-link" href="https://github.com/meijoo/LargeLanguageMusicians">Project code</a>
 </header>
@@ -24,7 +24,6 @@
       <p class="hero-deck">Can two AI composers argue their way to better music?</p>
       <p class="hero-copy">Two complete composers. One shared prompt. A bounded debate about the melody, harmony, rhythm, and arrangement of a single piece.</p>
       <a class="button" href="#results">Explore the evidence</a>
-      <p class="dateline">Development snapshot · December 1, 2026</p>
     </div>
     <figure class="dialogue-figure" aria-label="Composer A and Composer B each develop a complete draft, negotiate a common design, then revise one shared score.">
       <div class="figure-top"><span>Two perspectives</span><span>One composition</span></div>
@@ -32,10 +31,8 @@
       <div class="composer-track track-b"><b class="track-letter">B</b><div><span>Complete composer</span><div class="notes notes-b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Melody · harmony · rhythm · arrangement</small></div></div>
       <div class="merge-line" aria-hidden="true"></div>
       <div class="shared-track"><span class="small-label">Negotiate, then refine</span><strong>A shared musical direction</strong><div class="notes notes-final" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="small-label">At most six global discussion turns</span></div>
-      <figcaption>Conceptual workflow; decorative note marks are not score data.</figcaption>
     </figure>
   </section>
-  <div class="finding-band"><div class="container"><span class="status-dot" aria-hidden="true"></span><p><strong>Current finding:</strong> the revised protocol produced an agreed recording in AB_31. Whether debate improves listener enjoyment remains untested.</p></div></div>
 
   <section id="question" class="container section">
     <div class="section-heading"><p class="eyebrow">01 / Research question</p><h2>From specialized roles<br>to creative peers.</h2></div>
@@ -46,7 +43,6 @@
     </div><aside class="research-aside">
       <h3>Testable hypothesis</h3><p>Peer critique and concrete concessions will improve coherence and enjoyment by exposing weaknesses in the melody, harmony, and groove, while preserving meaningful contributions from both agents.</p>
       <h3>The survey connection</h3><p><a href="#ref-survey">Wei et al. (2026)</a> discuss collective reasoning through coordination and shared goals, and distinguish in-context orchestration from changes to model weights. This project changes the conversation and tools at inference time; it does not train a new model.</p>
-      <p class="note">Scope clarification: the submitted hypothesis also mentioned comparison with specialized multi-agent composition. The primary baseline here follows Q1 and Q3: an independent complete composer. ComposerX is the motivating framework, not a measured third condition.</p>
     </aside></div>
   </section>
 
@@ -141,6 +137,6 @@ python -m composer_b.negotiate \
   --bars 16 --debug</code></pre><p class="note">Requires dependencies, a local .env with UNC credentials, and the SoundFont. No credentials are distributed with this site. The snapshot README documents setup.</p></div></div>
   </section>
 </main>
-<footer class="container"><span>LargeLanguageMusicians / Music, in dialogue</span><span>Development evidence · Evaluation pending · December 2026</span></footer>
+<footer class="container"><span>LargeLanguageMusician / Music, in dialogue</span><span>Development evidence · Evaluation pending · December 2026</span></footer>
 </body>
 </html>
