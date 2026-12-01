@@ -74,7 +74,7 @@ class ComposerOutputFormatTests(unittest.TestCase):
         }
         if responses:
             entry["model_client_cls"] = "ResponsesModelClient"
-        return NegotiatingComposerAgent(repair_retries=0, llm_config={
+        return NegotiatingComposerAgent(development=False, repair_retries=0, llm_config={
             "config_list": [entry], "cache_seed": None, "max_retries": 0,
         })
 
@@ -159,7 +159,7 @@ class ComposerOutputFormatTests(unittest.TestCase):
                     self.assertEqual(len(requests), 2)
 
     def test_non_json_reply_is_retained_without_consuming_a_turn(self):
-        composer = NegotiatingComposerAgent(llm_config=False, repair_retries=0)
+        composer = NegotiatingComposerAgent(development=False, llm_config=False, repair_retries=0)
         with patch.object(composer, "generate_reply", return_value=response_json()):
             composer.compose("A stable opening composition.")
         before = self.snapshot(composer)
@@ -187,7 +187,7 @@ class ComposerOutputFormatTests(unittest.TestCase):
                 with patch.object(composer_b, "build_llm_config", return_value=(False, "test-deployment")):
                     with patch.object(NegotiatingComposerAgent, "generate_reply", return_value=raw) as generate:
                         with redirect_stderr(stderr), self.assertRaises(SystemExit) as caught:
-                            composer_b.main([
+                            composer_b.main(["--draft-only",
                                 "--prompt", "A jazz and blues piano song.", "--repair-retries", "0",
                                 "--output-dir", str(output),
                             ])

@@ -9,6 +9,9 @@ import re
 from tempfile import TemporaryDirectory
 from typing import Optional, Union
 import wave
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from composition_development import instrument_pan
 
 if __package__:
     from .audio_runtime import check_audio_ready, load_synth_module
@@ -231,8 +234,13 @@ def render_abc_to_wav(
                        if any(event.isNoteOn() for event in track.events)]
         if len(note_tracks) != len(assigned_channels):
             raise ValueError("MIDI tracks could not be mapped to the written voices.")
-        for track, channel, volume in zip(note_tracks, assigned_channels, voice_volumes):
+        voice_pans = [instrument_pan(index, program, channel == 9)
+                      for index, ((program, _), channel) in enumerate(zip(programs, assigned_channels))]
+        for track, channel, volume, pan in zip(note_tracks, assigned_channels, voice_volumes, voice_pans):
             track.setChannel(channel + 1)  # music21 numbers channels from 1.
+            control = midi.MidiEvent(track, type=midi.ChannelVoiceMessages.CONTROLLER_CHANGE, channel=channel + 1)
+            control.parameter1, control.parameter2 = 10, pan
+            track.events[0:0] = [midi.DeltaTime(track, time=0), control]
             if volume is not None:
                 control = midi.MidiEvent(track, type=midi.ChannelVoiceMessages.CONTROLLER_CHANGE,
                                          channel=channel + 1)
@@ -285,6 +293,7 @@ def render_abc_to_wav(
             "voice_midi_programs": [program for program, _ in programs],
             "voice_midi_channels": [channel + 1 for channel in assigned_channels],
             "voice_midi_volumes": voice_volumes,
+            "voice_midi_pans": voice_pans,
             "voice_note_counts": [len(part.recurse().notes) for part in parts],
             "voice_note_velocities": [sorted({note.volume.velocity for note in part.recurse().notes
                                               if note.volume.velocity is not None}) for part in parts],

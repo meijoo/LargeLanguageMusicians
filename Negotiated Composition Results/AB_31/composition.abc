@@ -1,0 +1,34 @@
+X:1
+T:Warm Pop-Soul
+C:Composer A
+M:4/4
+L:1/16
+Q:1/4=94
+%%score (1 2 3 4 5 6)
+V:1 name="Melody"
+V:2 name="Harmony"
+V:3 name="Finger Bass"
+V:4 name="Clean Guitar"
+V:5 name="String Pad"
+V:6 name="Drums"
+K:C
+% Sounding pitches are explicit; intended key: C major
+V:1
+%%MIDI program 4
+"C"!mp!=C2 =D2 =G6 z6 | "F"z4 =F4 =G4 z4 | "Am7"z4 =E2 =F2 =A4 z4 | "G7"=G4 =F4 z8 | "C | G/B"=C'2 =D'2 !mf!!>!=E'4 =C'4 =D'4 | "Am7 | Fmaj7"=D'2 =E'2 !>!=F'4 =D'4 =E'4 | "Dm7 | G7"=E'2 =F'2 !>!=A'4 =F'4 =G'4 | "F | G7"=G'4 =E'4 =D'4 z4 | "Am7"!mp!=A4 =G4 =E8 | "Fmaj7"!mp!=F8 ^D4 =F4 | "Dm7"!mp!=F8 =G8 | "G7"!mf!=B4 =D'4 !>!=F'2 ^D'2 =D'4 | "Cmaj7"!mf!=C''2 =D''2 !>!=E''4 =C''4 =D''4 | "Am7"!mf!=D''2 =E''2 !>!=F''4 =D''4 =E''4 | "Dm7 / G7"!mf!=E''2 =F''2 !>!=A''4 =F''4 =G''2 z2 | "C major"!f!!>!=C''4 =E''4 =C''8 |]
+V:2
+%%MIDI program 4
+z16 | z16 | z2 !p!.[=A,=C=E=G]3 z11 | z8 !p!.[=G,=B,=D=F]3 z5 | z2 !mf!.[=C=E=G=C']2 z2 .[=C=E=G=C']2 z2 .[=B,=D=G=B]2 z2 .[=B,=D=G=B]2 | !mf!.[=A,=C=E=G]2 z2 .[=A,=C=E=G]2 z2 .[=F,=A,=C=E]2 z2 .[=F,=A,=C=E]2 z2 | z2 !mf!.[=A,=C=F=A]2 z2 .[=A,=C=F=A]2 z2 .[=B,=D=F=G]2 z2 .[=B,=D=F=G]2 | !mf!.[=F,=A,=C=F]2 z2 .[=F,=A,=C=F]2 z2 .[=G,=B,=D=F]2 z2 .[=G,=B,=D=F]2 z2 | !p![=A,=C=E=G]4 z4 [=C=E=G=C']4 z4 | z2 !p![=A,=C=E=A]4 z2 [=C=E=A]4 z4 | !p![=A,=C=D=F]4 z2 [=A,=D=F=A]4 z2 [=C=D=F]4 | z2 !mp![=G,=B,=D=F]4 z2 [=B,=D=F=B]4 !>![=B,=D=F=B]4 | z2 !mp![=C=E=G=B]4 z2 [=E=G=B]4 z2 !>![=C=E=G]2 | !mp![=A,=C=E=G]4 z2 [=C=E=G]4 z2 [=A,=C=E=G]4 | !mp![=A,=C=D=F]4 z2 [=A,=D=F=A]2 [=B,=D=F=G]4 z2 !>![=B,=D=F=B]2 | !mf![=C=E=G=C']14 z2 |]
+V:3
+%%MIDI program 33
+z16 | z16 | !p!=A,,4 z4 =E,2 =G,2 =A,4 | !p!=G,,4 z4 =D,2 =F,2 =G,4 | !mf!=C,,4 z2 =G,,2 =C,4 =B,,4 | !mf!=A,,4 z2 =E,2 =F,,4 =C,4 | !mf!=D,,4 z2 =A,,2 =G,,4 =D,4 | !mf!=F,,4 z2 =C,2 =G,,4 =D,4 | !mp!=A,,4 z4 =E,4 =G,,4 | !mp!=F,,4 z2 =C,2 =A,,4 =G,,4 | !mp!=D,,4 z2 =A,,2 =F,,4 =G,,4 | !mf!=G,,4 z2 =D,2 =B,,4 =D,4 | !mf!=C,,4 z2 =G,,2 =C,4 =B,,2 =C,2 | !mf!=A,,4 z2 =E,2 =A,,4 =G,,2 =A,,2 | !mf!=D,,4 z2 =A,,2 =G,,4 =B,,2 =G,,2 | !f!=C,,14 z2 |]
+V:4
+%%MIDI program 27
+z16 | z16 | z16 | z16 | z2 !p!.[=E=G=C']2 z4 .[=D=G=B]2 z6 | z2 !p!.[=C=E=A]2 z4 .[=A,=C=E]2 z6 | z2 !p!.[=D=F=A]2 z4 .[=D=F=G]2 z6 | z2 !p!.[=C=F=A]2 z4 .[=B,=D=F]2 z6 | z16 | z2 !p!.[=C=F=A]2 z12 | z6 !p!.[=D=F=A]2 z6 .[=D=F=A]2 | z2 !p!.[=B,=D=F]2 z4 .[=B,=D=F]2 z4 !mp!.[=B,=D=F]2 | z2 !mp!.[=E=G=C']2 z4 .[=E=G=C']2 z4 .[=E=G=C']2 | z4 !mp!.[=E=A=C']2 z4 .[=E=A=C']2 z2 .[=E=A=C']2 | z6 !mp!.[=D=F=A]2 z4 .[=D=F=B]2 z2 | z2 !mp!.[=E=G=C']2 z10 !mf!.[=E=G=C']2 |]
+V:5
+%%MIDI program 48
+z16 | z16 | z16 | z16 | !p![=C=E=G]8 [=B,=D=G]8 | !p![=A,=C=E]8 [=F,=A,=C]8 | !p![=A,=C=F]8 [=G,=B,=D]8 | !p![=F,=A,=C]8 [=G,=B,=D]8 | !pp![=A,=C=E=G]8 z8 | !pp![=F,=A,=C=E]8 [=F,=A,=C=E]8 | !p![=F,=A,=D=F]8 [=F,=A,=D=F]8 | !p![=G,=B,=D=F]8 [=G,=B,=D=F]8 | !p![=C=E=G=B=G']8 [=C=E=G=B]8 | !p![=A,=C=E=G]8 [=A,=C=E=A]8 | !p![=A,=D=F=A]8 !mp![=G,=B,=D=F=B]8 | !mp![=C=E=G=C'=G']14 z2 |]
+V:6
+%%MIDI program 0
+%%MIDI channel 10
+z16 | z16 | !p![=C,,^F,,]2 ^F,,2 ^F,,4 [=C,,^F,,]2 ^F,,2 ^F,,4 | !p![=C,,^F,,]2 ^F,,2 ^F,,4 [=C,,^F,,]2 ^F,,2 z4 | !mf![=C,,^F,,]2 ^F,,2 ^F,,2 !>![=D,,^F,,]2 [=C,,^F,,]2 ^F,,2 !>![=D,,^F,,]2 ^F,,2 | !mf![=C,,^F,,]2 ^F,,2 ^F,,2 !>![=D,,^F,,]2 [=C,,^F,,]2 ^F,,2 !>![=D,,^F,,]2 ^A,,2 | !mf![=C,,^F,,]2 ^F,,2 ^F,,2 !>![=D,,^F,,]2 [=C,,^F,,]2 ^F,,2 !>![=D,,^F,,]2 ^F,,2 | !mf![=C,,^F,,]2 ^F,,2 ^F,,2 !>![=D,,^F,,]2 [=C,,^F,,]2 ^F,,2 !>![=D,,^A,,]2 z2 | !p![=C,,^F,,]2 ^F,,2 z4 ^F,,2 z6 | !p![=C,,^F,,]2 ^F,,2 z2 ^F,,2 [=C,,^F,,]2 ^F,,2 z4 | !mp![=C,,^F,,]2 ^F,,2 !>![=D,,^F,,]2 ^F,,2 [=C,,^F,,]2 ^F,,2 !>![=D,,^F,,]2 ^F,,2 | !mf![=C,,^F,,]2 ^F,,2 !>![=D,,^F,,]2 ^F,,2 [=C,,^F,,]2 ^F,,2 !>![=D,,^A,,]2 ^F,,2 | !mf![=C,,^F,,]2 ^F,,2 !>![=D,,^F,,]2 ^F,,2 [=C,,^F,,]2 ^F,,2 !>![=D,,^F,,]2 ^F,,2 | !mf![=C,,^F,,]2 ^F,,2 !>![=D,,^F,,]2 ^F,,2 [=C,,^F,,]2 ^F,,2 !>![=D,,^A,,]2 ^F,,2 | !mf![=C,,^F,,]2 ^F,,2 !>![=D,,^F,,]2 ^F,,2 [=C,,^F,,]2 ^F,,2 !>![=D,,^A,,]2 ^F,,2 | !f!!>![=C,,^C,]2 ^F,,2 !>![=D,,^F,,]2 ^F,,2 [=C,,^F,,]2 ^F,,2 z4 |]

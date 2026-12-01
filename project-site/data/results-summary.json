@@ -1,0 +1,476 @@
+{
+  "snapshot_date": "2026-12-01",
+  "type": "exploratory development inventory",
+  "caution": "Changing configurations; these are not controlled evaluation trials or listener-quality scores.",
+  "counts": {
+    "saved_folders": 31,
+    "final_wavs": 12,
+    "status": {
+      "complete": 12,
+      "failed": 15,
+      "unknown": 1,
+      "started": 3
+    }
+  },
+  "proposed_evaluation": {
+    "prompts": 3,
+    "trials_per_prompt": 3,
+    "global_turn_limit": 6,
+    "proposed_model": "gpt-6.1-luna",
+    "ratings_available": false,
+    "targets": {
+      "balanced_preference_success_fraction": 0.8,
+      "per_agent_preference_fraction": 0.5,
+      "enjoyment_minimum": 3,
+      "enjoyment_at_least_baseline": true
+    }
+  },
+  "runs": [
+    {
+      "run": "AB_1",
+      "status": "complete",
+      "status_basis": "log",
+      "failure_type": null,
+      "model": "gpt-6-luna",
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "bf80307b4328467f8980c88fce4bbaba8db4cb37ae5ff95a91118e6dfef9246b",
+        "composition.json": "9c509569de12e694718c8f46d118ecfdd89cc7f13bfaf2f33162791e5ecbb3be"
+      }
+    },
+    {
+      "run": "AB_2",
+      "status": "complete",
+      "status_basis": "log",
+      "failure_type": null,
+      "model": "gpt-6-luna",
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "00abc969f440ef76bdc36907f0dea50caeeeb385bbd85d0203f029f5c567b1f6",
+        "composition.json": "d8733e1893488d524d6f50c57cda91ddbb1439dd00a37293fe45b5299a02d85a"
+      }
+    },
+    {
+      "run": "AB_3",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "RuntimeError",
+      "model": "gpt-5.6-luna",
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "b404caf73ecf302253b4922affefff01a9e663ed6189097b15167f8dc411f23a"
+      }
+    },
+    {
+      "run": "AB_4",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "InvalidComposerResponse",
+      "model": "gpt-5.6-luna",
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "31fc6cc8a0c55f063165e0c291f08c10ce7e137a1f0c523bd14982a3ff6ffde7"
+      }
+    },
+    {
+      "run": "AB_5",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "KeyError",
+      "model": "gpt-5.6-luna",
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "0ea7716e37dddb7988da3207c31fb78ef414d2cfe48c1fb6b5572a05fbb3c65f"
+      }
+    },
+    {
+      "run": "AB_6",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "NoAgreementError",
+      "model": "gpt-5.6-luna",
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "2766cbab8fb239db2907aa704b067b3be1a85cabe2318ff4ca197d1bb698461f"
+      }
+    },
+    {
+      "run": "AB_7",
+      "status": "complete",
+      "status_basis": "final score present",
+      "failure_type": null,
+      "model": null,
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "composition.json": "34855592077453f7e3aeb863a04500a7242e17213c26dd073e62f0887142e5b3"
+      }
+    },
+    {
+      "run": "AB_8",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "RemoteDisconnected",
+      "model": "gpt-5.6-luna",
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "9b0292ffc1b505494bec45118694464e755e30de9282d871c9cc9e655efe21d4"
+      }
+    },
+    {
+      "run": "AB_9",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "NoAgreementError",
+      "model": "gpt-5.6-luna",
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "ced6124b4849d3708c04f7f78fb87b25f17d446334d9985f2908be77f7b2d3b1"
+      }
+    },
+    {
+      "run": "AB_10",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "RemoteDisconnected",
+      "model": "gpt-5.6-luna",
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "44eb93d5598c9a632cca56c24b4111f14e60bd0115e47b87d1e50bddebc7b29b"
+      }
+    },
+    {
+      "run": "AB_11",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "InvalidComposerResponse",
+      "model": "gpt-5.6-luna",
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "009bd8fe8af3cd92a95e973f08fa30fa7849a61632890f2681de2eb65571314f"
+      }
+    },
+    {
+      "run": "AB_12",
+      "status": "complete",
+      "status_basis": "final score present",
+      "failure_type": null,
+      "model": null,
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "composition.json": "ceb1121b2aa730ae5d2739856039f3f9dda25ee5b55787f0002acb60437ea255"
+      }
+    },
+    {
+      "run": "AB_13",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "RuntimeError",
+      "model": "gpt-6-luna",
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "42f9eb9698627bfcd68922e835503ad81c74aedb981453591ddcbce094706679"
+      }
+    },
+    {
+      "run": "AB_14",
+      "status": "complete",
+      "status_basis": "final score present",
+      "failure_type": null,
+      "model": null,
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "composition.json": "7ca47aa1c5e8557fa90afde1656ad23a80703593ac936af1308f23dac4d073dd"
+      }
+    },
+    {
+      "run": "AB_15",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "RuntimeError",
+      "model": "gpt-6-luna",
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "20d9c416795336ab19fe37beda0a8d8e734340231094c2d47ce98d38bf8172d1"
+      }
+    },
+    {
+      "run": "AB_16",
+      "status": "complete",
+      "status_basis": "final score present",
+      "failure_type": null,
+      "model": null,
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "composition.json": "e6104f5b705d5e4e8465f8f7ab41229b09c326d00ca79728505e8778a46a67b0"
+      }
+    },
+    {
+      "run": "AB_17",
+      "status": "complete",
+      "status_basis": "final score present",
+      "failure_type": null,
+      "model": null,
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "composition.json": "b414a6512baedc9f5e3eee3b1784c5b0f467f1f92f38322466595f2695fcfc9d"
+      }
+    },
+    {
+      "run": "AB_18",
+      "status": "complete",
+      "status_basis": "final score present",
+      "failure_type": null,
+      "model": null,
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "composition.json": "b414a6512baedc9f5e3eee3b1784c5b0f467f1f92f38322466595f2695fcfc9d"
+      }
+    },
+    {
+      "run": "AB_19",
+      "status": "complete",
+      "status_basis": "final score present",
+      "failure_type": null,
+      "model": null,
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "composition.json": "3cd01ddff06709270a296ba5a2a54f6239120ae52e12ee9f1b266c42c46af55c"
+      }
+    },
+    {
+      "run": "AB_20",
+      "status": "complete",
+      "status_basis": "final score present",
+      "failure_type": null,
+      "model": null,
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "composition.json": "b867ca484597c5cb2794a58e98d8f4efa16da22f5639fc31f2e50c19af087db1"
+      }
+    },
+    {
+      "run": "AB_21",
+      "status": "complete",
+      "status_basis": "final score present",
+      "failure_type": null,
+      "model": null,
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "composition.json": "e25c14e8854d19fa8348e15e8fec7249d19ecc94ac0a18bd1892c9c04fff9615"
+      }
+    },
+    {
+      "run": "AB_22",
+      "status": "unknown",
+      "status_basis": "no retained status",
+      "failure_type": null,
+      "model": null,
+      "bars": null,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {}
+    },
+    {
+      "run": "AB_23",
+      "status": "started",
+      "status_basis": "log",
+      "failure_type": null,
+      "model": "gpt-6-luna",
+      "bars": 32,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "af2429e1fb06da3465fcfa71818c4372bb769eb1f9ef701080fdf5abe74d5c72"
+      }
+    },
+    {
+      "run": "AB_24",
+      "status": "started",
+      "status_basis": "log",
+      "failure_type": null,
+      "model": "gpt-6-luna",
+      "bars": 32,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "bd3170b65dc570f978bc1ca6d2a2d8f7eda20b2cacd5a33b7b3d7b619aacc0ad"
+      }
+    },
+    {
+      "run": "AB_25",
+      "status": "started",
+      "status_basis": "log",
+      "failure_type": null,
+      "model": "gpt-6-luna",
+      "bars": 32,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "bd3170b65dc570f978bc1ca6d2a2d8f7eda20b2cacd5a33b7b3d7b619aacc0ad"
+      }
+    },
+    {
+      "run": "AB_26",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "ValueError",
+      "model": "gpt-6-luna",
+      "bars": 32,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "55d701e938431760d188ebef2c430ece77ee69cb03036df70ebb79ff0c6ea16d"
+      }
+    },
+    {
+      "run": "AB_27",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "InvalidComposerResponse",
+      "model": "gpt-6-luna",
+      "bars": 32,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "3cbb8c2990324497639bdda8189a5503f1beafcd1b1dc61c9f5e813fefebe04a"
+      }
+    },
+    {
+      "run": "AB_28",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "ValueError",
+      "model": "gpt-6-luna",
+      "bars": 32,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "666dc39b9712bd9b47d517f6dc2c986752a80ce5f4fac8919484d9df7cade3ca"
+      }
+    },
+    {
+      "run": "AB_29",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "NoAgreementError",
+      "model": "gpt-6-luna",
+      "bars": 16,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "e3f79e35d4667af6bf581beda10e22ae4bf837c822d30faa01886f25b8c876c2"
+      }
+    },
+    {
+      "run": "AB_30",
+      "status": "failed",
+      "status_basis": "log",
+      "failure_type": "InvalidComposerResponse",
+      "model": "gpt-6-luna",
+      "bars": 16,
+      "final_wav_present": false,
+      "mutual_agreement": null,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "negotiation.json": "86e916260de39d31e013f0fa31aadc13cf2dc334b91eeb433952c8331e061865"
+      }
+    },
+    {
+      "run": "AB_31",
+      "status": "complete",
+      "status_basis": "final score present",
+      "failure_type": null,
+      "model": null,
+      "bars": 16,
+      "final_wav_present": true,
+      "mutual_agreement": true,
+      "fallback_wav_present": false,
+      "source_hashes": {
+        "composition.json": "7f677c530be9dc632b0047eb23dfc9bc5c630cfdf61d3f3884f78d9f5c3fabf3"
+      }
+    }
+  ],
+  "audio_sources": [
+    {
+      "label": "Earlier independent Composer A draft",
+      "source": "Negotiated Composition Results/AB_29/initial_single/composition.wav",
+      "sha256": "c92ec96d634d2d5ec6bb2a2ef05d2e12c3d153b85f533b80a479472c68c8b471"
+    },
+    {
+      "label": "Agreed final AB_31",
+      "source": "Negotiated Composition Results/AB_31/composition.wav",
+      "sha256": "3c05e1be845e1e029fb929afe85a6430fd6f09c1b2dd0a3ef4e1ff176de0c086"
+    }
+  ]
+}

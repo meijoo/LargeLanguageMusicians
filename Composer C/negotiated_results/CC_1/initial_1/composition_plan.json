@@ -1,0 +1,56 @@
+{
+  "chunks": [
+    {
+      "text": "[Verse]\nShoes hit the pavement, morning in my eyes\nOne spark, one heartbeat, watch the whole world rise",
+      "duration_ms": 7000,
+      "positive_styles": [
+        "Fast upbeat pop",
+        "English lyrics",
+        "Bright, clear lead vocal with rhythmic phrasing",
+        "Quarter-note BPM 156",
+        "Key of A major",
+        "Main instruments: drum kit, bass, synthesizer, electric guitar, handclaps",
+        "Driving kick and crisp snare",
+        "Tight, buoyant bass groove"
+      ],
+      "negative_styles": [
+        "Slow ballad",
+        "Dark or heavy mood"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Chorus]\nRun into the sun, let the good days start\nHands up, hearts loud, we can light the dark\nRun into the sun, let the whole world know\nWhen we move together, watch the bright side grow",
+      "duration_ms": 13000,
+      "positive_styles": [
+        "Big melodic pop chorus",
+        "Layered vocal harmonies",
+        "Handclaps reinforcing the backbeat",
+        "Open synth chords",
+        "Memorable repeated hook",
+        "Energetic lift from the verse"
+      ],
+      "negative_styles": [
+        "Sparse, subdued arrangement",
+        "Overly ornate vocal runs"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Outro]\nRun, run, into the sun\nThis bright new day has just begun",
+      "duration_ms": 10000,
+      "positive_styles": [
+        "Punchy pop outro",
+        "Repeat the hook with group harmonies",
+        "Bright electric-guitar accents",
+        "Resolved final chord",
+        "Confident, upbeat ending"
+      ],
+      "negative_styles": [
+        "Fade-out ending",
+        "New melodic section"
+      ],
+      "context_adherence": "high"
+    }
+  ]
+}

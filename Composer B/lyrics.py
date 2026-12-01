@@ -6,6 +6,8 @@ def validate_lyric_bars(lyrics, note_counts):
     if not isinstance(lyrics, list) or len(lyrics) != len(note_counts):
         raise ValueError(f'Lyrics need exactly {len(note_counts)} bar strings.')
     for bar, (line, expected) in enumerate(zip(lyrics, note_counts), 1):
+        if expected == 0 and isinstance(line, str) and not line.strip():
+            continue  # Instrumental introductions and vocal breaks have no syllables.
         if (not isinstance(line, str) or not line.strip()
                 or any(ord(char) < 32 or char in '|:[]' for char in line)):
             raise ValueError(f'Lyrics bar {bar}: use one nonempty single-line lyric string.')
@@ -33,21 +35,23 @@ def abc_lyric_bars(normalized_abc, required=False):
                              'with one | separated lyric group per bar.')
         return None
     lyrics = [line.strip() for line in ' '.join(lines).split('|')]
-    if lyrics and not lyrics[-1]:
-        lyrics.pop()
     handler = abcFormat.ABCHandler()
     handler.process(sections[0] + '\n' + sections[1])
     counts, count, has_events = [], 0, False
     for token in handler.tokens:
         if isinstance(token, (abcFormat.ABCNote, abcFormat.ABCChord)):
+            if getattr(token, 'inGrace', False):
+                continue
             has_events = True
-            if not re.match(r'[zx]', token.src):
+            if not getattr(token, 'isRest', False):
                 count += 1
         elif isinstance(token, abcFormat.ABCBar) and has_events:
             counts.append(count)
             count, has_events = 0, False
     if has_events:
         counts.append(count)
+    if len(lyrics) == len(counts) + 1 and not lyrics[-1]:
+        lyrics.pop()  # A delimiter after the last bar is optional.
     validate_lyric_bars(lyrics, counts)
     return lyrics
 

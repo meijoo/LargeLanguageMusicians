@@ -1,0 +1,3 @@
+# Optional local synthetic singing on macOS; tested with Python 3.11.
+pyworld==0.3.5
+scipy>=1.11,<2

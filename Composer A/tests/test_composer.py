@@ -16,6 +16,18 @@ import composer
 
 
 class ComposerTests(unittest.TestCase):
+    def test_failed_draft_reports_stage_timing_and_raw_reply(self):
+        events = []
+        with self.assertRaisesRegex(ValueError, 'invalid music in draft'):
+            composer.compose('A pop song.', bars=32, retries=0, development=False,
+                             completion=lambda messages: '{}', on_event=events.append)
+        self.assertEqual([event['status'] for event in events],
+                         ['request_started', 'response_received', 'validation_failed'])
+        self.assertTrue(all(event['phase'] == 'draft' for event in events))
+        self.assertEqual(events[1]['raw_response'], '{}')
+        self.assertGreaterEqual(events[1]['elapsed_seconds'], 0)
+        self.assertIn('title', events[2]['error'])
+
     def test_expression_is_validated_and_preserved_by_exports(self):
         from music21 import midi
 
@@ -63,7 +75,7 @@ class ComposerTests(unittest.TestCase):
             calls.append(copy.deepcopy(messages))
             return json.dumps(next(replies))
         score, _ = composer.compose('An irregular dance.', bars=1,
-                                    time_signature='7/8', completion=completion)
+                                    time_signature='7/8', completion=completion, development=False)
         self.assertEqual(score['time_signature'], '7/8')
         self.assertIn('14 ticks', calls[0][-1]['content'])
         self.assertIn('Expected time_signature 7/8', calls[1][-1]['content'])
@@ -261,7 +273,7 @@ class ComposerTests(unittest.TestCase):
         def completion(messages):
             calls.append(copy.deepcopy(messages))
             return json.dumps(composer.demo_score(4))
-        score, log = composer.compose('gentle piano', bars=4, completion=completion)
+        score, log = composer.compose('gentle piano', bars=4, completion=completion, development=False)
         self.assertEqual(len(calls), 1)
         self.assertEqual([m['role'] for m in calls[0]], ['system', 'user'])
         self.assertIn('melody, harmony', calls[0][0]['content'])
@@ -273,12 +285,12 @@ class ComposerTests(unittest.TestCase):
         def completion(messages):
             calls.append(copy.deepcopy(messages))
             return 'bad json' if len(calls) == 1 else json.dumps(composer.demo_score(1))
-        composer.compose('piano', bars=1, completion=completion)
+        composer.compose('piano', bars=1, completion=completion, development=False)
         self.assertEqual(len(calls[1]), 4)
         self.assertEqual(sum(m['role'] == 'system' for m in calls[1]), 1)
         self.assertIn('Validation failed', calls[1][-1]['content'])
         with self.assertRaisesRegex(ValueError, 'after 2 attempts'):
-            composer.compose('piano', retries=1, completion=lambda _: '{}')
+            composer.compose('piano', retries=1, completion=lambda _: '{}', development=False)
 
     def test_reject_invalid_music(self):
         mutations = [lambda s: s['bars'][0]['melody'][0].update(ticks=15),
@@ -353,6 +365,8 @@ class ComposerTests(unittest.TestCase):
                             self.assertEqual(time, 4 * 4 * 480)
                     elif status & 240 == 192:
                         cursor += 1
+                    elif status & 240 == 176:
+                        cursor += 2
                     else:
                         pitch, velocity = data[cursor:cursor+2]
                         cursor += 2
@@ -377,7 +391,7 @@ class ComposerTests(unittest.TestCase):
 
     def test_missing_key_fails_clearly(self):
         with self.assertRaisesRegex(ValueError, 'OPENAI_API_KEY'):
-            composer.compose('piano', api_key=None)
+            composer.compose('piano', api_key=None, development=False)
 
 
 if __name__ == '__main__':

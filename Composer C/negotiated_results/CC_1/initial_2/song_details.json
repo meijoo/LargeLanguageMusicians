@@ -1,0 +1,75 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Verse]\nStep into the sunlight, feel the whole room sway\nEvery little heartbeat pulls us into day",
+        "duration_ms": 8000,
+        "positive_styles": [
+          "Upbeat dance-pop",
+          "English lyrics",
+          "Energetic clear lead vocal",
+          "Quarter-note BPM 144",
+          "Key of G major",
+          "Punchy electronic drums",
+          "Synth bass",
+          "Bright synth chords",
+          "Handclaps",
+          "Immediate vocal entrance"
+        ],
+        "negative_styles": [
+          "Slow ballad",
+          "Sparse acoustic arrangement",
+          "Dark mood"
+        ],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Chorus]\nLight it up, light it up, we're glowing in the night\nHands up high, hearts alive, everything feels right\nLight it up, light it up, let the good times roll",
+        "duration_ms": 12000,
+        "positive_styles": [
+          "Big melodic pop hook",
+          "Fuller drums and bright synth chords",
+          "Driving synth bass",
+          "Handclaps accenting the beat",
+          "Light vocal doubles on repeated hook"
+        ],
+        "negative_styles": [
+          "Long instrumental break",
+          "Abrupt tempo change",
+          "Heavy distortion"
+        ],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Outro]\nOne more spark, one more shout\nLight it up, let it out!",
+        "duration_ms": 10000,
+        "positive_styles": [
+          "Anthemic final tag",
+          "Confident vocal delivery",
+          "Claps and drums build toward the final line",
+          "Clean, satisfying ending"
+        ],
+        "negative_styles": [
+          "Fade-out",
+          "Extended outro",
+          "New lyrical section"
+        ],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": null,
+    "description": null,
+    "genres": [],
+    "languages": [],
+    "is_explicit": null
+  },
+  "lyrics_available": true
+}

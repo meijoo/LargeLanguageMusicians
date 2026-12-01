@@ -68,7 +68,7 @@ class MeasureValidationTests(unittest.TestCase):
     def test_one_repair_receives_all_errors_together(self):
         bad = response_json(abc=abc('G2 F E D2 E | A2 G F E D2 |]', '[C,E,G,]8 | [C,E,G,]8 |]'))
         good = response_json(abc=abc('G2 F E D2 E2 | A2 G F E D3 |]', '[C,E,G,]8 | [C,E,G,]8 |]'))
-        agent = NegotiatingComposerAgent(llm_config=False)
+        agent = NegotiatingComposerAgent(development=False, llm_config=False)
         with patch.object(agent, 'generate_reply', side_effect=[bad, good]) as generate:
             agent.compose('A tense pirate-film score.')
         self.assertEqual(generate.call_count, 2)
@@ -79,7 +79,7 @@ class MeasureValidationTests(unittest.TestCase):
         self.assertEqual(agent.generation_stats['repair_attempts'], 1)
 
     def test_bad_measure_never_commits_agent_history(self):
-        agent = NegotiatingComposerAgent(llm_config=False)
+        agent = NegotiatingComposerAgent(development=False, llm_config=False)
         with patch.object(agent, 'generate_reply', return_value=response_json()):
             agent.compose('A piano piece.')
         before = agent.history
@@ -95,7 +95,7 @@ class MeasureValidationTests(unittest.TestCase):
                  'V:acc name="Harmony"\n%%MIDI program 0\nK:C\n'
                  '[V:mel] C2 E2 G2 c2 | G2 E2 C4 |]\n'
                  '[V:acc] [CEG]8 | [CEG]8 |]')
-        agent = NegotiatingComposerAgent(llm_config=False)
+        agent = NegotiatingComposerAgent(development=False, llm_config=False)
         with patch.object(agent, 'generate_reply', return_value=response_json(abc=score)) as generate:
             result = agent.compose('A festive tune.')
         self.assertEqual(result.abc, score)
@@ -111,6 +111,19 @@ class MeasureValidationTests(unittest.TestCase):
         self.assertIn('Example corrected bar preserving pitches/event order: [=C,,^F,,] ^F,, [=D,,^F,,]', str(caught.exception))
         fixed = score.replace(drums, drums.replace('2', ''))
         ComposerResponse.from_json(response_json(abc=fixed))
+
+    def test_nine_eighth_note_drum_bar_gets_integer_correction_not_ninths(self):
+        import re
+        drums = '[=C,,^F,,]2 [=D,,^F,,]2 [=C,,^F,,]1 ^F,, [=D,,^F,,]1 [=D,,^F,,]1 ^F,,'
+        score = abc('C8 |]', '[CEG]8 |]') + '\nV:drums\n%%MIDI channel 10\n%%MIDI program 0\n' + drums + ' |]'
+        with self.assertRaises(ValueError) as caught:
+            ComposerResponse.from_json(response_json(abc=score))
+        detail = str(caught.exception)
+        self.assertNotIn('8/9', detail)
+        self.assertNotIn('16/9', detail)
+        self.assertIn('Changing the event 2', detail)
+        replacement = re.search(r'Example corrected bar preserving pitches/event order: (.*?) \|\.', detail).group(1)
+        ComposerResponse.from_json(response_json(abc=score.replace(drums, replacement)))
 
 
 if __name__ == '__main__':

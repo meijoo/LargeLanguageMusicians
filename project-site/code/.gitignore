@@ -1,0 +1,8 @@
+.env
+.env.*
+.venv*/
+.composerx-audio/
+__pycache__/
+*.pyc
+Single Composition Results/
+Negotiated Composition Results/

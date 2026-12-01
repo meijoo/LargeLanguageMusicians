@@ -33,7 +33,7 @@ class NegotiationContextTests(unittest.TestCase):
                 validate_repair_commitment(ComposerResponse.from_json(raw), commitment)
 
     def test_b_repairs_score_without_replacing_musical_plan(self):
-        agent = NegotiatingComposerAgent(llm_config=False)
+        agent = NegotiatingComposerAgent(development=False, llm_config=False)
         bad = response_json(abc=VALID_ABC.replace('C2 E2 G2 c2 |', 'C4 E4 G4 c4 |', 1))
         drifted = response_json(plan=['Technical repair: shortened bar 1.'])
         with patch.object(agent, 'generate_reply', side_effect=[bad, drifted, response_json()]):
