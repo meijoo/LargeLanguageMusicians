@@ -1,0 +1,167 @@
+{
+  "snapshot_date": "2026-12-01",
+  "based_on_commit": "67c1acd3",
+  "note": "Includes uncommitted A/B development changes from the working checkout; this is not a claim that main contains them.",
+  "files": [
+    {
+      "path": "composer_a.py",
+      "sha256": "eef11510c6ee5a86b3a6d3d2d0e7f55491d55746ae92209a9000078bad15c3db"
+    },
+    {
+      "path": "composer_b.py",
+      "sha256": "71b85bd13e35944f5931576efa890f54c6f2fb368ee20699181e1f539685e08a"
+    },
+    {
+      "path": "composition_results.py",
+      "sha256": "dc7d3d3140c17d32e923f773e2c04c02db292f994df36eb30a4dfe28ff21dd42"
+    },
+    {
+      "path": "composition_development.py",
+      "sha256": "64b3fc866961f4c61f3fe988b32edbb042a07d47d0fc1b412303b4ff8ece8a3e"
+    },
+    {
+      "path": "composition_sections.py",
+      "sha256": "3363b7faa70be3429b015af160e76d6c729d77ea41f7124da46996db0b5072ed"
+    },
+    {
+      "path": "Composer A/composer.py",
+      "sha256": "3bdc867081f0317add56ff30b4751567aa5472b112883a9993fb6c42c4d88d72"
+    },
+    {
+      "path": "Composer A/tests/test_composer.py",
+      "sha256": "7f5609cdd8970e0ed898229ce0338817601357aa91d10359017522d0799374b8"
+    },
+    {
+      "path": "Composer B/composer_protocol.py",
+      "sha256": "3247bbfd1d0b09d3999f06146b1edf5c2e48d46b35625ae2c81a99fcad2766a1"
+    },
+    {
+      "path": "Composer B/negotiation_context.py",
+      "sha256": "1a154125561585e4db50ff7c09503f8ef3433745532f00de90f7f3838067c1c3"
+    },
+    {
+      "path": "Composer B/composer_api.py",
+      "sha256": "9f50b6464e4b5d83f6a7b0452eda409dc52c867e1f81b2ef85da521682acf844"
+    },
+    {
+      "path": "Composer B/score_validation.py",
+      "sha256": "ce5f436f896f97ab2ed4386ba50a19b33e27389f12f6ad043c53e4cdd96a5893"
+    },
+    {
+      "path": "Composer B/shared_brief.py",
+      "sha256": "ef8b93bb433f6c74e4a4f456862c1fb1700d4e53c4c965734a72262f6f1524ba"
+    },
+    {
+      "path": "Composer B/lyrics.py",
+      "sha256": "36ff44f41044541725a4c1180e51d853ec1b0253240b348dc2ba65220fb536c4"
+    },
+    {
+      "path": "Composer B/__init__.py",
+      "sha256": "f5827ec18d620d2e0c344a6c082f1e5db291e6acaeb31194c3197bb7ab812006"
+    },
+    {
+      "path": "Composer B/render_vocals.py",
+      "sha256": "df91a44b627605b7384139b8050c073155ca7aef59db50b165b9715a7ccaaa22"
+    },
+    {
+      "path": "Composer B/setup_audio.py",
+      "sha256": "823d65219a7ed2c423f70e4c5e991d5fbcda59f4da43a78bb3bad6a85ae7c546"
+    },
+    {
+      "path": "Composer B/agent.py",
+      "sha256": "2b4a5643c43de591b8885bcf88b5778b4c5ed8cb2a76d246da2ef8485f7cdfef"
+    },
+    {
+      "path": "Composer B/__main__.py",
+      "sha256": "e1ecae5744c40b6f2e4087a0ef7796d4f2e5c131f581592579d0cbc4c6f4317d"
+    },
+    {
+      "path": "Composer B/render_audio.py",
+      "sha256": "0e229fec8d436b937ec632340322ee49c809624bdc9091b5168dc6dfdea8938f"
+    },
+    {
+      "path": "Composer B/negotiate.py",
+      "sha256": "5ba818a7fa0ca2b7aec954d2f261e82729d2858048ba0b86b7ddd333eb4e478d"
+    },
+    {
+      "path": "Composer B/audio_runtime.py",
+      "sha256": "19d4f3556c2e24e158a1f8d98ca68332a89c01cc7a3995e88ad837c9f83f8cf9"
+    },
+    {
+      "path": "Composer B/requirements.txt",
+      "sha256": "00c3abb8cf492174e18c85d5ebcd9fe10f60b653047db09452b32808b0a1f7ce"
+    },
+    {
+      "path": "Composer B/requirements-vocals.txt",
+      "sha256": "720dc909d70fa8d204db5db23a5ced3cf7fdbd9f2a025042db73dbdad83fc5d6"
+    },
+    {
+      "path": "Composer B/tests/test_musical_development.py",
+      "sha256": "8112f35093490558971e85fba6a50a8f47df971b33b6ae1c1639ccb76efb3f9d"
+    },
+    {
+      "path": "Composer B/tests/test_negotiating_composer.py",
+      "sha256": "5860825c376c351f79e7608f67c98ba21a974b34f90ae3bdec3624a486b2531e"
+    },
+    {
+      "path": "Composer B/tests/test_composer_output_format.py",
+      "sha256": "94a1b2cd0fceb21e535ad6edc67f3c056e82cf574010aea7a2c5a8b02613ec28"
+    },
+    {
+      "path": "Composer B/tests/test_section_composition.py",
+      "sha256": "7714ca5f26102e53a0ef395e1018062674c7225373cb351229fb5fa88d3672f7"
+    },
+    {
+      "path": "Composer B/tests/test_negotiation_context.py",
+      "sha256": "d27f454ad97c43f534b37a16620111abf654dac4930333d36bae36c3627393b7"
+    },
+    {
+      "path": "Composer B/tests/test_measure_validation.py",
+      "sha256": "fab036e1456b4a07b3880bb59d65d860b6afdd06beeebf80c0c04059a0d788b5"
+    },
+    {
+      "path": "Composer B/tests/__init__.py",
+      "sha256": "ac8332fab59396ec684273ab7efa18a0647116e7c544dd19796c95227a682837"
+    },
+    {
+      "path": "Composer B/tests/test_audio_rendering.py",
+      "sha256": "e941391428b845fec0cb49c018df5da30c96818b1ae87986650568adb5345ff8"
+    },
+    {
+      "path": "Composer B/tests/test_repairs.py",
+      "sha256": "7efe7fca9af7116c62070416eb2d9d3025f254a2b6944a33c2540d459db6b5ca"
+    },
+    {
+      "path": "Composer B/tests/test_layered_arrangements.py",
+      "sha256": "7a61f587c297cf95d67280d7c58798dedb9c3fa102de1ae5dda48c03a38b9288"
+    },
+    {
+      "path": "Composer B/tests/test_vocals.py",
+      "sha256": "a0bab56d555735f0a29bb249c30029ed9ae586ad2a5a665ebec9e5c70cb5ad3d"
+    },
+    {
+      "path": "Composer B/tests/test_lyrics.py",
+      "sha256": "14523c6239569a752ca687f7b0d6239ff31dbf7297f33388145bc49dbca576c2"
+    },
+    {
+      "path": "Composer B/tests/test_instrument_policy.py",
+      "sha256": "3582b6eef2ca5c3c0c096dc385b239ecf85434f841ead0839a7f6beb6d31afe9"
+    },
+    {
+      "path": "Composer B/tests/test_shared_brief.py",
+      "sha256": "f6f7c691a53e53ba580128b03f08996552244a9004cee725bfbfddb67500ce4e"
+    },
+    {
+      "path": "Composer B/tests/test_negotiation_controller.py",
+      "sha256": "9024e52f05827390c385df629ca8fff7266fe68e031a4affaae4a0ec95edc757"
+    },
+    {
+      "path": "Composer B/tests/test_result_folders.py",
+      "sha256": "b49e73098dfaab0214c5e88e9bd8ba6bd38a60fe613efb45a57475e0a846717a"
+    },
+    {
+      "path": "Composer B/tests/test_composer_api.py",
+      "sha256": "0d1518622d59d8b4314bf8c92a97fec0bb31c824ea1235a4267259c530fb3bd3"
+    }
+  ]
+}
