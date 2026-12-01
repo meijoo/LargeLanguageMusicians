@@ -11,8 +11,28 @@ from composer_b.negotiate import run, validate_a_reply
 
 
 class ControllerTests(unittest.TestCase):
-    def exercise(self, accepts, different_plan=False, full_six_turns=False, withdraw_at_end=False, debug=True, time_signature='4/4', missing_acceptance=False, always_missing=False, repair_plan_drift=False):
-        score = composer.demo_score(16, time_signature)
+    def test_early_value_error_preserves_reason_and_preparation_reply(self):
+        def fail_prepare(*args, **kwargs):
+            kwargs['on_event'](dict(phase='planning', request=1, status='response_received',
+                                   elapsed_seconds=1.5, raw_response='{"echo":"test-secret"}'))
+            raise ValueError('Musical planning failed: Design must contain 32 bars')
+        with TemporaryDirectory() as directory, patch.dict(os.environ, {
+            'OPENAI_API_KEY': 'test-secret', 'OPENAI_MODEL': 'test-model'}, clear=True), \
+             patch('composer_b.negotiate.single.load_dotenv'), \
+             patch('composer_b.negotiate.NegotiatingComposerAgent', return_value=Mock()), \
+             patch('composer_b.negotiate.single.compose', side_effect=fail_prepare):
+            with self.assertRaisesRegex(RuntimeError, 'Design must contain 32 bars'):
+                run('A pop song.', Path(directory), bars=32)
+            text = (Path(directory) / 'negotiation.json').read_text()
+            self.assertNotIn('test-secret', text)
+            log = json.loads(text)
+            self.assertIn('Design must contain 32 bars', log['failure_detail'])
+            self.assertEqual(log['a_preparation_log'][0]['phase'], 'planning')
+            self.assertIn('[redacted]', log['a_preparation_log'][0]['raw_response'])
+            self.assertEqual(log['exchanges'], [])
+
+    def exercise(self, accepts, different_plan=False, full_six_turns=False, withdraw_at_end=False, debug=True, time_signature='4/4', missing_acceptance=False, always_missing=False, repair_plan_drift=False, bars=16):
+        score = composer.demo_score(bars, time_signature)
         score.update(melody_program=4, harmony_program=4)
         plan = ('Use a 16-bar piano blues with a final tonic cadence.',)
         response = ComposerResponse('Peer proposal.', plan, composer.to_abc(score), accepts)
@@ -43,8 +63,8 @@ class ControllerTests(unittest.TestCase):
         with TemporaryDirectory() as directory, patch.dict(os.environ, {
             'OPENAI_API_KEY': 'test-secret', 'OPENAI_MODEL': 'test-model'}, clear=True), \
                 patch('composer_b.negotiate.single.load_dotenv'), \
-                patch('composer_b.negotiate.NegotiatingComposerAgent', return_value=peer), \
-                patch('composer_b.negotiate.single.compose', return_value=(score, [{'role': 'system', 'content': composer.SYSTEM_PROMPT}])), \
+                patch('composer_b.negotiate.NegotiatingComposerAgent', return_value=peer) as prepare_b, \
+                patch('composer_b.negotiate.single.compose', return_value=(score, [{'role': 'system', 'content': composer.SYSTEM_PROMPT}])) as prepare_a, \
                 patch('composer_b.negotiate.single.request_completion', return_value=wrapper, side_effect=replies) as generate_response, \
                 patch('composer_b.negotiate.single.export', side_effect=fake_export) as export:
             destination = Path(directory)
@@ -52,7 +72,7 @@ class ControllerTests(unittest.TestCase):
             (destination / 'failed_attempts' / 'attempt_1.json').write_text('{}')
             if always_missing:
                 with self.assertRaisesRegex(RuntimeError, 'Composer A exhausted.*accepts_peer_plan'):
-                    run('jazz blues piano', destination, debug=debug)
+                    run('jazz blues piano', destination, draft_only=True, debug=debug)
                 result = json.loads((destination / 'negotiation.json').read_text())
                 self.assertEqual(len(result['a_validation_errors']), 3)
                 self.assertIn('accepts_peer_plan', result['failure_detail'])
@@ -60,7 +80,7 @@ class ControllerTests(unittest.TestCase):
                 self.assertEqual(export.call_count, 1)
                 return
             if accepts and not different_plan and not withdraw_at_end:
-                run('jazz blues piano', destination, full_six_turns=full_six_turns, debug=debug, time_signature=time_signature)
+                run('jazz blues piano', destination, draft_only=True, full_six_turns=full_six_turns, debug=debug, time_signature=time_signature, bars=bars)
                 self.assertEqual(export.call_count, 2)
                 if not debug:
                     self.assertEqual({path.name for path in destination.iterdir()}, {
@@ -71,8 +91,11 @@ class ControllerTests(unittest.TestCase):
                     return
             else:
                 with self.assertRaises(RuntimeError):
-                    run('jazz blues piano', destination, full_six_turns=full_six_turns, debug=debug, time_signature=time_signature)
+                    run('jazz blues piano', destination, draft_only=True, full_six_turns=full_six_turns, debug=debug, time_signature=time_signature, bars=bars)
                 self.assertEqual(export.call_count, 1)
+            self.assertFalse(prepare_a.call_args.kwargs['development'])
+            self.assertFalse(prepare_b.call_args.kwargs['development'])
+            self.assertEqual(prepare_a.call_args.kwargs['bars'], bars)
             self.assertFalse((destination / 'single_history.json').exists())
             for name in ('initial_single', 'failed_attempts',
                          'B_conversation.json', 'single_latest_raw.txt'):
@@ -105,6 +128,14 @@ class ControllerTests(unittest.TestCase):
         result = self.exercise(True)
         self.assertEqual(result['status'], 'complete')
         self.assertEqual(len(result['exchanges']), 5)
+
+    def test_longer_song_uses_equal_preparation_and_shared_bar_count(self):
+        result = self.exercise(True, bars=32)
+        self.assertEqual(result['bars'], 32)
+        self.assertTrue(result['draft_only'])
+        self.assertTrue(all('32-bar' in entry['response']['plan'][0]
+                            for entry in result['exchanges'] if entry['speaker'] == 'Composer A'
+                            and entry['phase'] == 'independent draft'))
 
     def test_missing_acceptance_is_repaired_without_extra_debate_turn(self):
         result = self.exercise(True, missing_acceptance=True)

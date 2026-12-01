@@ -132,7 +132,7 @@ class ComposerResponseTests(unittest.TestCase):
 
 class NegotiatingComposerTests(unittest.TestCase):
     def setUp(self):
-        self.agent = NegotiatingComposerAgent(
+        self.agent = NegotiatingComposerAgent(development=False,
             name="ComposerA",
             preferences=("lyrical stepwise melody", "restrained accompaniment"),
             peer_preferences=("syncopated rhythm", "contrasting bridge"),
@@ -180,7 +180,7 @@ class NegotiatingComposerTests(unittest.TestCase):
         self.assertEqual(self.agent.history, before)
 
     def test_two_agent_instances_have_isolated_conversations(self):
-        other = NegotiatingComposerAgent(
+        other = NegotiatingComposerAgent(development=False,
             name="ComposerB", preferences=("sustained harmony",), llm_config=False
         )
         other_history = other.history
@@ -376,7 +376,7 @@ class AutoGenTransportIntegrationTests(unittest.TestCase):
             )
 
         with DeepcopyableClient(transport=httpx.MockTransport(model_reply)) as client:
-            agent = NegotiatingComposerAgent(
+            agent = NegotiatingComposerAgent(development=False,
                 name="IntegrationComposer",
                 preferences=("lyrical melody",),
                 peer_preferences=("syncopated accompaniment",),

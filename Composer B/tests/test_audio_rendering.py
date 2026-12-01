@@ -293,7 +293,7 @@ class AutomaticAudioCliTests(unittest.TestCase):
                     with patch.object(NegotiatingComposerAgent, "generate_reply", return_value=response_json()) as generate:
                         with patch.object(composer_b, "render_abc_to_wav", side_effect=self.fake_render) as render:
                             with redirect_stdout(stdout):
-                                status = composer_b.main([
+                                status = composer_b.main(["--draft-only",
                                     "--prompt", "A hopeful piano song.", "--output-dir", str(output),
                                 ])
             output = output / "B_1"
@@ -325,7 +325,7 @@ class AutomaticAudioCliTests(unittest.TestCase):
                     with patch.object(NegotiatingComposerAgent, "generate_reply", return_value=response_json()) as generate:
                         with patch.object(composer_b, "render_abc_to_wav", side_effect=RuntimeError("offline render failed")):
                             with redirect_stdout(stdout), redirect_stderr(stderr), self.assertRaises(SystemExit) as caught:
-                                composer_b.main([
+                                composer_b.main(["--draft-only",
                                     "--prompt", "A replacement piano song.", "--output-dir", str(output),
                                 ])
             self.assertEqual(caught.exception.code, 1)
@@ -342,7 +342,7 @@ class AutomaticAudioCliTests(unittest.TestCase):
             with patch.object(composer_b, "check_audio_ready", side_effect=RuntimeError("Run setup_audio first")):
                 with patch.object(NegotiatingComposerAgent, "generate_reply") as generate:
                     with redirect_stderr(stderr), self.assertRaises(SystemExit) as caught:
-                        composer_b.main([
+                        composer_b.main(["--draft-only",
                             "--prompt", "A piano song.", "--output-dir", directory,
                         ])
             self.assertEqual(caught.exception.code, 1)

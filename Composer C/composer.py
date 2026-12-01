@@ -23,12 +23,15 @@ DEFAULT_MODEL = 'music_v2_5'
 MAX_PROMPT = 4100
 
 
-def load_env(path=None):
+def load_env(path=None, *, include_unc=False):
     """Read only C's settings from the shared root .env, never execute its text."""
     path = Path(path) if path is not None else ROOT / '.env'
     if not path.is_file():
         return
     supported = {'ELEVENLABS_API_KEY', 'COMPOSER_C_MODEL'}
+    if include_unc:
+        supported |= {'OPENAI_API_KEY', 'OPENAI_MODEL', 'OPENAI_ENDPOINT', 'OPENAI_BASE_URL',
+                      'AZURE_OPENAI_API_KEY', 'AZURE_OPENAI_DEPLOYMENT', 'AZURE_OPENAI_ENDPOINT'}
     for number, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
         line = line.strip()
         if line.startswith('export '):
@@ -173,7 +176,36 @@ def read_detailed_response(response):
     return audio, details
 
 
-def generate_audio(prompt, path, *, api_key, model=DEFAULT_MODEL, seconds=None, timeout=900):
+def validate_composition_plan(plan, seconds=None):
+    if not isinstance(plan, dict) or set(plan) != {'chunks'} or not isinstance(plan['chunks'], list) or not 1 <= len(plan['chunks']) <= 30:
+        raise ValueError('A v2 composition plan needs 1-30 chunks.')
+    total, vocal_text = 0, []
+    for chunk in plan['chunks']:
+        fields = {'text', 'duration_ms', 'positive_styles', 'negative_styles', 'context_adherence'}
+        if not isinstance(chunk, dict) or not {'text', 'duration_ms', 'positive_styles'} <= chunk.keys() or chunk.keys() - fields:
+            raise ValueError('Each chunk needs text, duration_ms and positive_styles, with only supported chunk fields.')
+        if not isinstance(chunk['text'], str) or not chunk['text'].strip():
+            raise ValueError('Chunk text must contain a section label or lyrics.')
+        if type(chunk['duration_ms']) is not int or not 3000 <= chunk['duration_ms'] <= 120000:
+            raise ValueError('Chunk duration_ms must be 3000-120000.')
+        for field in ('positive_styles', 'negative_styles'):
+            items = chunk.get(field, [])
+            if not isinstance(items, list) or len(items) > 50 or any(not isinstance(item, str) or not item.strip() for item in items):
+                raise ValueError(f'{field} must contain at most 50 nonempty style strings.')
+        if not chunk['positive_styles']:
+            raise ValueError('Include musical styles in each chunk.')
+        if chunk.get('context_adherence', 'high') not in ('low', 'medium', 'high'):
+            raise ValueError('context_adherence must be low, medium or high.')
+        total += chunk['duration_ms']
+        vocal_text.append(re.sub(r'\[[^\]]*\]|\{[^}]*\}', '', chunk['text']).strip())
+    if not 3000 <= total <= 600000 or (seconds is not None and total != seconds * 1000):
+        raise ValueError('Chunk durations must sum to the requested song length (3-600 seconds).')
+    if not any(vocal_text):
+        raise ValueError('A sung song plan must include actual lyrics, not only section labels.')
+    return plan
+
+
+def generate_audio(prompt, path, *, api_key, model=DEFAULT_MODEL, seconds=None, timeout=900, composition_plan=None):
     """Retrieve music and its lyric plan in one generation request."""
     if not isinstance(api_key, str) or not api_key.strip():
         raise ValueError('Add ELEVENLABS_API_KEY to the existing root .env. The UNC/OpenAI key cannot authenticate to ElevenLabs.')
@@ -183,9 +215,15 @@ def generate_audio(prompt, path, *, api_key, model=DEFAULT_MODEL, seconds=None, 
         raise ValueError('--seconds must be an integer from 3 to 600.')
     if type(timeout) is not int or timeout < 1:
         raise ValueError('--timeout must be a positive number of seconds.')
-    body = dict(prompt=song_prompt(prompt), model_id=model, force_instrumental=False)
-    if seconds is not None:
-        body['music_length_ms'] = seconds * 1000
+    if composition_plan is not None:
+        if model not in ('music_v2', 'music_v2_5'):
+            raise ValueError('Chunk-based composition plans require music_v2 or music_v2_5.')
+        validate_composition_plan(composition_plan, seconds)
+        body = dict(composition_plan=composition_plan, model_id=model)
+    else:
+        body = dict(prompt=song_prompt(prompt), model_id=model, force_instrumental=False)
+        if seconds is not None:
+            body['music_length_ms'] = seconds * 1000
     request = urllib.request.Request(
         API_URL + '?' + urllib.parse.urlencode({'output_format': 'mp3_44100_128'}),
         data=json.dumps(body).encode('utf-8'),

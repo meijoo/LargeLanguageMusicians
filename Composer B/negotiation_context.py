@@ -5,6 +5,10 @@ from .render_audio import _prepare_voices
 
 
 NEGOTIATION_RULES = (
+    'Only explicit user requests and session constraints are requirements. Your '
+    'independent draft key, tempo and form are negotiable preferences, not specifications. '
+    'Once a shared direction is accepted, use the common working score and agreed '
+    'direction; do not defend your old independent score as a binding requirement. '
     'Negotiate a musical arrangement, not a serialization format. Keep plan items '
     'about sounding tempo in quarter-note BPM, tonality, form, instrumentation, '
     'groove, motifs and specific musical compromises. Keep JSON/ABC, L: units, '

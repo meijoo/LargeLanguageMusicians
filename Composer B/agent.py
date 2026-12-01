@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import time
 from tempfile import TemporaryDirectory
 from typing import Literal, Optional, Sequence, Union
 
@@ -18,6 +19,7 @@ import autogen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from composition_results import reserve_result
+from composition_development import MUSICAL_BRIEF, REVIEW_BRIEF, plan_music
 
 if __package__:
     from .composer_api import DEFAULT_MODEL, ResponsesModelClient, build_llm_config
@@ -106,6 +108,7 @@ Return ONLY one JSON object with exactly these fields:
 The plan must be a nonempty list of concrete decisions implemented in this score.
 Keep explanation outside the abc field. Do not wrap the JSON in Markdown fences.
 """
+SYSTEM_MESSAGE += '\n' + MUSICAL_BRIEF
 
 
 def _text(value: str, label: str) -> str:
@@ -192,7 +195,7 @@ class ComposerResponse:
         return json.dumps(asdict(self), ensure_ascii=False, indent=2)
 
     @classmethod
-    def from_json(cls, raw: str) -> "ComposerResponse":
+    def from_json(cls, raw: str, *, instrumental=False) -> "ComposerResponse":
         raw = _text(raw, "Model response")
         # Tolerate a single JSON fence, but never guess at prose or partial JSON.
         fence = re.fullmatch(r"```(?:json)?\s*\n(.*?)\n```", raw, re.DOTALL)
@@ -218,6 +221,8 @@ class ComposerResponse:
         message = _text(data["message"], "message")
         plan = _items(data["plan"], "plan")
         abc = _text(data["abc"], "abc")
+        if instrumental:
+            abc = re.sub(r'(?m)^[ \t]*[wW]:[^\n]*(?:\n|$)', '', abc).strip()
         _validate_abc(abc)
         return cls(message, plan, abc, data["accepts_peer_plan"])
 
@@ -239,12 +244,23 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
         model: Optional[str] = None,
         llm_config: Optional[Union[dict, Literal[False]]] = None,
         repair_retries: int = 2,
+        development: bool = True,
+        planning_completion=None,
+        section_bars: int = 4,
     ):
         if type(repair_retries) is not int or not 0 <= repair_retries <= 5:
             raise ValueError("repair_retries must be an integer from 0 to 5.")
         self.repair_retries = repair_retries
         self._generation_log = []
         self._pending_messages = None
+        self.development_enabled = development
+        self.development = {}
+        self._active_turn = None
+        self._planning_completion = planning_completion
+        if section_bars not in (0, 4, 8):
+            raise ValueError('section_bars must be 4 or 8, or 0 for the legacy workflow')
+        self.section_bars = section_bars
+        self._symbolic_score = None
         preferences = _items(preferences, "preferences")
         peer_preferences = _items(peer_preferences, "peer_preferences")
         if llm_config is None:
@@ -256,6 +272,8 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
                 if entries:
                     model = entries[0].get("model", model)
         if isinstance(llm_config, dict):
+            entries = llm_config.get('config_list', [llm_config])
+            self._planning_config = deepcopy(entries[0]) if entries else {}
             llm_config = deepcopy(llm_config)
             # Repeated trials should issue fresh generations by default.
             llm_config.setdefault("cache_seed", None)
@@ -337,13 +355,13 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
             diagnostic = raw if isinstance(raw, str) else json.dumps(raw, ensure_ascii=False)
             if not commitment:
                 commitment = repair_commitment(raw)
-                if phase == "composition":
+                if phase in ("composition", "self_review"):
                     # Consent to an absent peer is invalid and must be repaired.
                     commitment.pop("accepts_peer_plan", None)
             try:
-                response = ComposerResponse.from_json(raw)
+                response = ComposerResponse.from_json(raw, instrumental=True)
                 validate_repair_commitment(response, commitment)
-                if phase == "composition" and response.accepts_peer_plan:
+                if phase in ("composition", "self_review") and response.accepts_peer_plan:
                     raise ValueError("An independent composition cannot accept an absent peer plan.")
             except ValueError as error:
                 entry["invalid_responses"].append({"attempt": attempt + 1,
@@ -387,13 +405,136 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
         if self._finalized:
             raise RuntimeError("This composition is finalized. Call compose() to start a new piece.")
 
+    def _score_completion(self, messages):
+        from composer_a import composer as single
+        phase = json.loads(messages[-1]['content']).get('stage', 'score_edits')
+        entry = dict(phase=phase, turn=getattr(self, '_active_turn', None), model_calls=1,
+                     repair_attempts=int(phase.startswith('repair')), invalid_responses=[], status='started')
+        self._generation_log.append(entry)
+        started = time.monotonic()
+        print(f'Composer B {phase}: waiting for model response', flush=True)
+        try:
+            if self._planning_completion is not None:
+                raw = self._planning_completion(messages)
+            else:
+                config = self._planning_config
+                raw = single.request_completion(messages, self.model, config['api_key'],
+                    config.get('base_url', 'https://api.openai.com/v1').rstrip('/'))
+        except Exception as error:
+            entry.update(status='request_error', error_type=type(error).__name__)
+            raise
+        entry.update(status='response_received', elapsed_seconds=round(time.monotonic()-started, 2))
+        print(f'Composer B {phase}: response received in {entry["elapsed_seconds"]:.1f}s', flush=True)
+        return raw
+
+    def _section_engine(self):
+        from composer_a import composer as single
+        from composition_sections import SectionComposer
+        design = self.development['design']
+        _, _, ticks = single.meter_details(design['time_signature'])
+        engine = SectionComposer(self._score_completion, single.validate_score,
+            bars=design['bars'], meter=design['time_signature'], bar_ticks=ticks,
+            retries=self.repair_retries, identity=self.name)
+        engine.design = deepcopy(design)
+        engine.locked_settings = getattr(self, '_shared_settings', None)
+        return engine
+
+    def _edited_response(self, instruction, *, peer=None, turn=None, agreed_plan=None):
+        from composer_a import composer as single
+        from composition_sections import SectionError
+        engine = self._section_engine()
+        self._active_turn = turn
+        try:
+            data, score = engine.revise(self._symbolic_score, instruction, peer=peer, agreed_plan=agreed_plan)
+            response = ComposerResponse.from_json(json.dumps(dict(message=data['message'], plan=data['plan'],
+                accepts_peer_plan=data['accepts_peer_plan'], abc=single.to_abc(score))))
+        except SectionError as error:
+            self.development.setdefault('edit_trace', []).extend(engine.trace)
+            raise InvalidComposerResponse(str(error), engine.trace[-1].get('raw_response', '') if engine.trace else '') from None
+        self._symbolic_score = score
+        self.development.setdefault('edit_trace', []).extend(engine.trace)
+        self._history.extend(engine.history + [dict(role='assistant', content=response.to_json())])
+        self._latest_response = response
+        return response
+
+    def adopt_shared_score(self, score, design, plan):
+        """Use the caller-confirmed common reference without rewriting any notes."""
+        from composer_a import composer as single
+        from composition_sections import instrumental_score
+        candidate = instrumental_score(score)
+        single.validate_score(candidate, len(candidate['bars']), candidate.get('time_signature', '4/4'))
+        response = ComposerResponse.from_json(json.dumps(dict(message='Working from the mutually accepted shared direction.',
+            plan=list(plan), abc=single.to_abc(candidate), accepts_peer_plan=False)))
+        self._symbolic_score = candidate
+        self._shared_settings = dict(key=candidate['key'], tempo=candidate['tempo'])
+        self.development['design'] = deepcopy(design)
+        self._latest_response = response
+
     def compose(self, prompt: str) -> ComposerResponse:
-        """Start a fresh piece in one request; also usable as the independent baseline."""
+        """Plan, draft and self-review; identical preparation for baseline and debate."""
         brief = {
             "shared_prompt": _text(prompt, "prompt"),
             "own_preferences": self.preferences,
             "peer_preferences": self.peer_preferences,
         }
+        self.development = {}
+        self._shared_settings = None
+        self._active_turn = None
+        if self.development_enabled:
+            from composer_a import composer as single
+            config = getattr(self, '_planning_config', {})
+            completion = self._planning_completion
+            if completion is None:
+                if not config.get('api_key'):
+                    raise ValueError('Supply planning_completion for an offline development run.')
+                completion = lambda messages: single.request_completion(
+                    messages, self.model, config['api_key'],
+                    config.get('base_url', 'https://api.openai.com/v1').rstrip('/'))
+            entry = dict(phase='planning', turn=None, model_calls=0, repair_attempts=0,
+                         invalid_responses=[], status='started')
+            self._generation_log.append(entry)
+            def tracked(messages):
+                entry['model_calls'] += 1
+                entry['repair_attempts'] = entry['model_calls'] - 1
+                return completion(messages)
+            bars = re.search(r'\bexactly (\d+) (?:complete )?bars', prompt, re.I)
+            meter = re.search(r'\b(\d{1,2}/(?:1|2|4|8|16))\b', prompt)
+            try:
+                design, planning = plan_music(json.dumps(brief), tracked,
+                    bars=int(bars.group(1)) if bars else None,
+                    time_signature=meter.group(1) if meter else None, retries=self.repair_retries)
+            except Exception:
+                entry['status'] = 'planning_failed'
+                raise
+            entry['status'] = 'valid'
+            self.development = dict(design=design, planning_messages=planning,
+                                    workflow=['plan', 'draft', 'self_review'])
+            brief['musical_design'] = design
+            if self.section_bars:
+                from composition_sections import SectionError
+                engine = self._section_engine()
+                try:
+                    score = engine.compose(json.dumps(brief), design, section_bars=self.section_bars)
+                except SectionError as error:
+                    self.development['section_trace'] = engine.trace
+                    raise InvalidComposerResponse(str(error), engine.trace[-1].get('raw_response', '') if engine.trace else '') from None
+                self.development.update(workflow=['plan', 'numbered_sections', 'targeted_self_review'],
+                                        section_bars=self.section_bars, review_status='complete')
+                review_data = None
+                try:
+                    review_data, score = engine.revise(score, REVIEW_BRIEF, independent=True)
+                except SectionError as error:
+                    self.development.update(review_status='failed_retained_valid_draft', review_error=str(error))
+                    print('Composer B self-review edits were invalid; retaining the validated section score.', flush=True)
+                self.development['section_trace'] = engine.trace
+                self._symbolic_score = score
+                decision_plan = review_data['plan'] if review_data else [f'{section["name"]}: bars {section["start_bar"]}-{section["end_bar"]}, {section["texture"]}' for section in design['sections']]
+                response = ComposerResponse.from_json(json.dumps(dict(message=review_data['message'] if review_data else 'Independent section score; invalid self-review edits were rejected and the valid draft retained.',
+                    plan=decision_plan, abc=single.to_abc(score), accepts_peer_plan=False)))
+                self._history = engine.history + [dict(role='assistant', content=response.to_json())]
+                self._latest_response = response
+                self._negotiation_turn, self._finalized, self._agreed_plan = 0, False, None
+                return response
         messages = [{
             "role": "user",
             "content": "Compose independently from this brief. No peer has spoken yet; "
@@ -401,6 +542,19 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
                        + json.dumps(brief, ensure_ascii=False),
         }]
         response = self._request(messages)
+        if self.development_enabled:
+            draft, draft_messages = response, self._pending_messages
+            review_messages = self._pending_messages + [dict(role='assistant', content=response.to_json()),
+                                                 dict(role='user', content=REVIEW_BRIEF)]
+            try:
+                response = self._request(review_messages, phase='self_review')
+                messages = review_messages
+                self.development['review_status'] = 'complete'
+            except InvalidComposerResponse as error:
+                response = draft
+                self._pending_messages = draft_messages
+                self.development.update(review_status='failed_retained_valid_draft', review_error=str(error))
+                print('Composer B self review failed validation after repairs; retaining the validated draft. Details saved in generation_log.', flush=True)
         if response.accepts_peer_plan:
             raise ValueError("An independent composition cannot accept an absent peer plan.")
         self._commit(messages, response)
@@ -421,6 +575,12 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
         if isinstance(peer_message, ComposerResponse):
             peer_message = peer_message.to_json()
         peer_message = _text(peer_message, "peer_message")
+        if self.development_enabled and self.section_bars and self._symbolic_score is not None:
+            response = self._edited_response(
+                f'Global turn {turn}/6. Review the peer, propose only necessary bar edits, or explicitly accept its exact musical plan. Do not invent consent.',
+                peer=peer_message, turn=turn)
+            self._negotiation_turn = turn
+            return response
         messages = self.history + [{
             "role": "user",
             "content": f"GLOBAL negotiation turn {turn}/{MAX_NEGOTIATION_TURNS}. "
@@ -442,6 +602,10 @@ class NegotiatingComposerAgent(autogen.AssistantAgent):
         plan = _items(agreed_plan, "agreed_plan")
         if not plan:
             raise ValueError("Supply a nonempty, mutually agreed plan explicitly.")
+        if self.development_enabled and self.section_bars and self._symbolic_score is not None:
+            response = self._edited_response('Implement the agreed plan using targeted edits only; do not renegotiate.', agreed_plan=plan)
+            self._agreed_plan, self._finalized = plan, True
+            return response
         messages = self.history + [{
             "role": "user",
             "content": "Finalize the complete score using this caller-confirmed agreed plan. "
@@ -465,15 +629,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--repair-retries", type=int, choices=range(6), default=2, help="Validation repair attempts per response (default: 2)")
     parser.add_argument("--name", default="Composer B")
     parser.add_argument("--model", help="Deployment/model override (otherwise read from .env).")
+    parser.add_argument('--draft-only', action='store_true', help='Skip planning/self-review for a legacy draft-only ablation')
     parser.add_argument("--preference", action="append", default=[], help="Repeat for each own preference.")
     parser.add_argument("--peer-preference", action="append", default=[], help="Repeat for each peer preference.")
     args = parser.parse_args(argv)
     try:
-        # Catch missing local rendering tools before spending a model request.
+        from dotenv import load_dotenv
+        load_dotenv(Path(__file__).resolve().parent.parent / '.env', override=False)
         check_audio_ready()
         agent = NegotiatingComposerAgent(
             args.name, preferences=args.preference, peer_preferences=args.peer_preference,
             model=args.model, repair_retries=args.repair_retries,
+            development=not args.draft_only,
         )
         result = agent.compose(args.prompt)
         args.output_dir = reserve_result('B', args.output_dir)
@@ -483,6 +650,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             "preferences": args.preference, "peer_preferences": args.peer_preference,
             "response": asdict(result), "history": agent.history,
             "generation_stats": agent.generation_stats, "generation_log": agent.generation_log,
+            "development": agent.development,
         }
         with TemporaryDirectory(prefix=".composition-", dir=args.output_dir) as temporary:
             staging = Path(temporary)

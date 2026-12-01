@@ -54,39 +54,52 @@ def validate_measures(normalized_abc: str) -> None:
                 detail = (f'Voice {index}, bar {number}: duration {duration} quarter notes; '
                           f'expected {expected} in {meter.ratioString}. '
                           f'{"Add" if delta > 0 else "Remove"} {abs(delta)} quarter-note beats.')
-                if duration > 0:
-                    factor = expected / duration
-                    detail += (f' To keep all events and their relative rhythm, multiply EVERY '
-                               f'note/chord/rest duration in this bar by {factor}; '
-                               'do not change the global L: or already-correct voices.')
-                    # Offer a literal replacement only for plain notes/chords,
-                    # not tuplets or broken-rhythm groups with coupled lengths.
-                    replacements = []
-                    for note in bar_notes:
-                        match = re.fullmatch(r"(\[[^\]]+\]|[_=^]*[A-Ga-gzx][,']*)(\d+)?(?:/(\d*))?", note.src)
-                        if not match or note.activeTuplet or note.brokenRhythmMarker:
-                            replacements = []
-                            break
-                        old = Fraction(int(match.group(2) or 1), int(match.group(3) or 2) if '/' in note.src else 1)
-                        new = old * factor
-                        suffix = ('' if new == 1 else str(new.numerator) if new.denominator == 1
-                                  else f'{new.numerator}/{new.denominator}')
-                        replacements.append(match.group(1) + suffix)
-                    if replacements:
-                        detail += ' Example corrected bar preserving pitches/event order: ' + ' '.join(replacements) + ' |.'
                 units = {Fraction(note.activeDefaultQuarterLength).limit_denominator(1000000)
                          for note in bar_notes if note.activeDefaultQuarterLength is not None}
                 if len(units) == 1 and next(iter(units)) > 0:
                     unit = next(iter(units))
                     detail += f' This equals {abs(delta) / unit} of the current L: note-length units.'
-                    last = bar_notes[-1]
-                    match = re.fullmatch(r"([_=^]*[A-Ga-gz][,']*)(\d*)", last.src)
-                    if match and not last.activeTuplet and not last.brokenRhythmMarker:
-                        old = int(match.group(2) or 1)
-                        new = Fraction(old) + delta / unit
-                        if new.denominator == 1 and new > 0:
-                            replacement = match.group(1) + (str(int(new)) if new != 1 else '')
-                            detail += f' Alternatively, changing the final {last.src} to {replacement} corrects the total without changing its pitch.'
+                    parsed = []
+                    for note in bar_notes:
+                        match = re.fullmatch(r"(\[[^\]]+\]|[_=^]*[A-Ga-gzx][,']*)(\d+)?(?:/(\d*))?", note.src)
+                        if not match or note.activeTuplet or note.brokenRhythmMarker:
+                            parsed = []
+                            break
+                        old = Fraction(int(match.group(2) or 1), int(match.group(3) or 2) if '/' in note.src else 1)
+                        parsed.append((match.group(1), old))
+                    def suffix(value):
+                        return '' if value == 1 else str(value.numerator) if value.denominator == 1 else f'{value.numerator}/{value.denominator}'
+                    # Prefer changing one duration by an integer number of L:
+                    # units. This avoids inventing ninths/sevenths across a bar.
+                    replacement = None
+                    if parsed and all(old.denominator == 1 for _, old in parsed):
+                        for position in range(len(parsed) - 1, -1, -1):
+                            pitch, old = parsed[position]
+                            new = old + delta / unit
+                            if new > 0 and new.denominator == 1:
+                                tokens = [p + suffix(length) for p, length in parsed]
+                                tokens[position] = pitch + suffix(new)
+                                replacement = ' '.join(tokens)
+                                location = 'final' if position == len(parsed) - 1 else f'event {position + 1}'
+                                detail += (f' Changing the {location} {bar_notes[position].src} to '
+                                           f'{tokens[position]} corrects the total without changing its pitch.')
+                                break
+                    # Uniform scaling is offered only when resulting durations
+                    # remain on a binary grid, such as halving a double-time bar.
+                    if replacement is None and parsed and duration > 0:
+                        factor = expected / duration
+                        scaled = [old * factor for _, old in parsed]
+                        if all(length.denominator in (1, 2, 4, 8) for length in scaled):
+                            detail += (f' To keep all events and their relative rhythm, multiply EVERY '
+                                       f'note/chord/rest duration in this bar by {factor}; '
+                                       'do not change the global L: or already-correct voices.')
+                            replacement = ' '.join(pitch + suffix(length) for (pitch, _), length in zip(parsed, scaled))
+                    if replacement is not None:
+                        detail += ' Example corrected bar preserving pitches/event order: ' + replacement + ' |.'
+                    else:
+                        detail += (' Rewrite this bar on a simple binary duration grid; do not introduce '
+                                   'denominators such as 7 or 9 to patch the beat count. Preserve the '
+                                   'musical intent and keep all other valid bars unchanged.')
                 detail += ' Note/rest durations in quarter notes: ' + ' + '.join(
                     str(Fraction(note.quarterLength).limit_denominator(1000000)
                         * (Fraction(note.activeTuplet.tupletMultiplier()).limit_denominator(1000000) if note.activeTuplet else 1))

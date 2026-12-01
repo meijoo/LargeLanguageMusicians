@@ -1,0 +1,12 @@
+{
+  "prompt": "Write a pop song with a catchy melody and soulful bridge.",
+  "model": "gpt-6-luna",
+  "time_signature": "4/4",
+  "bars": 32,
+  "draft_only": false,
+  "status": "failed",
+  "full_six_turns": false,
+  "exchanges": [],
+  "failure_type": "ValueError",
+  "http_status": null
+}

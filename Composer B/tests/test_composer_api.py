@@ -227,7 +227,7 @@ class ResponsesTransportTests(unittest.TestCase):
         }
 
     def agent(self, client):
-        return NegotiatingComposerAgent(
+        return NegotiatingComposerAgent(development=False,
             name="UNCComposer",
             preferences=("jazz harmony",),
             peer_preferences=("blues melody",),
@@ -322,7 +322,7 @@ class ResponsesTransportTests(unittest.TestCase):
             config = dict(first.llm_config)
             entry = dict(config["config_list"][0])
             config["config_list"] = [entry, dict(entry, model="second-enabled-alias")]
-            composer = NegotiatingComposerAgent(llm_config=config)
+            composer = NegotiatingComposerAgent(development=False, llm_config=config)
             result = composer.compose("A jazz and blues piano song.")
             self.assertIsInstance(result, ComposerResponse)
 

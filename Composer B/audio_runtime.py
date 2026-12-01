@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib
+import os
 from pathlib import Path
 import sys
 from types import ModuleType
@@ -44,7 +45,10 @@ def check_audio_ready(soundfont: Optional[Path] = None) -> Path:
     except (ImportError, OSError) as error:
         raise _setup_error("music21 or NumPy is missing or incompatible") from error
     load_synth_module()
-    selected = Path(soundfont).expanduser() if soundfont is not None else DEFAULT_SOUNDFONT
+    custom = soundfont if soundfont is not None else os.environ.get('COMPOSER_SOUNDFONT')
+    selected = Path(custom).expanduser() if custom else DEFAULT_SOUNDFONT
+    if not selected.is_absolute():
+        selected = PROJECT_ROOT / selected
     if not selected.is_file():
         raise _setup_error(f"the SoundFont file is missing ({selected})")
     try:
