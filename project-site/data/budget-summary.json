@@ -1,0 +1,79 @@
+{
+  "definition": "Sum of retained elapsed_seconds in A preparation and B generation logs; not end-to-end runtime.",
+  "coverage": {
+    "negotiated_run_folders": 30,
+    "runs_with_timings": 4
+  },
+  "limitations": [
+    "All timed runs failed; these are not representative successful-song benchmarks.",
+    "Untimed planning, edits, validation, rendering and other work are excluded.",
+    "A timed wrapper may include transport retries; timed requests are not necessarily HTTP-attempt counts.",
+    "Audio duration is playback length, not generation time.",
+    "No retained token-usage or billing fields were found in saved negotiated or independent run JSON files.",
+    "No complete runtime or recorded token/cost ceiling can be reconstructed from these records."
+  ],
+  "tokens": null,
+  "cost_usd": null,
+  "runs": [
+    {
+      "run": "AB_27",
+      "status": "failed",
+      "a_preparation": {
+        "timed_requests": 4,
+        "seconds": 340.71
+      },
+      "b_generation": {
+        "timed_requests": 0,
+        "seconds": 0
+      },
+      "recorded_wait_seconds": 340.71,
+      "source": "Negotiated Composition Results/AB_27/negotiation.json",
+      "source_sha256": "3cbb8c2990324497639bdda8189a5503f1beafcd1b1dc61c9f5e813fefebe04a"
+    },
+    {
+      "run": "AB_28",
+      "status": "failed",
+      "a_preparation": {
+        "timed_requests": 4,
+        "seconds": 455.26
+      },
+      "b_generation": {
+        "timed_requests": 0,
+        "seconds": 0
+      },
+      "recorded_wait_seconds": 455.26,
+      "source": "Negotiated Composition Results/AB_28/negotiation.json",
+      "source_sha256": "666dc39b9712bd9b47d517f6dc2c986752a80ce5f4fac8919484d9df7cade3ca"
+    },
+    {
+      "run": "AB_29",
+      "status": "failed",
+      "a_preparation": {
+        "timed_requests": 7,
+        "seconds": 268.03
+      },
+      "b_generation": {
+        "timed_requests": 12,
+        "seconds": 292.8
+      },
+      "recorded_wait_seconds": 560.83,
+      "source": "Negotiated Composition Results/AB_29/negotiation.json",
+      "source_sha256": "e3f79e35d4667af6bf581beda10e22ae4bf837c822d30faa01886f25b8c876c2"
+    },
+    {
+      "run": "AB_30",
+      "status": "failed",
+      "a_preparation": {
+        "timed_requests": 6,
+        "seconds": 289.15
+      },
+      "b_generation": {
+        "timed_requests": 4,
+        "seconds": 113.39
+      },
+      "recorded_wait_seconds": 402.54,
+      "source": "Negotiated Composition Results/AB_30/negotiation.json",
+      "source_sha256": "86e916260de39d31e013f0fa31aadc13cf2dc334b91eeb433952c8331e061865"
+    }
+  ]
+}
