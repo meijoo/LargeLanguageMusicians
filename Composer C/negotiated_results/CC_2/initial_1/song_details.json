@@ -1,0 +1,76 @@
+{
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "[Verse]\nSnowflakes tap the window, cocoa's getting warm,\nBoots beside the doorway, bells announce the storm.",
+        "duration_ms": 10000,
+        "positive_styles": [
+          "Cheerful Christmas pop",
+          "English lyrics",
+          "Bright, friendly lead vocal",
+          "Quarter-note BPM 120",
+          "C major",
+          "Warm piano",
+          "Gentle sleigh bells",
+          "Upright bass",
+          "Light handclaps",
+          "Bouncy, cozy verse"
+        ],
+        "negative_styles": [
+          "Dark mood",
+          "Aggressive percussion",
+          "Dense orchestration",
+          "Melancholy delivery"
+        ],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Chorus]\nJingle, jingle, light the night, we're dancing through the snow,\nLaughing by the tree tonight, wherever warm hearts glow.",
+        "duration_ms": 10000,
+        "positive_styles": [
+          "Catchy singalong chorus",
+          "Lift the vocal melody",
+          "Sleigh bells gently accent the jingle hook",
+          "Piano chords open up",
+          "Playful holiday energy"
+        ],
+        "negative_styles": [
+          "Somber harmony",
+          "Overly forceful vocals",
+          "Heavy drums"
+        ],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      },
+      {
+        "text": "[Outro]\nHey, hey, Christmas day, let the bright bells ring,\nHome is where the happy hearts sing!",
+        "duration_ms": 10000,
+        "positive_styles": [
+          "Warm, satisfying holiday ending",
+          "Friendly vocal ad-libs",
+          "Piano and sleigh bells resolve together",
+          "Gentle final lift"
+        ],
+        "negative_styles": [
+          "Abrupt cutoff",
+          "Long instrumental tail",
+          "Dramatic mood shift"
+        ],
+        "context_adherence": "high",
+        "conditioning_ref": null,
+        "condition_strength": null
+      }
+    ]
+  },
+  "song_metadata": {
+    "title": null,
+    "description": null,
+    "genres": [],
+    "languages": [],
+    "is_explicit": null
+  },
+  "lyrics_available": true
+}

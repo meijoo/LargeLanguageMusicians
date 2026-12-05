@@ -1,0 +1,57 @@
+{
+  "chunks": [
+    {
+      "text": "[Verse]\nSnow taps softly on the window,\nPiano warms the room aglow.",
+      "duration_ms": 8500,
+      "positive_styles": [
+        "Cheerful Christmas pop",
+        "English lyrics",
+        "Bright, friendly lead vocal",
+        "Quarter-note BPM 112",
+        "Key of C major",
+        "Warm piano and gentle sleigh bells",
+        "Bouncy piano pulse",
+        "Playful holiday feel"
+      ],
+      "negative_styles": [
+        "Dark or melancholy mood",
+        "Heavy drums",
+        "Aggressive vocal delivery"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Chorus]\nJingle in the window, sparkle in the snow,\nPass the cocoa, let the good cheer grow!\nJingle in the window, sing it all night long,\nChristmas is a little brighter when we sing along.",
+      "duration_ms": 13000,
+      "positive_styles": [
+        "Catchy, singalong chorus",
+        "Gentle sleigh bells become more prominent",
+        "Light vocal harmonies on the hook",
+        "Warm piano continues with a buoyant rhythm",
+        "Soft handclaps add playful lift"
+      ],
+      "negative_styles": [
+        "Overly dense arrangement",
+        "Forceful percussion",
+        "Somber delivery"
+      ],
+      "context_adherence": "high"
+    },
+    {
+      "text": "[Outro]\nJingle in the window—merry Christmas, everyone!",
+      "duration_ms": 8500,
+      "positive_styles": [
+        "Satisfying final hook",
+        "Sleigh bells shimmer gently",
+        "Warm piano resolves cleanly to C major",
+        "Friendly, festive vocal ending"
+      ],
+      "negative_styles": [
+        "Abrupt cutoff",
+        "New musical section",
+        "Sudden change of mood"
+      ],
+      "context_adherence": "high"
+    }
+  ]
+}

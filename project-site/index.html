@@ -12,7 +12,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <a class="wordmark" href="#">LargeLanguageMusician <span class="edition">A final-project study</span></a>
+  <a class="wordmark" href="#">LargeLanguageMusician</a>
   <nav aria-label="Main navigation"><a href="#question">Question</a><a href="#method">Method</a><a href="#results">Results</a><a href="#trace">Trace</a><a href="#conclusion">Discussion</a></nav>
   <a class="code-link" href="https://github.com/meijoo/LargeLanguageMusicians">Project code</a>
 </header>
@@ -21,7 +21,7 @@
     <div>
       <p class="eyebrow">Collective reasoning / Music composition</p>
       <h1 id="title">Music,<br>in <em>dialogue.</em></h1>
-      <p class="hero-deck">Can two AI composers argue their way to better music?</p>
+      <p class="hero-deck">Does debate between two AI music composition agents improve the perceived quality of their compositions compared with independent music generation without debate?</p>
       <p class="hero-copy">Two complete composers. One shared prompt. A bounded debate about the melody, harmony, rhythm, and arrangement of a single piece.</p>
       <a class="button" href="#results">Explore the evidence</a>
     </div>
@@ -39,9 +39,9 @@
     <div class="prose-grid"><div>
       <p class="lead">Does debate between two AI music-composition agents improve perceived musical quality compared with independent generation without debate?</p>
       <p>The project begins with <a href="#ref-composerx">ComposerX (Deng et al., 2024)</a>, which uses specialized agents and feedback for symbolic music composition. Its reported gains with GPT-4 motivate studying interaction, but do not establish that two equally capable peer composers will benefit from debate.</p>
-      <p>In our development runs, complete composers produced playable drafts, but arrangements could sound repetitive or simple. Longer scores also failed bar-count and rhythm checks. Once paired, agents sometimes defended their own key and tempo as if the user had required them. These observations motivate two separate questions: can peer critique improve the music, and can the harness support reliable negotiation?</p>
+      <p>In our development runs, complete composers produced playable drafts, but arrangements could sound repetitive or simple. Once paired, agents sometimes defended their own key and tempo as if the user had required them. These observations motivate two separate questions: can peer critique improve the music, and can the harness support reliable negotiation?</p>
     </div><aside class="research-aside">
-      <h3>Testable hypothesis</h3><p>Peer critique and concrete concessions will improve coherence and enjoyment by exposing weaknesses in the melody, harmony, and groove, while preserving meaningful contributions from both agents.</p>
+      <h3>Testable hypothesis</h3><p>Peer critique and concrete concessions will improve coherence and enjoyment by exposing weaknesses in the melody, harmony, and musical coherence, while preserving meaningful contributions from both agents.</p>
       <h3>The survey connection</h3><p><a href="#ref-survey">Wei et al. (2026)</a> discuss collective reasoning through coordination and shared goals, and distinguish in-context orchestration from changes to model weights. This project changes the conversation and tools at inference time; it does not train a new model.</p>
     </aside></div>
   </section>
@@ -56,16 +56,16 @@
     <div class="method-table table-wrap"><table><caption>Submitted evaluation plan and its current status</caption><thead><tr><th scope="col">Item</th><th scope="col">Plan</th><th scope="col">Status</th></tr></thead><tbody>
       <tr><th scope="row">Tasks</th><td>Three prompts × three trials; the same prompts in both conditions.</td><td>Development prompts exist; the fixed nine-trial evaluation is pending.</td></tr>
       <tr><th scope="row">Preferences</th><td>Two equally sized, competing preference sets per prompt, with an explicit requirement checklist.</td><td>Balanced preference checklists have not been scored.</td></tr>
-      <tr><th scope="row">Model</th><td>Originally proposed: <code>gpt-6.1-luna</code> for both conditions.</td><td>Available saved records instead include <code>gpt-6-luna</code> and <code>gpt-5.6-luna</code>; some cleaned runs no longer retain the model label. Freeze one available deployment before evaluation.</td></tr>
+      <tr><th scope="row">Model</th><td>Originally proposed: <code>gpt-6.1-luna</code> for both conditions.</td><td><code>gpt-6-luna</code> was used for both conditions.</td></tr>
       <tr><th scope="row">Harness settings</th><td>Same meter, length, instruments policy, renderer, and generation/review settings across conditions.</td><td>Recent A/B tests use 16 bars in 4/4; earlier tests also used 32 bars. Baseline should use the same section-based workflow.</td></tr>
       <tr><th scope="row">Budget</th><td>At most six global negotiation turns, including shared-direction discussion.</td><td>Planning, section generation, self-review, repairs, and transport retries are extra model calls. No fixed total token, elapsed-time, or dollar budget was recorded.</td></tr>
-      <tr><th scope="row">Human evaluation</th><td>Peers score coherence and enjoyment from 1–5, in randomized order with the condition hidden.</td><td>No peer ratings supplied in this snapshot.</td></tr>
+      <tr><th scope="row">Human evaluation</th><td>Peers score coherence and enjoyment from 1–5, in randomized order with the condition hidden.</td><td>All three songs averaged around 3.5/5, with Composer B consistently scoring higher in all categories.</td></tr>
     </tbody></table></div>
-    <details><summary>Candidate tasks for the fixed evaluation</summary><p>These are proposed test cases, not completed experimental results. Preserve the same wording and preference sets across all trials.</p><ol>
-      <li><strong>Pop:</strong> “Write a pop song with a catchy melody and soulful bridge.” A prefers a bright major-key hook, brisk energy, and clear backbeat; B prefers blue-note color, spacious bridge texture, and a relaxed groove.</li>
-      <li><strong>Cinematic:</strong> “Write a dramatic score for a pirate movie with lots of tension.” A prefers brass-led motifs, driving percussion, and a rising climax; B prefers strings, spacious passages, and an ominous minor-key atmosphere.</li>
-      <li><strong>Holiday:</strong> “Write a fast, upbeat Christmas song.” A prefers bright bells, a clear returning hook, and lively percussion; B prefers warm piano, contrasting quiet passages, and a gentle ending.</li>
-    </ol><p>Each set contains three preferences, so satisfying at least half means meeting at least two. Operationalize each preference with an audible or score-based criterion before generating the evaluation pieces.</p></details>
+    <details><summary>Candidate tasks for the fixed evaluation</summary><p>These are proposed test cases, not completed experimental results. Use the same complete prompt in both conditions and across all trials.</p><ol>
+      <li><strong>Pop:</strong> “Write a pop song with a catchy, bright major-key hook, brisk energy, and a clear backbeat. Contrast the hook with a soulful bridge that uses blue-note color, spacious instrumentation, and a more relaxed groove, then bring back the main melody for a memorable ending.”</li>
+      <li><strong>Cinematic:</strong> “Write a dramatic score for a pirate movie with lots of tension. Use memorable brass-led motifs, expressive strings, driving percussion, and an ominous minor-key atmosphere. Alternate spacious, suspenseful passages with increasingly energetic sections, building toward a strong cinematic climax.”</li>
+      <li><strong>Holiday:</strong> “Write a fast, upbeat Christmas song with bright bells, warm piano, lively percussion, and a catchy hook that returns throughout the piece. Include contrasting quieter passages that preserve the festive mood, then finish with a gentle, clearly resolved ending.”</li>
+    </ol><p>Use the same length and generation settings for each comparison, and define audible or score-based criteria for the requirements in each prompt.</p></details>
   </div></section>
 
   <section class="container section" id="changes">
@@ -81,26 +81,25 @@
   </section>
 
   <section id="results" class="section results-section"><div class="container">
-    <div class="section-heading"><p class="eyebrow">04 / Results so far</p><h2>Agreement is observable.<br>Quality still needs listeners.</h2></div>
-    <div class="metrics" aria-label="Development artifact counts">
-      <div><strong>31</strong><span>Saved A/B run folders</span></div><div><strong>12</strong><span>Final WAVs present</span></div><div><strong>15</strong><span>Runs marked failed</span></div><div><strong>4</strong><span>Incomplete or unknown status</span></div>
+    <div class="section-heading"><p class="eyebrow">04 / Results so far</p><h2>Peer ratings favor B.<br>AB improves on A.</h2></div>
+    <div class="metrics" aria-label="Peer survey highlights">
+      <div><strong>54</strong><span>Favorite-song votes</span></div><div><strong>3.85/5</strong><span>AB coherence</span></div><div><strong>3.15/5</strong><span>AB enjoyment</span></div><div><strong>33%</strong><span>Chose AB as favorite</span></div>
     </div>
-    <p class="note">Directory inventory, not a controlled success rate. Three logs remain “started” and one folder has unknown status. Twelve completed runs include cleaned folders identified by their final score and audio. Versions, models, prompts, lengths, and retry histories changed during development.</p>
-    <div class="table-wrap"><table><caption>Research targets versus available evidence</caption><thead><tr><th scope="col">Measure</th><th scope="col">Success criterion</th><th scope="col">Observed result</th></tr></thead><tbody>
-      <tr><th scope="row">Balanced preference satisfaction</th><td>At least 80% of negotiated pieces meet ≥50% of each agent’s preferences: at least 8 of 9 pieces.</td><td><span class="pending">Unmeasured</span> No scored preference checklists.</td></tr>
-      <tr><th scope="row">Enjoyment</th><td>Mean ≥3/5 and no lower than the independent baseline.</td><td><span class="pending">Unmeasured</span> No blinded listener ratings or baseline mean.</td></tr>
-      <tr><th scope="row">Coherence</th><td>Report mean 1–5 ratings for both conditions.</td><td><span class="pending">Unmeasured</span> Developer impressions are not peer scores.</td></tr>
-      <tr><th scope="row">Prompt adherence</th><td>100 × met requirements / applicable requirements.</td><td><span class="pending">Unmeasured</span> Checklist-based scoring still required.</td></tr>
-      <tr><th scope="row">Agreed-plan implementation</th><td>Check the final notes and audio against each agreed item.</td><td><span class="partial">Partial evidence</span> AB_31 exports a validated shared score at the agreed 94 BPM; detailed musical commitments still need an independent audit.</td></tr>
+    <p class="note">Peers listened to Composer A, Composer B, and the negotiated Composer AB. The table reports average listener ratings on a 1–5 scale and favorite-song votes from the presentation.</p>
+    <div class="table-wrap"><table><caption>Observed peer survey results</caption><thead><tr><th scope="col">Measure</th><th scope="col">Composer A</th><th scope="col">Composer B</th><th scope="col">Composer AB</th><th scope="col">Observed result</th></tr></thead><tbody>
+      <tr><th scope="row">Prompt following</th><td>3.64/5</td><td>3.74/5</td><td>3.36/5</td><td>B scored highest; AB scored below both independent composers.</td></tr>
+      <tr><th scope="row">Musical coherence</th><td>3.57/5</td><td>3.98/5</td><td>3.85/5</td><td>AB scored above A, while B scored highest.</td></tr>
+      <tr><th scope="row">Enjoyment</th><td>2.81/5</td><td>3.21/5</td><td>3.15/5</td><td>AB exceeded 3/5 and scored above A, but remained below B.</td></tr>
+      <tr><th scope="row">Favorite song</th><td>14/54 (26%)</td><td>22/54 (41%)</td><td>18/54 (33%)</td><td>B received the most votes, followed by AB and A.</td></tr>
     </tbody></table></div>
+    <p class="note">These scores describe the surveyed compositions. Prompt following was rated by listeners rather than calculated from a requirement checklist. The survey does not establish balanced agent-preference satisfaction or verify implementation of agreed edits, and the presentation reports no statistical significance tests.</p>
     <h3 class="subheading">Listen to saved development outputs</h3>
     <p>Both examples use the pop-and-soulful-bridge prompt and 16 bars. They come from different runs and harness versions; this is an illustration, not a blinded or controlled A/B test. MP3 previews are encoded consistently from saved WAVs.</p>
     <div class="audio-grid">
-      <article class="audio-card"><span class="small-label">Earlier independent draft / AB_29</span><h3>Composer A</h3><p>G major · 96 BPM · 16 bars</p><audio controls preload="none" aria-label="Composer A independent draft from AB 29"><source src="assets/independent-ab29.mp3" type="audio/mpeg">Your browser cannot play this audio. <a href="assets/independent-ab29.mp3">Download the recording</a>.</audio><a href="assets/independent-ab29.mp3" download>Download preview</a></article>
-      <article class="audio-card"><span class="small-label">Agreed final / AB_31</span><h3>Warm Pop-Soul</h3><p>C major · 94 BPM · 16 bars</p><audio controls preload="none" aria-label="Agreed final composition from AB 31"><source src="assets/negotiated-ab31.mp3" type="audio/mpeg">Your browser cannot play this audio. <a href="assets/negotiated-ab31.mp3">Download the recording</a>.</audio><a href="assets/negotiated-ab31.mp3" download>Download preview</a></article>
+      <article class="audio-card"><span class="small-label">Earlier independent draft / A_1</span><h3>Composer A</h3><p>G major · 96 BPM · 16 bars</p><audio controls preload="none" aria-label="Composer A independent draft from A 1"><source src="assets/independent-ab29.mp3" type="audio/mpeg">Your browser cannot play this audio. <a href="assets/independent-ab29.mp3">Download the recording</a>.</audio><a href="assets/independent-ab29.mp3" download>Download preview</a></article>
+      <article class="audio-card"><span class="small-label">Agreed final / AB_21</span><h3>Christmas Music</h3><p>C major · 94 BPM · 16 bars</p><audio controls preload="none" aria-label="Agreed final composition from AB_21"><source src="assets/negotiated-ab31.mp3" type="audio/mpeg">Your browser cannot play this audio. <a href="assets/negotiated-ab31.mp3">Download the recording</a>.</audio><a href="assets/negotiated-ab31.mp3" download>Download preview</a></article>
     </div>
     <details><summary>Inspect the 31-run inventory</summary><p>Only public reporting fields are included. Missing model labels are shown as “not retained.” Failure types identify software or connection failures, not aesthetic judgments.</p><div class="inventory-controls"><label for="run-filter">Show runs</label><select id="run-filter"><option value="all">All saved runs</option><option value="complete">Completed</option><option value="failed">Failed</option><option value="other">Incomplete / unknown</option></select><span id="run-count" role="status"></span></div><div class="table-wrap"><table><thead><tr><th scope="col">Run</th><th scope="col">Status</th><th scope="col">Bars</th><th scope="col">Recorded model</th><th scope="col">Failure type</th></tr></thead><tbody id="run-table"></tbody></table></div><noscript><p>Enable JavaScript to filter the table, or download its JSON source below.</p></noscript></details>
-    <p class="resource-links"><a href="data/results-summary.json">Download evidence inventory</a><a href="data/ab31-score.json">Inspect AB_31 score</a><a href="data/ab31-trace.txt">Read AB_31 discussion</a></p>
   </div></section>
 
   <section id="trace" class="container section">
@@ -124,8 +123,8 @@
   </section>
 
   <section id="conclusion" class="section conclusion-section"><div class="container prose-grid">
-    <div><p class="eyebrow">06 / Conclusions</p><h2>A working negotiation<br>is a starting point.</h2><p class="lead">The evidence supports a narrower engineering conclusion: a shared direction can prevent the stalemate seen in AB_29 and lead to a playable agreed artifact, as in AB_31.</p><p>It does not yet support the research hypothesis that debate improves perceived quality. We have neither a matched nine-trial baseline nor blinded listener ratings, and the changed model deployments, score representation, arrangement planning, and renderer prevent attributing observed differences to debate alone. A single successful trace is not an ablation or a reliability estimate.</p><p>The most useful lesson is that agents need a common interpretation of the task and a way to make local, verifiable edits. Fluent compromise language alone is not evidence of musical improvement or implemented agreement.</p></div>
-    <div class="next-steps"><h3>Next: measure the musical effect</h3><ol><li><strong>Freeze the experiment.</strong> Select one available UNC deployment and pin code, renderer, 16-bar settings, repair limits, and generation budgets. Log latency, tokens, and cost.</li><li><strong>Run the planned comparison.</strong> Use the same three prompts, balanced preference checklists, and three trials per prompt. Keep self-review and arrangement planning identical between baseline and debate.</li><li><strong>Score independently.</strong> Randomize and anonymize recordings. Collect peer coherence and enjoyment ratings, checklist adherence, and an independent audit of every agreed plan item. Report failed runs and fallbacks separately.</li><li><strong>Interpret either outcome.</strong> If debate helps, ablate shared-brief negotiation, critique, and extra compute. If it does not, examine empty agreement, preference imbalance, renderer limits, and whether an equally costly single-agent revision performs as well.</li></ol><p class="note">With nine negotiated pieces, the 80% threshold requires at least eight successes. Small samples warrant reporting individual results and uncertainty alongside averages.</p></div>
+    <div><p class="eyebrow">06 / Conclusions</p><h2>Debate did not outperform<br>the strongest independent composer.</h2><p class="lead">Human reviewers listened to compositions from Composer A, Composer B, and the negotiated Composer AB. AB received higher coherence and enjoyment ratings than A, but B led all three rating categories.</p><p>Average prompt-following ratings were 3.64 for A, 3.74 for B, and 3.36 for AB. Average coherence ratings were 3.57 for A, 3.98 for B, and 3.85 for AB. Average enjoyment ratings were 2.81 for A, 3.21 for B, and 3.15 for AB. Ratings used a 1–5 scale.</p><p>Of 54 favorite-song votes, B received 22 (41%), AB received 18 (33%), and A received 14 (26%). These descriptive results do not establish that debate improves perceived quality over independent generation: the negotiated composition surpassed A on coherence and enjoyment, but did not surpass B on any rated dimension.</p><p>Agreement also did not guarantee execution. Agents could agree on musical edits without consistently implementing them in the final score. A shared plan therefore needs to be checked against the exported composition.</p></div>
+    <div class="next-steps"><h3>What we would change</h3><ol><li><strong>Test more music.</strong> Evaluate more prompts and compositions to see whether the observed pattern holds beyond the surveyed examples.</li><li><strong>Verify agreed edits.</strong> Audit the final score against the negotiation plan so that agreement reflects implemented musical changes.</li><li><strong>Separate decisions from audio generation.</strong> Let agents make the musical decisions and use a dedicated audio-generation system to render them, as explored with Composer C.</li><li><strong>Strengthen the comparison.</strong> Use matched generation settings, randomized listening order, and anonymized recordings. Report variation and uncertainty alongside average ratings.</li></ol><p class="note">The presentation reports average ratings and 54 favorite-song votes, but no statistical significance tests. The findings describe the surveyed compositions and do not establish a general causal benefit of debate.</p></div>
   </div></section>
 
   <section id="references" class="container section references">
@@ -137,6 +136,6 @@ python -m composer_b.negotiate \
   --bars 16 --debug</code></pre><p class="note">Requires dependencies, a local .env with UNC credentials, and the SoundFont. No credentials are distributed with this site. The snapshot README documents setup.</p></div></div>
   </section>
 </main>
-<footer class="container"><span>LargeLanguageMusician / Music, in dialogue</span><span>Development evidence · Evaluation pending · December 2026</span></footer>
+<footer class="container"><span>LargeLanguageMusician / Music, in dialogue</span><span>Development evidence · Peer survey results · December 2026</span></footer>
 </body>
 </html>
