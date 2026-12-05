@@ -1,0 +1,139 @@
+{
+  "source": "dashboard-export-11-46-pm-2026-12-03.pdf, pages 2\u20136; composer mapping confirmed by project author.",
+  "design": "Retrospective listener evaluation of three selected development outputs; no documented held-out split.",
+  "means": {
+    "prompt_following": {
+      "A": 3.65,
+      "B": 3.7,
+      "AB": 3.35,
+      "AB_minus_A": -0.3,
+      "AB_minus_B": -0.35
+    },
+    "coherence": {
+      "A": 3.48,
+      "B": 3.8,
+      "AB": 3.7,
+      "AB_minus_A": 0.22,
+      "AB_minus_B": -0.1
+    },
+    "enjoyment": {
+      "A": 2.8,
+      "B": 3.19,
+      "AB": 3.15,
+      "AB_minus_A": 0.35,
+      "AB_minus_B": -0.04
+    }
+  },
+  "standard_deviations": {
+    "prompt_following": {
+      "A": 0.89,
+      "B": 1.08,
+      "AB": 1.12
+    },
+    "coherence": {
+      "A": 1.05,
+      "B": 0.97,
+      "AB": 0.97
+    },
+    "enjoyment": {
+      "A": 1.19,
+      "B": 1.02,
+      "AB": 1.06
+    }
+  },
+  "rating_count_per_question": 54,
+  "consent": {
+    "responses": 57,
+    "agreed": 55,
+    "declined": 2
+  },
+  "question_mapping": {
+    "A": [
+      "Q23",
+      "Q9",
+      "Q10"
+    ],
+    "B": [
+      "Q26",
+      "Q27",
+      "Q28"
+    ],
+    "AB": [
+      "Q32",
+      "Q33",
+      "Q34"
+    ]
+  },
+  "favorite_votes": {
+    "A": 14,
+    "B": 23,
+    "AB": 18,
+    "total": 55
+  },
+  "limitations": [
+    "Means and standard deviations are rounded dashboard values.",
+    "Raw respondent-level ratings and randomization records are unavailable; paired comparisons cannot be reconstructed.",
+    "Aggregate means alone do not establish statistical significance or causation.",
+    "The favorite question category counts total 55, while a separate summary reports 57; use explicit category counts and disclose the discrepancy.",
+    "Consent counts do not establish respondent-level exclusion or overlap across questions."
+  ],
+  "artifacts": [
+    {
+      "condition": "A",
+      "run": "A_17",
+      "render": {
+        "renderer": "TinySoundFont 0.3.7",
+        "soundfont": "TimGM6mb.sf2",
+        "soundfont_sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+        "sample_rate": 44100,
+        "channels": 2,
+        "pcm_bits": 16,
+        "duration_seconds": 35.10344671201814,
+        "gain_db": -6
+      },
+      "source_hashes": {
+        "Single Composition Results/A_17/composition.render.json": "09e21001f173ee6da364506ebdaac91fe18db7edd9d6e8d2e6ae6b7fc0e9d0d7",
+        "Single Composition Results/A_17/composition.json": "d8e88f2a09169350e109120509ef21e1ade074be96820ea8296c0a7af593f2ee",
+        "Single Composition Results/A_17/composition.abc": "b70dac4e1a9e0bfa69d4d77adf3513f5d8c12794c79ecaea38203de38542bd3a"
+      }
+    },
+    {
+      "condition": "B",
+      "run": "B_13",
+      "render": {
+        "renderer": "TinySoundFont 0.3.7",
+        "soundfont": "TimGM6mb.sf2",
+        "soundfont_sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+        "sample_rate": 44100,
+        "channels": 2,
+        "pcm_bits": 16,
+        "duration_seconds": 36.285714285714285,
+        "gain_db": -6
+      },
+      "source_hashes": {
+        "Single Composition Results/B_13/composition.render.json": "7790e1fec08d22df94ae01e98fdbd3a8d66a85915f354fa6e3a21374223b9247",
+        "Single Composition Results/B_13/composition.json": "4787339729e20c6306bfc09c06ddccbc1d0bf430c0877e456faee3c9b816deda",
+        "Single Composition Results/B_13/composition.abc": "a6e97ef5b32a0c15623ad7c7cd80c6466db891037dae418e9fa83344c5c64136"
+      }
+    },
+    {
+      "condition": "AB",
+      "run": "AB_21",
+      "render": {
+        "renderer": "TinySoundFont 0.3.7",
+        "soundfont": "TimGM6mb.sf2",
+        "soundfont_sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+        "sample_rate": 44100,
+        "channels": 2,
+        "pcm_bits": 16,
+        "duration_seconds": 36.285714285714285,
+        "gain_db": -6
+      },
+      "source_hashes": {
+        "Negotiated Composition Results/AB_21/composition.render.json": "3ab58211073293464d33617124db001f85f3607739ac15ab53a6b73d1ff20709",
+        "Negotiated Composition Results/AB_21/composition.json": "e25c14e8854d19fa8348e15e8fec7249d19ecc94ac0a18bd1892c9c04fff9615",
+        "Negotiated Composition Results/AB_21/composition.abc": "cdbe03806797d1d9e993e323210e126d659de33e9bfaf72a95c3a42850d86d51"
+      }
+    }
+  ]
+}
